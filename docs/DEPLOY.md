@@ -18,44 +18,49 @@ pasos operativos que debe ejecutar el negocio.
 - [ ] Reemplazar los datos de contacto/demo del seed por los reales.
 - [ ] Revisión legal de `/terminos` y `/privacidad` (responsable, domicilio, derechos ARCO).
 - [ ] Definir cuentas SPEI y proceso de referencias OXXO que se envían por WhatsApp.
-- [ ] Cambiar la contraseña del administrador inicial (`SEED_ADMIN_PASSWORD` solo aplica al seed).
+- [ ] Cambiar la contraseña del administrador inicial (`SEED_ADMIN_PASSWORD` solo aplica al seed;
+      en producción la cuenta se crea una vez y luego se cambia desde la base o recreando el seed).
 
 ---
 
-## 2. Base de datos
+## 2. Base de datos (PostgreSQL)
 
-### Desarrollo (por defecto)
+El esquema usa PostgreSQL en todos los entornos (`prisma/schema.prisma`). No hay que cambiar el
+provider para desplegar.
+
+### Desarrollo
 
 ```bash
-DATABASE_URL="file:./dev.db"
-npm run db:push
+cp .env.example .env   # completar DATABASE_URL, DIRECT_URL y TEST_DATABASE_URL
+npm run db:push        # aplica el esquema en DIRECT_URL
+npm run db:seed        # catálogo, combos y administrador
+```
+
+### Supabase (lo que usa este despliegue)
+
+1. Crear el proyecto en <https://supabase.com/dashboard> (región cercana a los usuarios).
+2. Copiar las dos cadenas de conexión de **Project Settings → Database**:
+
+   | Uso | Puerto | Notas |
+   | --- | --- | --- |
+   | `DATABASE_URL` (runtime) | `6543` pooler en modo transacción | Añadir `?pgbouncer=true&connection_limit=1` |
+   | `DIRECT_URL` (esquema, seed, migraciones) | `5432` sesión | Necesaria para `prisma db push` |
+
+   El usuario del pooler es `postgres.<project-ref>`; la contraseña es la que se define al crear el
+   proyecto y debe ir codificada en la URL (`!` → `%21`, etc.).
+
+3. Aplicar el esquema y sembrar:
+
+```bash
+npx prisma db push
 npm run db:seed
 ```
 
-### Producción con PostgreSQL
+4. Activar respaldos automáticos y probar una restauración.
 
-1. Crear la base y el usuario con permisos mínimos.
-2. Cambiar el provider en `prisma/schema.prisma`:
-
-```prisma
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-```
-
-3. Generar y aplicar migraciones:
-
-```bash
-npx prisma migrate dev --name init   # en local, crea prisma/migrations
-npx prisma migrate deploy            # en el servidor de producción
-npm run db:seed                      # solo la primera vez
-```
-
-4. Configurar respaldos automáticos diarios y probar una restauración.
-
-> Los modelos usan `String` para estados y disponibilidad (compatibles con ambos motores). No hay
-> tipos específicos de PostgreSQL, por lo que la migración no requiere cambios de esquema.
+> La suite de pruebas escribe en el esquema `test` de la misma base (variable
+> `TEST_DATABASE_URL`), así que nunca toca los datos de producción. `prisma db push` recrea ese
+> esquema en cada `npm test`.
 
 ---
 
@@ -63,7 +68,8 @@ npm run db:seed                      # solo la primera vez
 
 | Variable | Ejemplo | Nota |
 | --- | --- | --- |
-| `DATABASE_URL` | `postgresql://user:pass@host:5432/novix` | Usar SSL. |
+| `DATABASE_URL` | `postgresql://postgres.<ref>:pass@aws-0-<region>.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1` | Pooler transaccional. |
+| `DIRECT_URL` | `postgresql://postgres.<ref>:pass@aws-0-<region>.pooler.supabase.com:5432/postgres` | Solo para `db push`, seed y migraciones. |
 | `NEXT_PUBLIC_SITE_URL` | `https://novix.store` | Afecta canonical, sitemap y OG. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `5215512345678` | Solo dígitos. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `hola@novix.store` | Público. |
@@ -82,12 +88,21 @@ npm run build        # prisma generate + next build
 npm start            # puerto 12000
 ```
 
-Recomendaciones:
+### Vercel (lo que usa este despliegue)
 
-- Ejecutar detrás de un proxy con TLS (Nginx, Caddy, Vercel, Fly.io, Railway…).
+1. Importar el repositorio y definir las variables de la sección 3 con **Production** y
+   **Preview**.
+2. `NEXT_PUBLIC_SITE_URL` debe ser el dominio final antes del build: se incrusta en metadatos,
+   sitemap y Open Graph.
+3. El build ejecuta `prisma generate && next build`; el esquema no se aplica solo, se ejecuta
+   `npx prisma db push` desde local o CI cuando cambie el modelo.
+4. Healthcheck tras el deploy: `GET /` y `GET /robots.txt` responden `200`.
+
+Recomendaciones generales:
+
 - Mantener `NODE_ENV=production` para que la cookie de sesión se marque `secure`.
-- Un solo proceso Node con `next start`, o plataforma serverless con Prisma acelerado.
-- Healthcheck: `GET /` y `GET /robots.txt` deben responder `200`.
+- En serverless, usar siempre el pooler (`6543`) y `connection_limit=1` para no agotar conexiones.
+- Con un VPS: un solo proceso Node con `next start` detrás de Nginx/Caddy con TLS.
 
 ---
 
