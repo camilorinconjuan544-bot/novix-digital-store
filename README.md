@@ -10,6 +10,20 @@ panel administrativo con analíticas.
 - Moneda: **MXN** (precios almacenados en centavos, enteros).
 - No se procesan cobros automáticos: el pago se coordina y valida manualmente con el cliente.
 
+### Producción
+
+| Pieza | Dónde |
+| --- | --- |
+| Tienda | <https://novix-digital-store.vercel.app> |
+| Panel | <https://novix-digital-store.vercel.app/admin> |
+| Código | <https://github.com/camilorinconjuan544-bot/novix-digital-store> |
+| Base de datos | PostgreSQL en Supabase (proyecto `novix-digital-store`, región `us-east-1`) |
+| Hosting | Vercel (deploy automático desde `main`) |
+
+Variables de producción cargadas en Vercel: `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SITE_URL`,
+`NEXT_PUBLIC_STORE_NAME`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CONTACT_EMAIL` y
+`PAYMENT_WEBHOOK_SECRET`. Las credenciales del administrador no viven en el código.
+
 ---
 
 ## 1. Stack
