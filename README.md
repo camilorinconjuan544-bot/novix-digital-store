@@ -20,7 +20,7 @@ panel administrativo con analíticas.
 | Lenguaje | TypeScript (modo estricto) |
 | UI | Tailwind CSS v4 + sistema de diseño propio (`.display`, `chamfer-sm`, `hairline-grid`) |
 | Animación | Framer Motion (respetando `prefers-reduced-motion`) |
-| Datos | Prisma ORM + SQLite en desarrollo / PostgreSQL en producción |
+| Datos | Prisma ORM + PostgreSQL (Supabase en producción) |
 | Autenticación | Sesiones opacas en base de datos + cookie `httpOnly` (`novix_session`) |
 | Validación | Zod (entrada de formularios y API) |
 | Imágenes sociales | `next/og` (ImageResponse) en `/api/og` |
@@ -53,7 +53,9 @@ Las credenciales del administrador salen de `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PAS
 
 | Variable | Requerida | Descripción |
 | --- | --- | --- |
-| `DATABASE_URL` | Sí | `file:./dev.db` en local; cadena de PostgreSQL en producción. |
+| `DATABASE_URL` | Sí | PostgreSQL. En Supabase, el pooler en modo transacción (puerto 6543) con `?pgbouncer=true&connection_limit=1`. |
+| `DIRECT_URL` | Sí | Conexión de sesión (puerto 5432) para `db push`, seed y migraciones. |
+| `TEST_DATABASE_URL` | Solo tests | PostgreSQL de pruebas; la suite usa el esquema `test`. |
 | `NEXT_PUBLIC_SITE_URL` | Sí | URL pública, usada en metadatos, sitemap y Open Graph. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Sí | Número de WhatsApp Business, solo dígitos con lada internacional. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | Correo público de contacto (por defecto `hola@novix.store`). |
@@ -70,11 +72,11 @@ No se requieren claves privadas en el frontend. Ninguna credencial de cliente se
 | `npm run build` / `npm start` | Build de producción y arranque. |
 | `npm run lint` | ESLint de Next.js. |
 | `npm run typecheck` | `tsc --noEmit`. |
-| `npm test` | Suite de Vitest (usa `prisma/test.db`, no toca `dev.db`). |
+| `npm test` | Suite de Vitest contra `TEST_DATABASE_URL` (esquema `test`, no toca producción). |
 | `npm run smoke` | Comprueba rutas públicas, protegidas y APIs contra un servidor en marcha. |
 | `npm run db:push` | Sincroniza el esquema de Prisma. |
 | `npm run db:seed` | Siembra catálogo, combos y administrador. |
-| `npm run db:reset` | Borra `dev.db`, recrea el esquema y vuelve a sembrar. |
+| `npm run db:reset` | Recrea el esquema en `DIRECT_URL` y vuelve a sembrar. **Borra los datos reales.** |
 
 `BASE_URL=https://dominio.com npm run smoke` permite auditar un despliegue real.
 
@@ -194,7 +196,7 @@ npm run smoke     # con el servidor levantado
 ```
 
 La suite cubre cálculo de carrito y combos, formato de moneda, plantillas de WhatsApp, esquemas de
-validación y el flujo real de creación de pedidos contra una base SQLite temporal (incluye descuento
+validación y el flujo real de creación de pedidos contra un esquema PostgreSQL aislado (incluye descuento
 de combo, productos agotados, inactivos e inexistentes y transiciones de estado).
 
 ---

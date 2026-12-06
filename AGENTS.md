@@ -1,15 +1,15 @@
 # AGENTS.md — NØVIX DIGITAL STORE
 
 ## Stack
-Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Motion · Prisma 6 + SQLite · Vitest.
+Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Motion · Prisma 6 + PostgreSQL (Supabase) · Vitest.
 
 ## Comandos
 - `npm run dev` — servidor en el puerto 12000.
 - `npm run setup` — instala, genera Prisma, crea la BD y siembra datos.
 - `npm run build` / `npm start` — build de producción y arranque.
-- `npm run lint` (ESLint flat config) · `npm run typecheck` (tsc --noEmit) · `npm test` (Vitest).
+- `npm run lint` (ESLint flat config) · `npm run typecheck` (tsc --noEmit) · `npm test` (Vitest contra `TEST_DATABASE_URL`, esquema `test`).
 - `npx tsx scripts/smoke.ts` — comprueba rutas públicas, admin y API (requiere el servidor arriba).
-- `npm run db:reset` — borra `prisma/dev.db`, aplica el esquema y vuelve a sembrar. **Borra pedidos reales.**
+- `npm run db:reset` — recrea el esquema en `DIRECT_URL` y vuelve a sembrar. **Borra pedidos reales.**
 
 ## Convenciones
 - Idioma de la interfaz: español (es-MX). Código e identificadores en inglés.
@@ -27,3 +27,4 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
 - Borrar/crear rutas con el dev server arriba deja tipos obsoletos en `.next/types` y `tsc` falla: borrar `.next` y reiniciar.
 - `X-Frame-Options: DENY` en `next.config.ts` impide incrustar la tienda en iframes (incluido un harness de previsualización).
 - Tests: los fixtures de `CartItem` necesitan `accent`, `art`, `priceVerified` y `categoryName`.
+- `DATABASE_URL` usa el pooler de Supabase (6543, `pgbouncer=true`); `DIRECT_URL` (5432) es obligatorio para `prisma db push` y el seed.

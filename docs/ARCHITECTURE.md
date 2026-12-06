@@ -15,7 +15,7 @@ administrativo usa Server Actions protegidas.
 Cliente (RSC + componentes cliente)
    │  fetch / Server Actions
    ▼
-API Routes  ──►  Servicios (reglas de negocio)  ──►  Prisma  ──►  SQLite / PostgreSQL
+API Routes  ──►  Servicios (reglas de negocio)  ──►  Prisma  ──►  PostgreSQL
    ▲                    │
    └── Zod, rate limit, HMAC, sesión
 ```
@@ -155,7 +155,7 @@ Respuestas de error uniformes (`{ ok: false, error }`) mediante `src/lib/http.ts
 ## 8. Límites conocidos y siguientes pasos
 
 1. **Rate limit en memoria**: válido para una instancia. Con varias réplicas, mover a Redis/Upstash.
-2. **SQLite en desarrollo**: para producción usar PostgreSQL y ejecutar `prisma migrate deploy`.
+2. **PostgreSQL único**: desarrollo, pruebas y producción usan el mismo motor; la suite trabaja en el esquema `test`.
 3. **Webhook de pagos**: implementado el contrato genérico; adaptar el mapeo de eventos al proveedor
    elegido (Stripe, Mercado Pago, Conekta…).
 4. **Analítica propia**: suficiente para el panel; si se requiere atribución avanzada, añadir un

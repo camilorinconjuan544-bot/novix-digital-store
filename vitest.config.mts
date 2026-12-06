@@ -1,3 +1,4 @@
+import "dotenv/config";
 import path from "node:path";
 import { defineConfig } from "vitest/config";
 
@@ -14,7 +15,8 @@ export default defineConfig({
     globalSetup: ["tests/global-setup.ts"],
     env: {
       NODE_ENV: "test",
-      DATABASE_URL: "file:./test.db",
+      DATABASE_URL: process.env.TEST_DATABASE_URL ?? "",
+      DIRECT_URL: process.env.TEST_DATABASE_URL ?? "",
     },
   },
 });
