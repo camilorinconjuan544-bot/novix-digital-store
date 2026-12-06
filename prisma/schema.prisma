@@ -1,0 +1,181 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  tagline     String
+  description String
+  accent      String
+  art         String
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  name          String
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id])
+  tagline       String
+  description   String
+  modality      String
+  duration      String
+  conditions    String
+  price         Int
+  comparePrice  Int?
+  currency      String      @default("MXN")
+  availability  String      @default("available")
+  badge         String?
+  accent        String      @default("#A020F0")
+  art           String      @default("orb")
+  featured      Boolean     @default(false)
+  active        Boolean     @default(true)
+  priceVerified Boolean     @default(false)
+  sortOrder     Int         @default(0)
+  items         OrderItem[]
+  events        SiteEvent[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([categoryId])
+  @@index([active, sortOrder])
+}
+
+model Combo {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  name            String
+  tagline         String
+  description     String
+  productSlugs    String    @default("[]")
+  discountPercent Int       @default(0)
+  startsAt        DateTime?
+  endsAt          DateTime?
+  active          Boolean   @default(true)
+  accent          String    @default("#B7FF00")
+  art             String    @default("stack")
+  sortOrder       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Order {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  customerName  String
+  customerEmail String
+  customerPhone String
+  paymentMethod String
+  status        String       @default("pending")
+  subtotal      Int
+  discount      Int          @default(0)
+  comboSlug     String?
+  total         Int
+  currency      String       @default("MXN")
+  notes         String?
+  adminNotes    String?
+  source        String       @default("web")
+  items         OrderItem[]
+  events        OrderEvent[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([customerEmail])
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name      String
+  slug      String
+  modality  String
+  duration  String
+  unitPrice Int
+  quantity  Int
+  lineTotal Int
+
+  @@index([orderId])
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    String
+  note      String?
+  actor     String   @default("system")
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("admin")
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  sessions     Session[]
+  createdAt    DateTime  @default(now())
+}
+
+model Session {
+  id        String    @id
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  userAgent String?
+  createdAt DateTime  @default(now())
+
+  @@index([adminId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model SiteEvent {
+  id          String   @id @default(cuid())
+  type        String
+  path        String?
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productSlug String?
+  value       Int?
+  meta        String?
+  createdAt   DateTime @default(now())
+
+  @@index([type, createdAt])
+  @@index([productSlug])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

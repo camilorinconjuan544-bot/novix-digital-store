@@ -1,0 +1,29 @@
+# AGENTS.md — NØVIX DIGITAL STORE
+
+## Stack
+Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Motion · Prisma 6 + SQLite · Vitest.
+
+## Comandos
+- `npm run dev` — servidor en el puerto 12000.
+- `npm run setup` — instala, genera Prisma, crea la BD y siembra datos.
+- `npm run build` / `npm start` — build de producción y arranque.
+- `npm run lint` (ESLint flat config) · `npm run typecheck` (tsc --noEmit) · `npm test` (Vitest).
+- `npx tsx scripts/smoke.ts` — comprueba rutas públicas, admin y API (requiere el servidor arriba).
+- `npm run db:reset` — borra `prisma/dev.db`, aplica el esquema y vuelve a sembrar. **Borra pedidos reales.**
+
+## Convenciones
+- Idioma de la interfaz: español (es-MX). Código e identificadores en inglés.
+- Precios: se guardan en **centavos** (`Int`), se formatean con `src/lib/money.ts`. `Price` y `formatMoney` son la única vía de salida.
+- Datos del catálogo en `prisma/seed.ts`; los precios sembrados son **referencia** (`priceVerified: false`) y la tienda los marca con `REF`.
+- Servicios de datos en `src/lib/services/*`; nunca consultar Prisma desde componentes de cliente.
+- Server actions del panel en `src/app/admin/actions.ts`, con `requireAdmin()` y validación en `src/lib/validation.ts`.
+- Sesiones: cookie `novix_session` con token hasheado (tabla `AdminSession`); sin secretos en el cliente.
+- Webhook de pagos: `src/app/api/webhooks/payments/route.ts`, firma HMAC SHA256 con `PAYMENT_WEBHOOK_SECRET`.
+- Marca: colores y tipografías en `src/app/globals.css` (`@theme`), logo en `src/components/brand/Logo.tsx`, mascota en `src/components/brand/Mascot.tsx` (variantes `main | controller | headphones | promo | support | loading | campaign`).
+- Toda animación debe respetar `prefers-reduced-motion` (ver `globals.css`).
+
+## Trampas conocidas
+- `next lint` ya no existe en este proyecto: el script usa `eslint .` con `eslint.config.mjs` (flat config de `eslint-config-next`).
+- Borrar/crear rutas con el dev server arriba deja tipos obsoletos en `.next/types` y `tsc` falla: borrar `.next` y reiniciar.
+- `X-Frame-Options: DENY` en `next.config.ts` impide incrustar la tienda en iframes (incluido un harness de previsualización).
+- Tests: los fixtures de `CartItem` necesitan `accent`, `art`, `priceVerified` y `categoryName`.

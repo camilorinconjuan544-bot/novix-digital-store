@@ -1,0 +1,252 @@
+import { randomBytes } from "node:crypto";
+import { prisma } from "../prisma";
+import type { CheckoutInput } from "../validation";
+import type { OrderStatus } from "../types";
+import { resolveComboDiscount } from "./combos";
+
+export const STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
+  pending: ["awaiting_payment", "cancelled"],
+  awaiting_payment: ["paid", "cancelled"],
+  paid: ["processing", "cancelled"],
+  processing: ["delivered", "cancelled"],
+  delivered: [],
+  cancelled: [],
+};
+
+export class OrderError extends Error {
+  status: number;
+  constructor(message: string, status = 400) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function randomCode(): string {
+  const bytes = randomBytes(6);
+  let code = "";
+  for (const byte of bytes) code += CODE_ALPHABET[byte % CODE_ALPHABET.length];
+  return `NVX-${code}`;
+}
+
+async function uniqueOrderCode(): Promise<string> {
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    const code = randomCode();
+    const exists = await prisma.order.findUnique({ where: { code }, select: { id: true } });
+    if (!exists) return code;
+  }
+  throw new OrderError("No se pudo generar el folio del pedido", 500);
+}
+
+export async function createOrder(input: CheckoutInput) {
+  const uniqueSlugs = Array.from(new Set(input.items.map((item) => item.slug)));
+  const products = await prisma.product.findMany({
+    where: { slug: { in: uniqueSlugs }, active: true },
+  });
+
+  if (products.length !== uniqueSlugs.length) {
+    throw new OrderError("Uno de los servicios ya no está disponible. Actualiza tu carrito.", 409);
+  }
+
+  const soldOut = products.find((product) => product.availability === "sold_out");
+  if (soldOut) {
+    throw new OrderError(`${soldOut.name} no tiene disponibilidad en este momento.`, 409);
+  }
+
+  const lines = input.items.map((item) => {
+    const product = products.find((entry) => entry.slug === item.slug)!;
+    return {
+      productId: product.id,
+      name: product.name,
+      slug: product.slug,
+      modality: product.modality,
+      duration: product.duration,
+      unitPrice: product.price,
+      quantity: item.quantity,
+      lineTotal: product.price * item.quantity,
+    };
+  });
+
+  const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
+
+  let discount = 0;
+  let comboName: string | null = null;
+  let appliedComboSlug: string | null = null;
+  if (input.comboSlug) {
+    const combo = await resolveComboDiscount(
+      input.comboSlug,
+      lines.map((line) => ({ slug: line.slug, price: line.unitPrice, quantity: line.quantity })),
+    );
+    if (combo) {
+      discount = Math.min(combo.discount, subtotal);
+      comboName = combo.comboName;
+      appliedComboSlug = input.comboSlug;
+    }
+  }
+
+  const total = subtotal - discount;
+  const code = await uniqueOrderCode();
+
+  const order = await prisma.$transaction(async (tx) => {
+    const created = await tx.order.create({
+      data: {
+        code,
+        customerName: input.customerName,
+        customerEmail: input.customerEmail,
+        customerPhone: input.customerPhone,
+        paymentMethod: input.paymentMethod,
+        status: "pending",
+        subtotal,
+        discount,
+        comboSlug: appliedComboSlug,
+        total,
+        notes: input.notes ? input.notes : null,
+        items: { create: lines },
+      },
+      include: { items: true },
+    });
+
+    await tx.orderEvent.create({
+      data: {
+        orderId: created.id,
+        status: "pending",
+        actor: "cliente",
+        note: comboName ? `Pedido con ${comboName}` : "Pedido creado desde la tienda",
+      },
+    });
+
+    await tx.siteEvent.create({
+      data: {
+        type: "order_created",
+        path: "/checkout",
+        value: total,
+        meta: JSON.stringify({ code, items: lines.length }),
+      },
+    });
+
+    return created;
+  });
+
+  return order;
+}
+
+export async function getOrderByCode(code: string) {
+  return prisma.order.findUnique({
+    where: { code },
+    include: { items: true, events: { orderBy: { createdAt: "asc" } } },
+  });
+}
+
+export async function listOrders(options?: { status?: string; query?: string; take?: number }) {
+  const query = options?.query?.trim();
+  return prisma.order.findMany({
+    where: {
+      ...(options?.status && options.status !== "all" ? { status: options.status } : {}),
+      ...(query
+        ? {
+            OR: [
+              { code: { contains: query } },
+              { customerName: { contains: query } },
+              { customerEmail: { contains: query } },
+              { customerPhone: { contains: query } },
+            ],
+          }
+        : {}),
+    },
+    include: { items: true },
+    orderBy: { createdAt: "desc" },
+    take: options?.take ?? 100,
+  });
+}
+
+export async function updateOrderStatus(params: {
+  orderId: string;
+  status: OrderStatus;
+  actor: string;
+  note?: string;
+}) {
+  const order = await prisma.order.findUnique({ where: { id: params.orderId } });
+  if (!order) throw new OrderError("Pedido no encontrado", 404);
+
+  const current = order.status as OrderStatus;
+  if (current === params.status) return order;
+
+  const allowed = STATUS_TRANSITIONS[current] ?? [];
+  if (!allowed.includes(params.status)) {
+    throw new OrderError(
+      `Transición no permitida: ${current} → ${params.status}`,
+      422,
+    );
+  }
+
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.order.update({
+      where: { id: order.id },
+      data: { status: params.status },
+    });
+    await tx.orderEvent.create({
+      data: {
+        orderId: order.id,
+        status: params.status,
+        actor: params.actor,
+        note: params.note ? params.note.slice(0, 300) : null,
+      },
+    });
+    await tx.auditLog.create({
+      data: {
+        actor: params.actor,
+        action: "order.status",
+        entity: "Order",
+        entityId: order.id,
+        detail: JSON.stringify({ from: current, to: params.status, code: order.code }),
+      },
+    });
+    return updated;
+  });
+}
+
+export async function updateOrderNotes(orderId: string, adminNotes: string, actor: string) {
+  const updated = await prisma.order.update({
+    where: { id: orderId },
+    data: { adminNotes: adminNotes.slice(0, 1000) },
+  });
+  await prisma.auditLog.create({
+    data: {
+      actor,
+      action: "order.notes",
+      entity: "Order",
+      entityId: orderId,
+    },
+  });
+  return updated;
+}
+
+export async function getOrderStats() {
+  const [byStatus, revenue, totalOrders, todayOrders] = await Promise.all([
+    prisma.order.groupBy({ by: ["status"], _count: { _all: true } }),
+    prisma.order.aggregate({
+      where: { status: { in: ["paid", "processing", "delivered"] } },
+      _sum: { total: true },
+      _avg: { total: true },
+    }),
+    prisma.order.count(),
+    prisma.order.count({
+      where: { createdAt: { gte: new Date(new Date().setHours(0, 0, 0, 0)) } },
+    }),
+  ]);
+
+  const statusCounts = byStatus.reduce<Record<string, number>>((acc, row) => {
+    acc[row.status] = row._count._all;
+    return acc;
+  }, {});
+
+  return {
+    statusCounts,
+    revenue: revenue._sum.total ?? 0,
+    averageTicket: Math.round(revenue._avg.total ?? 0),
+    totalOrders,
+    todayOrders,
+    pendingOrders: (statusCounts.pending ?? 0) + (statusCounts.awaiting_payment ?? 0),
+  };
+}
