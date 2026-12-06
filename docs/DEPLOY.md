@@ -61,6 +61,9 @@ npm run db:seed
 > La suite de pruebas escribe en el esquema `test` de la misma base (variable
 > `TEST_DATABASE_URL`), así que nunca toca los datos de producción. `prisma db push` recrea ese
 > esquema en cada `npm test`.
+>
+> El desarrollo local usa el esquema `dev` de esa misma base. Producción vive en `public`. Un
+> `npm run db:reset` local solo afecta `dev`.
 
 ---
 
