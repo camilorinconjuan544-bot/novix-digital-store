@@ -1,5 +1,13 @@
 # AGENTS.md — NØVIX DIGITAL STORE
 
+## Producción
+- Tienda: https://novix-digital-store.vercel.app · Panel: /admin
+- Repo: github.com/camilorinconjuan544-bot/novix-digital-store (deploy automático desde `main`)
+- BD: PostgreSQL en Supabase (`novix-digital-store`, us-east-1, pooler `aws-2-us-east-1`)
+- Variables en Vercel: `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_STORE_NAME`,
+  `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CONTACT_EMAIL`, `PAYMENT_WEBHOOK_SECRET`.
+- `NEXT_PUBLIC_SITE_URL` se incrusta en el build: cambiarlo exige redeploy.
+
 ## Stack
 Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Motion · Prisma 6 + PostgreSQL (Supabase) · Vitest.
 
