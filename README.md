@@ -67,9 +67,12 @@ Las credenciales del administrador salen de `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PAS
 
 | Variable | Requerida | Descripción |
 | --- | --- | --- |
-| `DATABASE_URL` | Sí | PostgreSQL. En Supabase, el pooler en modo transacción (puerto 6543) con `?pgbouncer=true&connection_limit=1`. |
+| `DATABASE_URL` | Sí | PostgreSQL. En local apunta al esquema `dev`; en producción, al pooler en modo transacción (6543) con `?pgbouncer=true&connection_limit=1` sobre `public`. |
 | `DIRECT_URL` | Sí | Conexión de sesión (puerto 5432) para `db push`, seed y migraciones. |
 | `TEST_DATABASE_URL` | Solo tests | PostgreSQL de pruebas; la suite usa el esquema `test`. |
+
+Tres esquemas conviven en la misma base: `dev` (tu máquina), `public` (producción) y `test`
+(Vitest). Así `npm run db:reset` en local nunca puede borrar pedidos reales.
 | `NEXT_PUBLIC_SITE_URL` | Sí | URL pública, usada en metadatos, sitemap y Open Graph. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Sí | Número de WhatsApp Business, solo dígitos con lada internacional. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | Correo público de contacto (por defecto `hola@novix.store`). |
