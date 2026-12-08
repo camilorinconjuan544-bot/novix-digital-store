@@ -60,7 +60,7 @@ export default async function AdminLoginPage({
               role="status"
               className="mt-6 border border-acid/40 bg-acid/10 px-3 py-2 text-[0.75rem] leading-relaxed text-acid"
             >
-              Contraseña actualizada. Entra con la nueva; ese código de recuperación ya no sirve.
+              Contraseña actualizada. Entra con la nueva; el código que usaste ya no funciona.
             </p>
           )}
           <div className="mt-8">

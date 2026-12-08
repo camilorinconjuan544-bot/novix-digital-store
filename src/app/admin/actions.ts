@@ -1,5 +1,6 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -33,6 +34,19 @@ import {
   normalizeRecoveryCode,
 } from "@/lib/recovery";
 import {
+  EMAIL_CODE_PURPOSE,
+  EMAIL_CODE_TTL_MINUTES,
+  emailCodeExpiry,
+  emailCodeIsUsable,
+  emailCodeMatches,
+  generateEmailCode,
+  hashEmailCode,
+  normalizeEmailCode,
+} from "@/lib/email-code";
+import { mailConfigured, passwordResetEmail, sendMail } from "@/lib/mail";
+
+
+import {
   consumeBackupCode,
   formatSecretForDisplay,
   generateBackupCodes,
@@ -41,6 +55,15 @@ import {
   otpauthUrl,
   verifyTotp,
 } from "@/lib/totp";
+
+/** Mensaje de espera legible: minutos cuando la ventana es larga. */
+function waitMessage(seconds: number): string {
+  if (seconds >= 90) {
+    const minutes = Math.ceil(seconds / 60);
+    return `Demasiados intentos. Vuelve en ${minutes} minutos.`;
+  }
+  return `Demasiados intentos. Espera ${seconds} segundos.`;
+}
 
 export type ActionState = {
   ok: boolean;
@@ -60,6 +83,19 @@ export type SecurityState = {
 } | null;
 
 export type RecoveryState = {
+  ok: boolean;
+  message: string;
+} | null;
+
+export type EmailCodeState = {
+  ok: boolean;
+  message: string;
+  /** "verify" cuando el formulario debe pedir el código y la contraseña nueva. */
+  step?: "verify";
+  delivered?: boolean;
+} | null;
+
+export type TeamState = {
   ok: boolean;
   message: string;
 } | null;
@@ -116,15 +152,32 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
     const blocked = perEmail.ok ? perIp : perEmail;
     return {
       ok: false,
-      message: `Demasiados intentos. Espera ${blocked.retryAfterSeconds} segundos.`,
+      message: waitMessage(blocked.retryAfterSeconds),
     };
   }
 
   const admin = await prisma.adminUser.findUnique({ where: { email: parsed.data.email } });
   const passwordValid = await verifyPassword(parsed.data.password, admin?.passwordHash ?? DUMMY_HASH);
-  const valid = Boolean(admin?.active) && passwordValid;
 
-  if (!admin || !valid) {
+  if (admin && passwordValid && !admin.active) {
+    await prisma.auditLog.create({
+      data: {
+        actor: admin.email,
+        action: "auth.login_blocked",
+        entity: "AdminUser",
+        entityId: admin.id,
+        detail: JSON.stringify({ ip, reason: "inactive" }),
+      },
+    });
+    return {
+      ok: false,
+      field: "email",
+      message:
+        "La contraseña es correcta, pero esta cuenta está desactivada: un propietario debe reactivarla.",
+    };
+  }
+
+  if (!admin || !passwordValid) {
     await prisma.auditLog.create({
       data: {
         actor: parsed.data.email,
@@ -133,7 +186,17 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
         detail: JSON.stringify({ ip, stage: "password" }),
       },
     });
-    return { ok: false, message: "Credenciales incorrectas." };
+    // Los intentos que quedan se cuentan antes de gastar este, de ahí el +1.
+    const left = Math.max(perEmail.remaining + 1, 0);
+    const suffix =
+      left <= 2
+        ? ` Te queda${left === 1 ? "" : "n"} ${left} intento${left === 1 ? "" : "s"} antes del bloqueo temporal.`
+        : "";
+    return {
+      ok: false,
+      field: "password",
+      message: `Correo o contraseña incorrectos. Revisa mayúsculas y que el correo sea el del panel.${suffix}`,
+    };
   }
 
   if (admin.totpEnabledAt && admin.totpSecret) return startOtpStep(admin);
@@ -161,7 +224,7 @@ async function completeOtpLogin(params: {
       ok: false,
       otpRequired: true,
       challenge: params.challenge,
-      message: `Demasiados intentos. Espera ${limit.retryAfterSeconds} segundos.`,
+      message: waitMessage(limit.retryAfterSeconds),
     };
   }
 
@@ -722,7 +785,7 @@ export async function recoverPasswordAction(
     const blocked = perEmail.ok ? perIp : perEmail;
     return {
       ok: false,
-      message: `Demasiados intentos. Espera ${blocked.retryAfterSeconds} segundos.`,
+      message: waitMessage(blocked.retryAfterSeconds),
     };
   }
 
@@ -851,4 +914,364 @@ export async function logoutEverywhereAction(): Promise<void> {
     detail: { revoked },
   });
   redirect("/admin/seguridad?cerradas=1");
+}
+
+const EMAIL_CODE_MIGRATION_HINT =
+  "Esta función necesita la migración de la base de datos. Ejecuta `npm run db:deploy`.";
+
+/**
+ * Primer paso de la recuperación por correo: genera un código de 6 dígitos, lo
+ * guarda hasheado y lo envía. La respuesta es la misma exista o no la cuenta,
+ * para no revelar qué correos tienen acceso al panel.
+ */
+export async function requestEmailCodeAction(
+  _prev: EmailCodeState,
+  formData: FormData,
+): Promise<EmailCodeState> {
+  const headerStore = await headers();
+  const ip = clientIpFromHeaders(headerStore);
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+
+  const emailCheck = loginSchema.shape.email.safeParse(email);
+  if (!emailCheck.success) {
+    return { ok: false, message: "Escribe un correo válido, por ejemplo admin@novix.store." };
+  }
+
+  const [perEmail, perIp] = await Promise.all([
+    rateLimit(`code:email:${email}`, 3, 15 * 60 * 1000),
+    rateLimit(`code:ip:${ip}`, 10, 15 * 60 * 1000),
+  ]);
+  if (!perEmail.ok || !perIp.ok) {
+    const blocked = perEmail.ok ? perIp : perEmail;
+    return {
+      ok: false,
+      message: `Demasiadas solicitudes. Espera ${blocked.retryAfterSeconds} segundos e intenta otra vez.`,
+    };
+  }
+
+  const verifyStep = {
+    ok: true,
+    step: "verify" as const,
+    message: `Si ese correo pertenece a una cuenta del panel, enviamos un código de 6 dígitos. Vence en ${EMAIL_CODE_TTL_MINUTES} minutos.`,
+  };
+
+  const admin = await prisma.adminUser.findUnique({
+    where: { email },
+    select: { id: true, email: true, active: true },
+  });
+
+  if (!admin?.active) {
+    await logAudit({
+      actor: email,
+      action: "auth.email_code_requested",
+      entity: "AdminUser",
+      detail: { ip, delivered: false, reason: "sin_cuenta_activa" },
+    });
+    return verifyStep;
+  }
+
+  const code = generateEmailCode();
+  const recordId = randomUUID();
+
+  try {
+    await prisma.$transaction([
+      prisma.adminEmailCode.updateMany({
+        where: { adminId: admin.id, purpose: EMAIL_CODE_PURPOSE, usedAt: null },
+        data: { usedAt: new Date() },
+      }),
+      prisma.adminEmailCode.create({
+        data: {
+          id: recordId,
+          adminId: admin.id,
+          codeHash: hashEmailCode(recordId, code),
+          purpose: EMAIL_CODE_PURPOSE,
+          expiresAt: emailCodeExpiry(),
+        },
+      }),
+    ]);
+  } catch (error) {
+    if (isMissingTable(error)) return { ok: false, message: EMAIL_CODE_MIGRATION_HINT };
+    throw error;
+  }
+
+  const result = await sendMail({ to: admin.email, ...passwordResetEmail(code, EMAIL_CODE_TTL_MINUTES) });
+
+  if (!result.sent) {
+    // Sin proveedor de correo el código solo existe aquí; sirve para operar el
+    // panel desde el servidor mientras se configura RESEND_API_KEY.
+    console.warn(`[admin-recovery] correo no enviado (${result.error}). Código de ${admin.email}: ${code}`);
+  }
+
+  await logAudit({
+    actor: admin.email,
+    action: "auth.email_code_requested",
+    entity: "AdminUser",
+    entityId: admin.id,
+    detail: { ip, delivered: result.sent, error: result.error ?? null },
+  });
+
+  if (!result.sent) {
+    return {
+      ok: mailConfigured(),
+      step: "verify",
+      delivered: false,
+      message: mailConfigured()
+        ? "El código se generó pero el envío del correo falló. Pide uno nuevo en unos minutos o usa un código de recuperación guardado."
+        : "No hay proveedor de correo configurado (RESEND_API_KEY): el código quedó en el log del servidor. Configúralo para recibirlo por correo o usa un código de recuperación guardado.",
+    };
+  }
+
+  return { ...verifyStep, delivered: true };
+}
+
+/** Segundo paso: valida el código del correo y cambia la contraseña. */
+export async function resetPasswordWithEmailCodeAction(
+  _prev: RecoveryState,
+  formData: FormData,
+): Promise<RecoveryState> {
+  const headerStore = await headers();
+  const ip = clientIpFromHeaders(headerStore);
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const code = String(formData.get("code") ?? "");
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  const emailCheck = loginSchema.shape.email.safeParse(email);
+  if (!emailCheck.success) return { ok: false, message: "Escribe un correo válido." };
+
+  if (normalizeEmailCode(code).length !== 6) {
+    return { ok: false, message: "El código del correo tiene 6 dígitos." };
+  }
+
+  const passwordCheck = newPasswordSchema.safeParse(password);
+  if (!passwordCheck.success) {
+    return { ok: false, message: passwordCheck.error.issues[0]?.message ?? "Contraseña inválida." };
+  }
+  if (password !== confirm) return { ok: false, message: "La confirmación no coincide." };
+
+  const [perEmail, perIp] = await Promise.all([
+    rateLimit(`code-verify:email:${email}`, 10, 15 * 60 * 1000),
+    rateLimit(`code-verify:ip:${ip}`, 20, 15 * 60 * 1000),
+  ]);
+  if (!perEmail.ok || !perIp.ok) {
+    const blocked = perEmail.ok ? perIp : perEmail;
+    return {
+      ok: false,
+      message: waitMessage(blocked.retryAfterSeconds),
+    };
+  }
+
+  const admin = await prisma.adminUser.findUnique({
+    where: { email },
+    select: { id: true, email: true, active: true },
+  });
+
+  let rows: { id: string; codeHash: string; attempts: number; expiresAt: Date; usedAt: Date | null }[] = [];
+  if (admin?.active) {
+    try {
+      rows = await prisma.adminEmailCode.findMany({
+        where: { adminId: admin.id, purpose: EMAIL_CODE_PURPOSE, usedAt: null },
+        orderBy: { createdAt: "desc" },
+        take: 5,
+        select: { id: true, codeHash: true, attempts: true, expiresAt: true, usedAt: true },
+      });
+    } catch (error) {
+      if (isMissingTable(error)) return { ok: false, message: EMAIL_CODE_MIGRATION_HINT };
+      throw error;
+    }
+  }
+
+  const candidate = admin?.active
+    ? rows.find((row) => emailCodeIsUsable(row) && emailCodeMatches(row.id, row.codeHash, code))
+    : undefined;
+
+  if (!admin?.active || !candidate) {
+    const newest = rows[0];
+    if (newest) {
+      await prisma.adminEmailCode.update({
+        where: { id: newest.id },
+        data: { attempts: { increment: 1 } },
+      });
+    }
+    await logAudit({
+      actor: email,
+      action: "auth.email_code_failed",
+      entity: "AdminUser",
+      entityId: admin?.id,
+      detail: { ip },
+    });
+    return { ok: false, message: "El código no es válido o ya venció. Pide uno nuevo." };
+  }
+
+  const passwordHash = await hashPassword(password);
+  await prisma.$transaction([
+    prisma.adminEmailCode.update({ where: { id: candidate.id }, data: { usedAt: new Date() } }),
+    prisma.adminUser.update({ where: { id: admin.id }, data: { passwordHash } }),
+    prisma.session.deleteMany({ where: { adminId: admin.id } }),
+  ]);
+
+  await logAudit({
+    actor: admin.email,
+    action: "auth.password_recovered_email",
+    entity: "AdminUser",
+    entityId: admin.id,
+    detail: { ip, userAgent: headerStore.get("user-agent")?.slice(0, 200) ?? null },
+  });
+
+  redirect("/admin/login?recuperado=1");
+}
+
+async function requireOwner() {
+  const admin = await currentAdmin();
+  return admin.role === "owner" ? admin : null;
+}
+
+const TEAM_ROLES = new Set(["owner", "admin"]);
+
+/** Alta de un usuario del panel. Solo el propietario reparte accesos. */
+export async function createTeamMemberAction(
+  _prev: TeamState,
+  formData: FormData,
+): Promise<TeamState> {
+  const owner = await requireOwner();
+  if (!owner) {
+    return { ok: false, message: "Solo el propietario de la tienda puede crear usuarios." };
+  }
+
+  const name = sanitizeText(String(formData.get("name") ?? ""), 80);
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const role = String(formData.get("role") ?? "admin").trim();
+  const password = String(formData.get("password") ?? "");
+
+  if (name.length < 2) return { ok: false, message: "Escribe el nombre de la persona." };
+
+  const emailCheck = loginSchema.shape.email.safeParse(email);
+  if (!emailCheck.success) return { ok: false, message: "Escribe un correo válido." };
+  if (!TEAM_ROLES.has(role)) return { ok: false, message: "Elige un rol válido." };
+
+  const passwordCheck = newPasswordSchema.safeParse(password);
+  if (!passwordCheck.success) {
+    return { ok: false, message: passwordCheck.error.issues[0]?.message ?? "Contraseña inválida." };
+  }
+
+  const existing = await prisma.adminUser.findUnique({ where: { email }, select: { id: true } });
+  if (existing) return { ok: false, message: "Ya existe una cuenta con ese correo." };
+
+  const created = await prisma.adminUser.create({
+    data: { name, email, role, passwordHash: await hashPassword(password) },
+    select: { id: true },
+  });
+
+  await logAudit({
+    actor: owner.email,
+    action: "team.member_created",
+    entity: "AdminUser",
+    entityId: created.id,
+    detail: { email, role },
+  });
+  revalidatePath("/admin/usuarios");
+
+  return { ok: true, message: `${name} ya puede entrar con ${email}.` };
+}
+
+/** Activa, desactiva, cambia el rol o repone la contraseña de otro usuario. */
+export async function updateTeamMemberAction(
+  _prev: TeamState,
+  formData: FormData,
+): Promise<TeamState> {
+  const owner = await requireOwner();
+  if (!owner) {
+    return { ok: false, message: "Solo el propietario de la tienda puede cambiar el equipo." };
+  }
+
+  const id = String(formData.get("id") ?? "");
+  const op = String(formData.get("op") ?? "");
+
+  const target = await prisma.adminUser.findUnique({
+    where: { id },
+    select: { id: true, email: true, name: true, role: true, active: true },
+  });
+  if (!target) return { ok: false, message: "Ese usuario ya no existe." };
+
+  const otherActiveOwners = await prisma.adminUser.count({
+    where: { role: "owner", active: true, NOT: { id: target.id } },
+  });
+
+  if (op === "activate" || op === "deactivate") {
+    const active = op === "activate";
+    if (!active && target.id === owner.id) {
+      return { ok: false, message: "No puedes desactivar tu propia cuenta." };
+    }
+    if (!active && target.role === "owner" && otherActiveOwners === 0) {
+      return { ok: false, message: "Debe quedar al menos un propietario activo." };
+    }
+
+    await prisma.adminUser.update({ where: { id: target.id }, data: { active } });
+    if (!active) await prisma.session.deleteMany({ where: { adminId: target.id } });
+    await logAudit({
+      actor: owner.email,
+      action: active ? "team.member_activated" : "team.member_deactivated",
+      entity: "AdminUser",
+      entityId: target.id,
+      detail: { email: target.email },
+    });
+    revalidatePath("/admin/usuarios");
+    return {
+      ok: true,
+      message: active
+        ? `${target.name} ya puede volver a entrar.`
+        : `${target.name} ya no puede entrar; sus sesiones quedaron cerradas.`,
+    };
+  }
+
+  if (op === "role") {
+    const role = String(formData.get("role") ?? "").trim();
+    if (!TEAM_ROLES.has(role)) return { ok: false, message: "Elige un rol válido." };
+    if (role === target.role) return { ok: true, message: "Ese ya es su rol." };
+    if (target.id === owner.id && role !== "owner") {
+      return { ok: false, message: "No puedes quitarte el rol de propietario." };
+    }
+    if (target.role === "owner" && target.active && otherActiveOwners === 0) {
+      return { ok: false, message: "Debe quedar al menos un propietario activo." };
+    }
+
+    await prisma.adminUser.update({ where: { id: target.id }, data: { role } });
+    await logAudit({
+      actor: owner.email,
+      action: "team.role_changed",
+      entity: "AdminUser",
+      entityId: target.id,
+      detail: { email: target.email, from: target.role, to: role },
+    });
+    revalidatePath("/admin/usuarios");
+    return {
+      ok: true,
+      message: `${target.name}: rol ${role === "owner" ? "propietario" : "administrador"}.`,
+    };
+  }
+
+  if (op === "password") {
+    const password = String(formData.get("password") ?? "");
+    const passwordCheck = newPasswordSchema.safeParse(password);
+    if (!passwordCheck.success) {
+      return { ok: false, message: passwordCheck.error.issues[0]?.message ?? "Contraseña inválida." };
+    }
+
+    await prisma.adminUser.update({
+      where: { id: target.id },
+      data: { passwordHash: await hashPassword(password) },
+    });
+    await prisma.session.deleteMany({ where: { adminId: target.id } });
+    await logAudit({
+      actor: owner.email,
+      action: "team.password_reset",
+      entity: "AdminUser",
+      entityId: target.id,
+      detail: { email: target.email },
+    });
+    revalidatePath("/admin/usuarios");
+    return { ok: true, message: `Contraseña de ${target.name} actualizada; sus sesiones quedaron cerradas.` };
+  }
+
+  return { ok: false, message: "Acción desconocida." };
 }

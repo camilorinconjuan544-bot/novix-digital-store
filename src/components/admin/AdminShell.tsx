@@ -8,7 +8,7 @@ import { Logo } from "@/components/brand/Logo";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { logoutAction } from "@/app/admin/actions";
 
-const NAV: { href: string; label: string; icon: IconName }[] = [
+const NAV: { href: string; label: string; icon: IconName; ownerOnly?: boolean }[] = [
   { href: "/admin", label: "Resumen", icon: "home" },
   { href: "/admin/productos", label: "Productos", icon: "package" },
   { href: "/admin/pedidos", label: "Pedidos", icon: "cart" },
@@ -16,6 +16,7 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin/promociones", label: "Promociones", icon: "gift" },
   { href: "/admin/analiticas", label: "Analíticas", icon: "chart" },
   { href: "/admin/seguridad", label: "Seguridad", icon: "lock" },
+  { href: "/admin/usuarios", label: "Equipo", icon: "users", ownerOnly: true },
 ];
 
 export function AdminShell({
@@ -30,7 +31,7 @@ export function AdminShell({
 
   const nav = (
     <nav className="flex flex-col gap-1">
-      {NAV.map((item) => {
+      {NAV.filter((item) => !item.ownerOnly || user.role === "owner").map((item) => {
         const active =
           item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
         return (

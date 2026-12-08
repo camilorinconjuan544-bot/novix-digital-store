@@ -70,9 +70,6 @@ Las credenciales del administrador salen de `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PAS
 | `DATABASE_URL` | Sí | PostgreSQL. En local apunta al esquema `dev`; en producción, al pooler en modo transacción (6543) con `?pgbouncer=true&connection_limit=1` sobre `public`. |
 | `DIRECT_URL` | Sí | Conexión de sesión (puerto 5432) para `db push`, seed y migraciones. |
 | `TEST_DATABASE_URL` | Solo tests | PostgreSQL de pruebas; la suite usa el esquema `test`. |
-
-Tres esquemas conviven en la misma base: `dev` (tu máquina), `public` (producción) y `test`
-(Vitest). Así `npm run db:reset` en local nunca puede borrar pedidos reales.
 | `NEXT_PUBLIC_SITE_URL` | Sí | URL pública, usada en metadatos, sitemap y Open Graph. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Sí | Número de WhatsApp Business, solo dígitos con lada internacional. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | Correo público de contacto (por defecto `hola@novix.store`). |
@@ -82,6 +79,11 @@ Tres esquemas conviven en la misma base: `dev` (tu máquina), `public` (producci
 | `CRON_SECRET` | No | Secreto que Vercel envía como `Authorization: Bearer` al job de `/api/cron/analytics`. Sin él, el endpoint solo acepta llamadas desde localhost. |
 | `ANALYTICS_RETENTION_DAYS` | No | Días de eventos crudos que se conservan (por defecto `90`). |
 | `CSP_ENFORCE` | No | `1` cambia la Content-Security-Policy de *report-only* a bloqueante. Actívalo solo cuando la política no registre violaciones legítimas. |
+| `RESEND_API_KEY` | No | Proveedor de correo para los códigos de recuperación del panel. Sin ella el código se escribe en el log del servidor y la pantalla lo avisa. |
+| `MAIL_FROM` | No | Remitente verificado en Resend (`NØVIX <no-reply@tudominio>`). |
+
+Tres esquemas conviven en la misma base: `dev` (tu máquina), `public` (producción) y `test`
+(Vitest). Así `npm run db:reset` en local nunca puede borrar pedidos reales.
 
 No se requieren claves privadas en el frontend. Ninguna credencial de cliente se almacena.
 
@@ -129,7 +131,8 @@ npm run admin:password
 | `/faq`, `/contacto` | Preguntas frecuentes y compositor de mensajes para WhatsApp. |
 | `/terminos`, `/privacidad` | Documentos legales. |
 | `/admin/login` | Acceso al panel (público). |
-| `/admin/recuperar` | Recuperación de acceso con un código de un solo uso (público). |
+| `/admin/recuperar` | Recuperación de acceso: código al correo o código guardado (público). |
+| `/admin/usuarios` | Equipo del panel: altas, roles, bajas y reposición de contraseñas (solo propietario). |
 | `/admin`, `/admin/productos`, `/admin/pedidos`, `/admin/clientes`, `/admin/promociones`, `/admin/analiticas` | Panel privado. |
 | `/api/orders` | Creación de pedidos (POST). |
 | `/api/events` | Analítica de primera parte (POST, mismo origen, con rate limit). |
@@ -205,12 +208,18 @@ Checklist de producción: [`docs/DEPLOY.md`](docs/DEPLOY.md).
   fija el proxy y no puede falsificar el cliente.
 - Segundo factor TOTP obligatorio si el administrador lo activa, con códigos de respaldo de un solo
   uso. La contraseña se cambia desde `/admin/seguridad` y la acción revoca las demás sesiones.
-- Códigos de recuperación (`/admin/seguridad`): ocho códigos `XXXX-XXXX-XXXX-XXXX` de 64 bits que se
-  guardan hasheados (SHA-256) y sirven una sola vez. Si se pierde la contraseña, `/admin/recuperar`
-  pide correo + código + contraseña nueva, revoca todas las sesiones y deja el cambio en auditoría.
-  Si además se perdió el teléfono, el código también se acepta en el paso del segundo factor. No se
-  envía correo: sin un proveedor configurado, el código guardado fuera del panel es el único rescate
-  y el último recurso sigue siendo `npm run admin:password` en el servidor.
+- Recuperación por correo (`/admin/recuperar`): pide un código de 6 dígitos a `AdminEmailCode`
+  (hash SHA-256 con sal por registro, vence en 10 minutos, 5 intentos y un solo uso). Con el código
+  se pone la contraseña nueva y se cierran todas las sesiones. La respuesta es la misma exista o no
+  la cuenta, y los envíos tienen rate limit por correo y por IP. Con `RESEND_API_KEY` sale por
+  Resend; sin ella queda en el log del servidor y la pantalla lo dice.
+- Códigos guardados (`/admin/seguridad`): ocho códigos `XXXX-XXXX-XXXX-XXXX` de 64 bits, hasheados y
+  de un solo uso, para cuando no hay acceso al correo. También se aceptan en el paso del segundo
+  factor, que es el único camino si además se perdió el teléfono. El último recurso sigue siendo
+  `npm run admin:password` en el servidor.
+- Equipo (`/admin/usuarios`, solo propietario): altas con contraseña temporal, cambio de rol,
+  desactivación (cierra sesiones) y reposición de contraseña. Un administrador no puede tocarlo, y
+  nunca puede quedar la tienda sin un propietario activo. Cada movimiento queda en `AuditLog`.
 - Pedidos idempotentes: el checkout envía `Idempotency-Key` y `POST /api/orders` devuelve el pedido
   ya creado (`replayed: true`) en lugar de duplicarlo si el cliente reintenta.
 - Content-Security-Policy generada en el middleware. Arranca en modo *report-only*; `CSP_ENFORCE=1`
@@ -283,7 +292,8 @@ DATABASE_URL="...public" DIRECT_URL="...:5432/postgres" npx prisma migrate deplo
 `1_audit_hardening` usa `IF NOT EXISTS` justamente por eso: si la base ya había ganado parte de
 esas columnas por fuera del historial, la migración solo crea lo que falta en lugar de abortar.
 
-`2_admin_recovery_codes` sigue el mismo criterio: crea la tabla `AdminRecoveryCode` solo si falta.
+`2_admin_recovery_codes` y `3_admin_email_codes` siguen el mismo criterio: crean `AdminRecoveryCode`
+y `AdminEmailCode` solo si faltan.
 
 Después, cada cambio de `schema.prisma` se acompaña de su migración (`npm run db:migrate`) y se
 aplica con `npm run db:deploy`. CI verifica con `prisma migrate diff --exit-code` que las migraciones

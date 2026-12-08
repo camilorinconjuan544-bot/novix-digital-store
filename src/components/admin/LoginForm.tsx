@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { loginAction, type ActionState } from "@/app/admin/actions";
 import { Icon } from "@/components/ui/Icon";
@@ -8,7 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 const ERROR_ID = "login-error";
 const OTP_HINT_ID = "login-otp-hint";
 const INPUT =
-  "chamfer-sm h-11 w-full border border-line bg-void px-3 text-sm outline-none transition focus:border-acid/60";
+  "chamfer-sm h-12 w-full border bg-void px-3 text-sm outline-none transition focus:border-acid/60";
 const LABEL = "mb-1.5 block font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/45";
 
 export function LoginForm({ next }: { next?: string | null }) {
@@ -19,10 +19,35 @@ export function LoginForm({ next }: { next?: string | null }) {
   const [showPassword, setShowPassword] = useState(false);
   const [capsLock, setCapsLock] = useState(false);
   const [state, action, pending] = useActionState<ActionState, FormData>(loginAction, null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const otpRef = useRef<HTMLInputElement>(null);
+  const [seenState, setSeenState] = useState<ActionState | null>(null);
+
+  // Cada respuesta nueva limpia la contraseña equivocada; el correo se conserva.
+  if (state !== seenState) {
+    setSeenState(state);
+    if (state && !state.ok && state.field === "password") setPassword("");
+  }
+
+  useEffect(() => {
+    if (!state || state.ok) return;
+    if (state.field === "password") passwordRef.current?.focus();
+    else if (state.field === "email") emailRef.current?.focus();
+    else if (state.field === "otp") otpRef.current?.focus();
+  }, [state]);
 
   const failed = Boolean(state && !state.ok);
   const challenge = state?.challenge ?? null;
   const otpStep = Boolean(state?.otpRequired && challenge);
+
+  const emailInvalid = failed && state?.field === "email";
+  const passwordInvalid = failed && state?.field === "password";
+  const otpInvalid = failed && state?.field === "otp";
+  const showRecoveryLink = failed && !otpStep;
+
+  const border = (invalid: boolean) =>
+    invalid ? "border-red-500/60 focus:border-red-500/60" : "border-line";
 
   const trackCapsLock = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (typeof event.getModifierState === "function") {
@@ -46,6 +71,7 @@ export function LoginForm({ next }: { next?: string | null }) {
             <input
               type="text"
               name="otp"
+              ref={otpRef}
               inputMode="text"
               autoComplete="one-time-code"
               autoCapitalize="characters"
@@ -54,10 +80,11 @@ export function LoginForm({ next }: { next?: string | null }) {
               required
               maxLength={19}
               placeholder="123456 o A1B2-C3D4-E5F6-7890"
+              aria-invalid={otpInvalid || undefined}
               aria-describedby={OTP_HINT_ID}
-              className={`${INPUT} font-mono tracking-[0.3em]`}
+              className={`${INPUT} ${border(otpInvalid)} font-mono tracking-[0.3em]`}
             />
-            <span id={OTP_HINT_ID} className="mt-1.5 block text-[0.65rem] text-bone/40">
+            <span id={OTP_HINT_ID} className="mt-1.5 block text-[0.65rem] leading-relaxed text-bone/40">
               De tu app autenticadora, un código de respaldo o uno de recuperación.
             </span>
           </label>
@@ -69,24 +96,34 @@ export function LoginForm({ next }: { next?: string | null }) {
             <input
               type="email"
               name="email"
+              ref={emailRef}
               autoComplete="username"
               required
               autoFocus
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="admin@novix.store"
-              aria-invalid={failed || undefined}
+              aria-invalid={emailInvalid || undefined}
               aria-describedby={failed ? ERROR_ID : undefined}
-              className={INPUT}
+              className={`${INPUT} ${border(emailInvalid)}`}
             />
           </label>
 
           <label className="block">
-            <span className={LABEL}>Contraseña</span>
+            <span className="flex items-baseline justify-between">
+              <span className={LABEL}>Contraseña</span>
+              <Link
+                href="/admin/recuperar"
+                className="mb-1.5 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-bone/40 transition hover:text-acid"
+              >
+                ¿La olvidaste?
+              </Link>
+            </span>
             <span className="relative block">
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
+                ref={passwordRef}
                 autoComplete="current-password"
                 required
                 value={password}
@@ -94,9 +131,9 @@ export function LoginForm({ next }: { next?: string | null }) {
                 onKeyDown={trackCapsLock}
                 onKeyUp={trackCapsLock}
                 placeholder="••••••••••"
-                aria-invalid={failed || undefined}
+                aria-invalid={passwordInvalid || undefined}
                 aria-describedby={failed ? ERROR_ID : undefined}
-                className={`${INPUT} pr-20`}
+                className={`${INPUT} ${border(passwordInvalid)} pr-20`}
               />
               <button
                 type="button"
@@ -110,30 +147,34 @@ export function LoginForm({ next }: { next?: string | null }) {
             </span>
             {capsLock && (
               <span className="mt-1.5 block text-[0.65rem] text-amber-300/80">
-                Bloq Mayús está activo.
+                Bloq Mayús está activo: la contraseña distingue mayúsculas.
               </span>
             )}
           </label>
-
-          <div className="flex justify-end">
-            <Link
-              href="/admin/recuperar"
-              className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-bone/40 transition hover:text-acid"
-            >
-              ¿Perdiste la contraseña?
-            </Link>
-          </div>
         </>
       )}
 
       {failed && (
-        <p
+        <div
           id={ERROR_ID}
           role="alert"
-          className="border border-red-500/40 bg-red-500/10 px-3 py-2 text-[0.75rem] text-red-300"
+          aria-live="polite"
+          className="border border-red-500/40 bg-red-500/10 px-3 py-2.5"
         >
-          {state?.message}
-        </p>
+          <p className="flex items-start gap-2 text-[0.78rem] leading-relaxed text-red-200">
+            <Icon name="alert" size={14} className="mt-0.5 shrink-0" />
+            <span>{state?.message}</span>
+          </p>
+          {showRecoveryLink && (
+            <Link
+              href="/admin/recuperar"
+              className="mt-2 inline-flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-acid transition hover:text-[#c8ff2e]"
+            >
+              Recuperar acceso con un código
+              <Icon name="arrowRight" size={12} />
+            </Link>
+          )}
+        </div>
       )}
 
       <button

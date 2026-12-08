@@ -141,7 +141,22 @@ model AdminUser {
   totpBackupCodes String?
   sessions        Session[]
   recoveryCodes   AdminRecoveryCode[]
+  emailCodes      AdminEmailCode[]
   createdAt       DateTime  @default(now())
+}
+
+model AdminEmailCode {
+  id        String    @id @default(cuid())
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  codeHash  String
+  purpose   String    @default("password_reset")
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([adminId, purpose, createdAt])
 }
 
 model AdminRecoveryCode {

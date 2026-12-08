@@ -43,6 +43,13 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
   retención `ANALYTICS_RETENTION_DAYS`.
 - Admin: TOTP con códigos de respaldo y cambio de contraseña están en `/admin/seguridad`; el login
   pide OTP solo si `totpEnabledAt` está definido. `revokeOtherSessions()` cierra el resto de sesiones.
+- Recuperación por correo: `requestEmailCodeAction` guarda un código de 6 dígitos en `AdminEmailCode`
+  (hash con sal por registro, TTL 10 min, 5 intentos) y lo manda con `src/lib/mail.ts` (Resend vía
+  `RESEND_API_KEY`; sin la clave solo queda en el log del servidor). `resetPasswordWithEmailCodeAction`
+  lo consume y revoca sesiones. La respuesta no revela si el correo existe.
+- Equipo: `/admin/usuarios` es solo para `role === "owner"`; las acciones lo vuelven a comprobar con
+  `requireOwner()`. Nunca permitas desactivar o degradar al último propietario activo ni la propia
+  cuenta. Un `admin` gestiona la tienda, no al equipo.
 - Recuperación de acceso: `/admin/recuperar` (pública, en `PUBLIC_ADMIN_PATHS` del middleware) pide
   correo + código de recuperación + contraseña nueva. Los códigos viven en `AdminRecoveryCode`
   (hash SHA-256, `usedAt` para el consumo único) y se generan en `/admin/seguridad` con la contraseña
