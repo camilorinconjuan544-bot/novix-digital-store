@@ -1,7 +1,12 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
-export async function GET() {
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const title = searchParams.get("title")?.trim().slice(0, 90) || null;
+  const subtitle = searchParams.get("subtitle")?.trim().slice(0, 70) || "CATÁLOGO DIGITAL";
+
   return new ImageResponse(
     (
       <div
@@ -51,23 +56,40 @@ export async function GET() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10, position: "relative" }}>
-          <span style={{ color: "#B7FF00", fontSize: 16, letterSpacing: 6 }}>CATÁLOGO DIGITAL</span>
-          <span
-            style={{
-              color: "#F5F3EE",
-              fontSize: 92,
-              fontWeight: 800,
-              lineHeight: 0.95,
-              letterSpacing: -3,
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <span>EL ENTRETENIMIENTO</span>
-            <span>
-              NO TIENE <span style={{ color: "#B7FF00" }}>LÍMITES.</span>
-            </span>
+          <span style={{ color: "#B7FF00", fontSize: 16, letterSpacing: 6 }}>
+            {subtitle.toUpperCase()}
           </span>
+          {title ? (
+            <span
+              style={{
+                color: "#F5F3EE",
+                fontSize: title.length > 40 ? 62 : 82,
+                fontWeight: 800,
+                lineHeight: 0.98,
+                letterSpacing: -2,
+                display: "flex",
+              }}
+            >
+              {title}
+            </span>
+          ) : (
+            <span
+              style={{
+                color: "#F5F3EE",
+                fontSize: 92,
+                fontWeight: 800,
+                lineHeight: 0.95,
+                letterSpacing: -3,
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <span>EL ENTRETENIMIENTO</span>
+              <span>
+                NO TIENE <span style={{ color: "#B7FF00" }}>LÍMITES.</span>
+              </span>
+            </span>
+          )}
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", position: "relative" }}>

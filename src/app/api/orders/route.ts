@@ -4,7 +4,6 @@ import { createOrder, OrderError } from "@/lib/services/orders";
 import { assertSameOrigin, clientIp, jsonError, jsonOk } from "@/lib/http";
 import { rateLimit } from "@/lib/rate-limit";
 import { PAYMENT_METHOD_MAP } from "@/lib/constants";
-import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
   if (!assertSameOrigin(request)) return jsonError("Origen no permitido", 403);
@@ -35,16 +34,6 @@ export async function POST(request: Request) {
   try {
     const order = await createOrder(parsed.data);
     const method = PAYMENT_METHOD_MAP[parsed.data.paymentMethod];
-
-    await prisma.auditLog.create({
-      data: {
-        actor: "cliente",
-        action: "order.create",
-        entity: "Order",
-        entityId: order.id,
-        detail: JSON.stringify({ code: order.code, total: order.total, items: order.items.length }),
-      },
-    });
 
     return jsonOk(
       {

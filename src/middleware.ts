@@ -2,10 +2,14 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const SESSION_COOKIE = "novix_session";
 
+function isAdminPath(pathname: string): boolean {
+  return pathname === "/admin" || pathname.startsWith("/admin/");
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
+  if (isAdminPath(pathname) && pathname !== "/admin/login") {
     const session = request.cookies.get(SESSION_COOKIE)?.value;
     if (!session) {
       const url = request.nextUrl.clone();
@@ -15,12 +19,10 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // Las cabeceras de seguridad (X-Frame-Options, Referrer-Policy, etc.) viven en
+  // next.config.ts; duplicarlas aquí las sobrescribía con valores más laxos.
   const response = NextResponse.next();
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("X-Frame-Options", "SAMEORIGIN");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
+  if (isAdminPath(pathname) || pathname.startsWith("/api")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   return response;

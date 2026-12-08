@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { addItem as addToCart, computeTotals, removeItem, updateQuantity } from "@/lib/cart";
+import { addItem as addToCart, comboPrice, computeTotals, removeItem, updateQuantity } from "@/lib/cart";
 import type { CartItem, CartTotals } from "@/lib/types";
 import { track } from "@/lib/track";
 
@@ -191,8 +191,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       .filter((item) => combo.productSlugs.includes(item.slug))
       .reduce((sum, item) => sum + item.price * Math.min(item.quantity, 1), 0);
     if (eligible <= 0) return base;
-    const discount = Math.round((eligible * combo.discountPercent) / 100);
-    return computeTotals(items, discount);
+    // Misma función que el servidor para que el total mostrado no difiera del
+    // total guardado por redondeos distintos.
+    const { savings } = comboPrice(eligible, combo.discountPercent);
+    return computeTotals(items, savings);
   }, [items, combo]);
 
   const value = useMemo<CartContextValue>(

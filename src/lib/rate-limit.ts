@@ -32,10 +32,3 @@ export function rateLimit(key: string, limit: number, windowMs: number): RateLim
 export function resetRateLimits() {
   buckets.clear();
 }
-
-export function cleanupExpiredBuckets() {
-  const now = Date.now();
-  for (const [key, bucket] of buckets) {
-    if (bucket.resetAt <= now) buckets.delete(key);
-  }
-}

@@ -28,7 +28,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: `${product.name} — ${STORE_NAME}`,
       description: product.tagline,
       url: `${SITE_URL}/producto/${product.slug}`,
-      images: [{ url: "/api/og", width: 1200, height: 630, alt: product.name }],
+      images: [
+        {
+          url: `/api/og?title=${encodeURIComponent(product.name)}&subtitle=${encodeURIComponent(product.category.name)}`,
+          width: 1200,
+          height: 630,
+          alt: product.name,
+        },
+      ],
     },
   };
 }

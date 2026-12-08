@@ -7,6 +7,7 @@ import { ORDER_STATUSES, ORDER_STATUS_MAP, PAYMENT_METHOD_MAP } from "@/lib/cons
 import { formatMoney } from "@/lib/money";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getOrderByCode } from "@/lib/services/orders";
+import { maskEmail, maskPhone } from "@/lib/mask";
 import type { OrderStatus, PaymentMethod } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -169,13 +170,16 @@ export default async function OrderPage({
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-bone/35">Correo</dt>
-                <dd className="truncate text-right text-bone/80">{order.customerEmail}</dd>
+                <dd className="truncate text-right text-bone/80">{maskEmail(order.customerEmail)}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-bone/35">WhatsApp</dt>
-                <dd className="text-right text-bone/80">{order.customerPhone}</dd>
+                <dd className="text-right text-bone/80">{maskPhone(order.customerPhone)}</dd>
               </div>
             </dl>
+            <p className="mt-3 font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.1em] text-bone/25">
+              Por privacidad mostramos los datos de contacto de forma parcial
+            </p>
           </div>
 
           <a

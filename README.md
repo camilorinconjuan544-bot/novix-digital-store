@@ -181,12 +181,15 @@ Checklist de producción: [`docs/DEPLOY.md`](docs/DEPLOY.md).
   `httpOnly`, `sameSite=lax` y `secure` en producción.
 - Contraseñas con bcrypt (coste 12).
 - Validación Zod en cliente y servidor; saneamiento de teléfono y correo.
-- Rate limit en memoria para `POST /api/orders` y `POST /api/events`; mismo origen obligatorio en
-  analítica y honeypot en el checkout.
+- Rate limit en memoria para `POST /api/orders`, `POST /api/events` y el login del panel. La IP del
+  cliente se toma de `x-real-ip` o del último salto de `x-forwarded-for` (`src/lib/http.ts`), el que
+  fija el proxy y no puede falsificar el cliente.
 - Webhooks de pago con HMAC SHA-256 y comparación en tiempo constante; el monto se contrasta con el
-  total del pedido.
-- Cabeceras de seguridad (`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options`, `Referrer-Policy`,
-  `Permissions-Policy`) desde `src/middleware.ts`.
+  total del pedido. Una transición de estado no permitida responde 4xx (no 500) y queda en auditoría.
+- Cabeceras de seguridad (`X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`,
+  `Permissions-Policy`) declaradas una sola vez en `next.config.ts`, para todas las rutas.
+- La ficha pública `/pedido/[code]` muestra correo y teléfono enmascarados (`src/lib/mask.ts`): el
+  folio no basta para cosechar datos de contacto.
 - Nunca se piden ni almacenan contraseñas de plataformas del cliente.
 
 ### WhatsApp Business
@@ -213,8 +216,14 @@ npm run smoke     # con el servidor levantado
 ```
 
 La suite cubre cálculo de carrito y combos, formato de moneda, plantillas de WhatsApp, esquemas de
-validación y el flujo real de creación de pedidos contra un esquema PostgreSQL aislado (incluye descuento
-de combo, productos agotados, inactivos e inexistentes y transiciones de estado).
+validación (incluidas fechas de combos), utilidades de seguridad (IP de proxy, mismo origen, rate
+limit, enmascarado de datos) y el flujo real de creación de pedidos contra un esquema PostgreSQL
+aislado (incluye descuento de combo, productos agotados, inactivos e inexistentes y transiciones de
+estado, entre ellas el paso directo de `pending` a `paid` que dispara el webhook).
+
+Cada push a `main` y cada pull request ejecutan `.github/workflows/ci.yml`: instala dependencias,
+genera Prisma, corre tipos, lint, pruebas, build de producción y el smoke test contra un PostgreSQL
+17 efímero.
 
 ---
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkoutSchema, loginSchema, productSchema } from "@/lib/validation";
+import { comboSchema, checkoutSchema, loginSchema, productSchema } from "@/lib/validation";
 
 const validCheckout = {
   customerName: "Cliente Prueba",
@@ -91,5 +91,49 @@ describe("productSchema", () => {
 
   it("rejects malformed accent colors", () => {
     expect(productSchema.safeParse({ ...base, accent: "purple" }).success).toBe(false);
+  });
+});
+
+describe("comboSchema", () => {
+  const base = {
+    slug: "combo-nuevo",
+    name: "Combo nuevo",
+    tagline: "Dos servicios juntos",
+    description: "Descripción suficientemente larga para pasar la validación.",
+    productSlugs: ["netflix", "spotify"],
+    discountPercent: 10,
+    startsAt: "",
+    endsAt: "",
+  };
+
+  it("accepts a combo without dates", () => {
+    expect(comboSchema.safeParse(base).success).toBe(true);
+  });
+
+  it("accepts an end date after the start date", () => {
+    const result = comboSchema.safeParse({
+      ...base,
+      startsAt: "2026-01-01",
+      endsAt: "2026-02-01",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects an end date before the start date", () => {
+    const result = comboSchema.safeParse({
+      ...base,
+      startsAt: "2026-02-01",
+      endsAt: "2026-01-01",
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects unparseable dates", () => {
+    const result = comboSchema.safeParse({ ...base, endsAt: "no-es-fecha" });
+    expect(result.success).toBe(false);
+  });
+
+  it("requires at least two products", () => {
+    expect(comboSchema.safeParse({ ...base, productSlugs: ["netflix"] }).success).toBe(false);
   });
 });

@@ -5,7 +5,9 @@ import type { OrderStatus } from "../types";
 import { resolveComboDiscount } from "./combos";
 
 export const STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
-  pending: ["awaiting_payment", "cancelled"],
+  // Un pago confirmado (webhook) puede llegar antes de que el equipo marque el
+  // pedido como "awaiting_payment", así que pending → paid es válido.
+  pending: ["awaiting_payment", "paid", "cancelled"],
   awaiting_payment: ["paid", "cancelled"],
   paid: ["processing", "cancelled"],
   processing: ["delivered", "cancelled"],
@@ -125,6 +127,17 @@ export async function createOrder(input: CheckoutInput) {
       },
     });
 
+    // Dentro de la misma transacción: si el pedido se crea, queda auditado.
+    await tx.auditLog.create({
+      data: {
+        actor: "cliente",
+        action: "order.create",
+        entity: "Order",
+        entityId: created.id,
+        detail: JSON.stringify({ code, total, items: lines.length }),
+      },
+    });
+
     return created;
   });
 
@@ -146,10 +159,10 @@ export async function listOrders(options?: { status?: string; query?: string; ta
       ...(query
         ? {
             OR: [
-              { code: { contains: query } },
-              { customerName: { contains: query } },
-              { customerEmail: { contains: query } },
-              { customerPhone: { contains: query } },
+              { code: { contains: query, mode: "insensitive" } },
+              { customerName: { contains: query, mode: "insensitive" } },
+              { customerEmail: { contains: query, mode: "insensitive" } },
+              { customerPhone: { contains: query, mode: "insensitive" } },
             ],
           }
         : {}),
@@ -181,10 +194,19 @@ export async function updateOrderStatus(params: {
   }
 
   return prisma.$transaction(async (tx) => {
-    const updated = await tx.order.update({
-      where: { id: order.id },
+    // Actualización condicionada al estado leído: si otro proceso (webhook,
+    // otro admin) cambió el pedido en medio, no se aplica una transición
+    // calculada sobre datos obsoletos.
+    const changed = await tx.order.updateMany({
+      where: { id: order.id, status: current },
       data: { status: params.status },
     });
+    if (changed.count === 0) {
+      throw new OrderError(
+        "El pedido cambió de estado mientras lo actualizabas. Recarga e intenta de nuevo.",
+        409,
+      );
+    }
     await tx.orderEvent.create({
       data: {
         orderId: order.id,
@@ -202,7 +224,7 @@ export async function updateOrderStatus(params: {
         detail: JSON.stringify({ from: current, to: params.status, code: order.code }),
       },
     });
-    return updated;
+    return tx.order.findUniqueOrThrow({ where: { id: order.id } });
   });
 }
 

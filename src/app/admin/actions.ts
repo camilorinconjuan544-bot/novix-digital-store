@@ -14,7 +14,7 @@ import {
 import { rateLimit } from "@/lib/rate-limit";
 import { loginSchema, productSchema, comboSchema, orderStatusSchema } from "@/lib/validation";
 import { updateOrderNotes, updateOrderStatus, OrderError } from "@/lib/services/orders";
-import { sanitizeText } from "@/lib/http";
+import { clientIpFromHeaders, sanitizeText } from "@/lib/http";
 import type { OrderStatus } from "@/lib/types";
 
 export type ActionState = { ok: boolean; message: string; field?: string } | null;
@@ -41,10 +41,7 @@ function toCents(value: FormDataEntryValue | null): number {
 
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const headerStore = await headers();
-  const ip =
-    headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    headerStore.get("x-real-ip") ||
-    "unknown";
+  const ip = clientIpFromHeaders(headerStore);
 
   const parsed = loginSchema.safeParse({
     email: formData.get("email"),
@@ -133,6 +130,8 @@ export async function saveProductAction(_prev: ActionState, formData: FormData):
   }
 
   if (id) {
+    const existing = await prisma.product.findUnique({ where: { id }, select: { id: true } });
+    if (!existing) return { ok: false, message: "El producto ya no existe." };
     await prisma.product.update({ where: { id }, data });
     await logAudit({ actor: session.email, action: "product.update", entity: "Product", entityId: id, detail: { slug: data.slug } });
     revalidatePath("/admin/productos");
@@ -220,6 +219,9 @@ export async function updateOrderStatusAction(formData: FormData): Promise<void>
   });
   if (!parsed.success) return;
 
+  const exists = await prisma.order.findUnique({ where: { id: orderId }, select: { id: true } });
+  if (!exists) redirect("/admin/pedidos?error=pedido-no-encontrado");
+
   try {
     await updateOrderStatus({
       orderId,
@@ -242,6 +244,8 @@ export async function updateOrderStatusAction(formData: FormData): Promise<void>
 export async function saveOrderNotesAction(formData: FormData): Promise<void> {
   const session = await requireSession();
   const orderId = String(formData.get("orderId") ?? "");
+  const exists = await prisma.order.findUnique({ where: { id: orderId }, select: { id: true } });
+  if (!exists) return;
   const notes = sanitizeText(String(formData.get("adminNotes") ?? ""), 1000);
   await updateOrderNotes(orderId, notes, session.email);
   revalidatePath(`/admin/pedidos/${orderId}`);
