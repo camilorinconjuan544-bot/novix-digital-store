@@ -35,8 +35,12 @@ export function middleware(request: NextRequest) {
     const session = request.cookies.get(SESSION_COOKIE)?.value;
     if (!session) {
       const url = request.nextUrl.clone();
+      const target = `${pathname}${request.nextUrl.search}`;
       url.pathname = "/admin/login";
       url.search = "";
+      // Solo se recuerda la ruta en navegaciones GET; el destino lo valida el
+      // servidor con `safeNextPath` antes de redirigir.
+      if (request.method === "GET" && target !== "/admin") url.searchParams.set("next", target);
       return NextResponse.redirect(url);
     }
   }

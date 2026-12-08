@@ -7,6 +7,7 @@ import {
   enableTotpAction,
   logoutEverywhereAction,
   regenerateBackupCodesAction,
+  revokeSessionAction,
   startTotpSetupAction,
   type SecurityState,
 } from "@/app/admin/actions";
@@ -57,10 +58,20 @@ export function SecuritySettings({
   enabled,
   pendingSecret,
   backupCodesRemaining,
+  lastLoginAt,
+  sessions,
 }: {
   enabled: boolean;
   pendingSecret: string | null;
   backupCodesRemaining: number;
+  lastLoginAt: string | null;
+  sessions: Array<{
+    id: string;
+    device: string;
+    startedAt: string;
+    expiresAt: string;
+    current: boolean;
+  }>;
 }) {
   const [setup, setSetup] = useState<SecurityState>(null);
   const [generating, setGenerating] = useState(false);
@@ -220,8 +231,44 @@ export function SecuritySettings({
       <section className={CARD}>
         <h2 className="font-mono text-sm font-bold uppercase tracking-[0.12em] text-bone">Sesiones</h2>
         <p className="mt-1 text-[0.78rem] leading-relaxed text-bone/50">
-          Cierra el acceso en cualquier otro dispositivo donde hayas entrado.
+          {lastLoginAt ? `Último acceso: ${lastLoginAt}. ` : ""}Cierra el acceso en cualquier
+          dispositivo que no reconozcas.
         </p>
+
+        <ul className="mt-4 divide-y divide-line/60 border border-line">
+          {sessions.map((entry) => (
+            <li
+              key={entry.id}
+              className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5"
+            >
+              <div className="min-w-0">
+                <p className="flex items-center gap-2 text-[0.8rem] text-bone">
+                  {entry.device}
+                  {entry.current && (
+                    <span className="border border-acid/40 bg-acid/10 px-1.5 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-acid">
+                      esta sesión
+                    </span>
+                  )}
+                </p>
+                <p className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-bone/35">
+                  Inició {entry.startedAt} · vence {entry.expiresAt}
+                </p>
+              </div>
+              {!entry.current && (
+                <form action={revokeSessionAction}>
+                  <input type="hidden" name="sessionId" value={entry.id} />
+                  <button type="submit" className={DANGER}>
+                    Cerrar
+                  </button>
+                </form>
+              )}
+            </li>
+          ))}
+          {sessions.length === 0 && (
+            <li className="px-3 py-2.5 text-[0.78rem] text-bone/40">No hay sesiones activas.</li>
+          )}
+        </ul>
+
         <form action={logoutEverywhereAction} className="mt-4">
           <button type="submit" className={DANGER}>
             <Icon name="logout" size={14} />
