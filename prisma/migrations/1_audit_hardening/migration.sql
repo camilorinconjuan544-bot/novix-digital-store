@@ -1,15 +1,20 @@
--- AlterTable
-ALTER TABLE "Order" ADD COLUMN     "idempotencyKey" TEXT,
-ADD COLUMN     "paidAt" TIMESTAMP(3),
-ADD COLUMN     "paymentRef" TEXT;
+-- Las columnas se agregan con IF NOT EXISTS porque la base de producción evolucionó
+-- fuera del historial de migraciones: parte de estos campos ya existen allí.
 
 -- AlterTable
-ALTER TABLE "AdminUser" ADD COLUMN     "totpBackupCodes" TEXT,
-ADD COLUMN     "totpEnabledAt" TIMESTAMP(3),
-ADD COLUMN     "totpSecret" TEXT;
+ALTER TABLE "Order"
+  ADD COLUMN IF NOT EXISTS "idempotencyKey" TEXT,
+  ADD COLUMN IF NOT EXISTS "paidAt" TIMESTAMP(3),
+  ADD COLUMN IF NOT EXISTS "paymentRef" TEXT;
+
+-- AlterTable
+ALTER TABLE "AdminUser"
+  ADD COLUMN IF NOT EXISTS "totpBackupCodes" TEXT,
+  ADD COLUMN IF NOT EXISTS "totpEnabledAt" TIMESTAMP(3),
+  ADD COLUMN IF NOT EXISTS "totpSecret" TEXT;
 
 -- CreateTable
-CREATE TABLE "AnalyticsDaily" (
+CREATE TABLE IF NOT EXISTS "AnalyticsDaily" (
     "day" TEXT NOT NULL,
     "pageViews" INTEGER NOT NULL DEFAULT 0,
     "productViews" INTEGER NOT NULL DEFAULT 0,
@@ -24,11 +29,10 @@ CREATE TABLE "AnalyticsDaily" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Order_idempotencyKey_key" ON "Order"("idempotencyKey");
+CREATE UNIQUE INDEX IF NOT EXISTS "Order_idempotencyKey_key" ON "Order"("idempotencyKey");
 
 -- CreateIndex
-CREATE INDEX "AuditLog_entity_entityId_idx" ON "AuditLog"("entity", "entityId");
+CREATE INDEX IF NOT EXISTS "AuditLog_entity_entityId_idx" ON "AuditLog"("entity", "entityId");
 
 -- CreateIndex
-CREATE INDEX "SiteEvent_createdAt_idx" ON "SiteEvent"("createdAt");
-
+CREATE INDEX IF NOT EXISTS "SiteEvent_createdAt_idx" ON "SiteEvent"("createdAt");

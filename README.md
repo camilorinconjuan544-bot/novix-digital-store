@@ -273,6 +273,9 @@ DATABASE_URL="...public" DIRECT_URL="...:5432/postgres" npx prisma migrate resol
 DATABASE_URL="...public" DIRECT_URL="...:5432/postgres" npx prisma migrate deploy
 ```
 
+`1_audit_hardening` usa `IF NOT EXISTS` justamente por eso: si la base ya había ganado parte de
+esas columnas por fuera del historial, la migración solo crea lo que falta en lugar de abortar.
+
 Después, cada cambio de `schema.prisma` se acompaña de su migración (`npm run db:migrate`) y se
 aplica con `npm run db:deploy`. CI verifica con `prisma migrate diff --exit-code` que las migraciones
 reproduzcan exactamente el esquema y la suite de Vitest recrea el esquema de pruebas con
