@@ -92,25 +92,12 @@ export async function getRelatedProducts(product: ProductView, limit = 3): Promi
   const related = await prisma.product.findMany({
     where: {
       active: true,
-      categoryId: (await prisma.product.findUnique({ where: { slug: product.slug } }))?.categoryId,
       slug: { not: product.slug },
+      category: { slug: product.category.slug },
     },
     include: { category: true },
     orderBy: { sortOrder: "asc" },
     take: limit,
   });
   return related.map(toProductView);
-}
-
-export async function getCatalogFacets() {
-  const [categories, products] = await Promise.all([getCategories(), getProducts()]);
-  return {
-    categories,
-    products,
-    total: products.length,
-    availability: products.reduce<Record<string, number>>((acc, product) => {
-      acc[product.availability] = (acc[product.availability] ?? 0) + 1;
-      return acc;
-    }, {}),
-  };
 }

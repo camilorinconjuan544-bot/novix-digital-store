@@ -1,16 +1,51 @@
 import { NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { checkoutSchema } from "@/lib/validation";
 import { createOrder, OrderError } from "@/lib/services/orders";
 import { assertSameOrigin, clientIp, jsonError, jsonOk } from "@/lib/http";
 import { rateLimit } from "@/lib/rate-limit";
-import { PAYMENT_METHOD_MAP } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
+import { PAYMENT_METHOD_MAP } from "@/lib/constants";
+import type { PaymentMethod } from "@/lib/types";
+
+const IDEMPOTENCY_HEADER = "idempotency-key";
+
+/** Clave que envía el navegador para que un reintento no duplique el pedido. */
+function readIdempotencyKey(request: Request): string | null {
+  const raw = request.headers.get(IDEMPOTENCY_HEADER)?.trim();
+  if (!raw || raw.length < 8 || raw.length > 100) return null;
+  return /^[A-Za-z0-9_-]+$/.test(raw) ? raw : null;
+}
+
+async function replayOrder(idempotencyKey: string) {
+  const existing = await prisma.order.findUnique({
+    where: { idempotencyKey },
+    include: { items: true },
+  });
+  if (!existing) return null;
+  const method = PAYMENT_METHOD_MAP[existing.paymentMethod as PaymentMethod];
+  return jsonOk(
+    {
+      order: {
+        code: existing.code,
+        total: existing.total,
+        subtotal: existing.subtotal,
+        discount: existing.discount,
+        status: existing.status,
+        paymentMethod: existing.paymentMethod,
+        paymentLabel: method?.label ?? existing.paymentMethod,
+      },
+      replayed: true,
+    },
+    200,
+  );
+}
 
 export async function POST(request: Request) {
   if (!assertSameOrigin(request)) return jsonError("Origen no permitido", 403);
 
   const ip = clientIp(request);
-  const limit = rateLimit(`orders:${ip}`, 8, 10 * 60 * 1000);
+  const limit = await rateLimit(`orders:${ip}`, 8, 10 * 60 * 1000);
   if (!limit.ok) {
     return jsonError("Demasiados intentos. Intenta de nuevo en unos minutos.", 429, {
       retryAfter: limit.retryAfterSeconds,
@@ -32,19 +67,15 @@ export async function POST(request: Request) {
     });
   }
 
-  try {
-    const order = await createOrder(parsed.data);
-    const method = PAYMENT_METHOD_MAP[parsed.data.paymentMethod];
+  const idempotencyKey = readIdempotencyKey(request);
+  if (idempotencyKey) {
+    const replayed = await replayOrder(idempotencyKey);
+    if (replayed) return replayed;
+  }
 
-    await prisma.auditLog.create({
-      data: {
-        actor: "cliente",
-        action: "order.create",
-        entity: "Order",
-        entityId: order.id,
-        detail: JSON.stringify({ code: order.code, total: order.total, items: order.items.length }),
-      },
-    });
+  try {
+    const order = await createOrder(parsed.data, { idempotencyKey });
+    const method = PAYMENT_METHOD_MAP[parsed.data.paymentMethod];
 
     return jsonOk(
       {
@@ -61,6 +92,12 @@ export async function POST(request: Request) {
       201,
     );
   } catch (error) {
+    // Dos peticiones simultáneas con la misma clave: la segunda choca contra el
+    // índice único y devuelve el pedido que sí se creó.
+    if (idempotencyKey && error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      const replayed = await replayOrder(idempotencyKey);
+      if (replayed) return replayed;
+    }
     if (error instanceof OrderError) return jsonError(error.message, error.status);
     console.error("order create failed", error);
     return jsonError("No pudimos generar el pedido. Intenta de nuevo.", 500);

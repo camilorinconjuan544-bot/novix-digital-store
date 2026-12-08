@@ -1,7 +1,8 @@
 import { cookies, headers } from "next/headers";
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
+import { clientIpFromHeaders } from "./http";
 
 const COOKIE_NAME = "novix_session";
 const SESSION_DAYS = 7;
@@ -56,6 +57,17 @@ export async function destroySession() {
   store.delete(COOKIE_NAME);
 }
 
+/** Cierra todas las sesiones del admin menos la actual. */
+export async function revokeOtherSessions(adminId: string): Promise<number> {
+  const store = await cookies();
+  const token = store.get(COOKIE_NAME)?.value;
+  if (!token) return 0;
+  const result = await prisma.session.deleteMany({
+    where: { adminId, NOT: { id: hashToken(token) } },
+  });
+  return result.count;
+}
+
 export async function getSession(): Promise<AdminSession | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
@@ -84,21 +96,11 @@ export async function requireAdmin(): Promise<AdminSession | null> {
   return getSession();
 }
 
-export function constantTimeEquals(a: string, b: string): boolean {
-  const bufferA = Buffer.from(a);
-  const bufferB = Buffer.from(b);
-  if (bufferA.length !== bufferB.length) return false;
-  return timingSafeEqual(bufferA, bufferB);
-}
-
 export async function getRequestMeta() {
   const headerStore = await headers();
   return {
     userAgent: headerStore.get("user-agent"),
-    ip:
-      headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      headerStore.get("x-real-ip") ||
-      "unknown",
+    ip: clientIpFromHeaders(headerStore),
   };
 }
 

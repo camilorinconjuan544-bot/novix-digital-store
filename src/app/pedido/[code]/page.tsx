@@ -7,6 +7,10 @@ import { ORDER_STATUSES, ORDER_STATUS_MAP, PAYMENT_METHOD_MAP } from "@/lib/cons
 import { formatMoney } from "@/lib/money";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getOrderByCode } from "@/lib/services/orders";
+import { headers } from "next/headers";
+import { clientIpFromHeaders } from "@/lib/http";
+import { rateLimit } from "@/lib/rate-limit";
+import { maskEmail, maskPhone } from "@/lib/mask";
 import type { OrderStatus, PaymentMethod } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +31,19 @@ export default async function OrderPage({
 }) {
   const { code } = await params;
   const { nuevo } = await searchParams;
+
+  const limit = await rateLimit(`pedido:${clientIpFromHeaders(await headers())}`, 30, 60 * 1000);
+  if (!limit.ok) {
+    return (
+      <div className="container-nx max-w-3xl py-20">
+        <h1 className="font-mono text-2xl font-bold text-bone">Demasiadas consultas</h1>
+        <p className="mt-3 text-sm leading-relaxed text-bone/55">
+          Espera un minuto antes de volver a consultar un pedido. Si necesitas ayuda inmediata,
+          escríbenos por WhatsApp.
+        </p>
+      </div>
+    );
+  }
   const order = await getOrderByCode(code.toUpperCase());
   if (!order) notFound();
 
@@ -169,13 +186,16 @@ export default async function OrderPage({
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-bone/35">Correo</dt>
-                <dd className="truncate text-right text-bone/80">{order.customerEmail}</dd>
+                <dd className="truncate text-right text-bone/80">{maskEmail(order.customerEmail)}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-bone/35">WhatsApp</dt>
-                <dd className="text-right text-bone/80">{order.customerPhone}</dd>
+                <dd className="text-right text-bone/80">{maskPhone(order.customerPhone)}</dd>
               </div>
             </dl>
+            <p className="mt-3 font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.1em] text-bone/25">
+              Por privacidad mostramos los datos de contacto de forma parcial
+            </p>
           </div>
 
           <a

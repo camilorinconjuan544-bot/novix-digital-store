@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+type HeaderReader = { get(name: string): string | null };
+
 export function jsonError(message: string, status = 400, extra: Record<string, unknown> = {}) {
   return NextResponse.json({ ok: false, error: message, ...extra }, { status });
 }
@@ -24,12 +26,31 @@ export function assertSameOrigin(request: Request): boolean {
   }
 }
 
+/**
+ * IP del cliente para rate limiting.
+ *
+ * `x-real-ip` lo fija el proxy de confianza (Vercel, Nginx). Si no está, se usa
+ * el ÚLTIMO salto de `x-forwarded-for`: es el que añade el proxy más cercano y
+ * no puede ser falsificado por el cliente, a diferencia del primero.
+ */
+export function clientIpFromHeaders(headerStore: HeaderReader): string {
+  const realIp = headerStore.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
+  const forwarded = headerStore.get("x-forwarded-for");
+  if (forwarded) {
+    const hops = forwarded
+      .split(",")
+      .map((hop) => hop.trim())
+      .filter(Boolean);
+    const lastHop = hops[hops.length - 1];
+    if (lastHop) return lastHop;
+  }
+  return "unknown";
+}
+
 export function clientIp(request: Request): string {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "unknown"
-  );
+  return clientIpFromHeaders(request.headers);
 }
 
 /** Limpia texto libre: sin caracteres de control, sin espacios repetidos. */
@@ -39,14 +60,4 @@ export function sanitizeText(value: string, maxLength = 500): string {
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLength);
-}
-
-/** Escapa HTML para cualquier inserción en correos o plantillas. */
-export function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }

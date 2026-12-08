@@ -2,10 +2,36 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const SESSION_COOKIE = "novix_session";
 
+/**
+ * CSP sin nonce: Next inyecta scripts inline para el payload RSC, así que la
+ * política se envía en modo reporte hasta validarla con tráfico real. Con
+ * `CSP_ENFORCE=1` pasa a bloquear.
+ */
+function contentSecurityPolicy(): string {
+  const isDev = process.env.NODE_ENV !== "production";
+  return [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "style-src 'self' 'unsafe-inline'",
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+    "connect-src 'self'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+}
+
+function isAdminPath(pathname: string): boolean {
+  return pathname === "/admin" || pathname.startsWith("/admin/");
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
+  if (isAdminPath(pathname) && pathname !== "/admin/login") {
     const session = request.cookies.get(SESSION_COOKIE)?.value;
     if (!session) {
       const url = request.nextUrl.clone();
@@ -15,12 +41,16 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // Las cabeceras de seguridad (X-Frame-Options, Referrer-Policy, etc.) viven en
+  // next.config.ts; duplicarlas aquí las sobrescribía con valores más laxos.
   const response = NextResponse.next();
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("X-Frame-Options", "SAMEORIGIN");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
+  response.headers.set(
+    process.env.CSP_ENFORCE === "1"
+      ? "Content-Security-Policy"
+      : "Content-Security-Policy-Report-Only",
+    contentSecurityPolicy(),
+  );
+  if (isAdminPath(pathname) || pathname.startsWith("/api")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   return response;

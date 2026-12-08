@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
 import { getCombos } from "@/lib/services/combos";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Combos y promociones",

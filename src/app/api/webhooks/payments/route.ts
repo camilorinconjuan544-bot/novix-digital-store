@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/prisma";
-import { updateOrderStatus } from "@/lib/services/orders";
+import { updateOrderStatus, OrderError } from "@/lib/services/orders";
 
 export const runtime = "nodejs";
 
@@ -63,12 +63,28 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: "Monto no coincide" }, { status: 409 });
     }
 
-    await updateOrderStatus({
-      orderId: order.id,
-      status: "paid",
-      actor: "webhook",
-      note: event.data?.providerRef ? `Referencia ${event.data.providerRef}` : "Pago confirmado por webhook",
-    });
+    try {
+      await updateOrderStatus({
+        orderId: order.id,
+        status: "paid",
+        actor: "webhook",
+        note: event.data?.providerRef ? `Referencia ${event.data.providerRef}` : "Pago confirmado por webhook",
+      });
+    } catch (error) {
+      if (error instanceof OrderError) {
+        await prisma.auditLog.create({
+          data: {
+            actor: "webhook",
+            action: "payment.transition_rejected",
+            entity: "Order",
+            entityId: order.id,
+            detail: JSON.stringify({ from: order.status, to: "paid", code: order.code }),
+          },
+        });
+        return NextResponse.json({ ok: false, error: error.message }, { status: error.status });
+      }
+      throw error;
+    }
     return NextResponse.json({ ok: true });
   }
 

@@ -15,6 +15,7 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin/clientes", label: "Clientes", icon: "users" },
   { href: "/admin/promociones", label: "Promociones", icon: "gift" },
   { href: "/admin/analiticas", label: "Analíticas", icon: "chart" },
+  { href: "/admin/seguridad", label: "Seguridad", icon: "lock" },
 ];
 
 export function AdminShell({

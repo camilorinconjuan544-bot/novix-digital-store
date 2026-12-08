@@ -3,9 +3,12 @@ import { prisma } from "../prisma";
 import type { CheckoutInput } from "../validation";
 import type { OrderStatus } from "../types";
 import { resolveComboDiscount } from "./combos";
+import { businessDayStart } from "../time";
 
 export const STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
-  pending: ["awaiting_payment", "cancelled"],
+  // Un pago confirmado (webhook) puede llegar antes de que el equipo marque el
+  // pedido como "awaiting_payment", así que pending → paid es válido.
+  pending: ["awaiting_payment", "paid", "cancelled"],
   awaiting_payment: ["paid", "cancelled"],
   paid: ["processing", "cancelled"],
   processing: ["delivered", "cancelled"],
@@ -24,7 +27,7 @@ export class OrderError extends Error {
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 function randomCode(): string {
-  const bytes = randomBytes(6);
+  const bytes = randomBytes(8);
   let code = "";
   for (const byte of bytes) code += CODE_ALPHABET[byte % CODE_ALPHABET.length];
   return `NVX-${code}`;
@@ -39,7 +42,10 @@ async function uniqueOrderCode(): Promise<string> {
   throw new OrderError("No se pudo generar el folio del pedido", 500);
 }
 
-export async function createOrder(input: CheckoutInput) {
+export async function createOrder(
+  input: CheckoutInput,
+  options?: { idempotencyKey?: string | null },
+) {
   const uniqueSlugs = Array.from(new Set(input.items.map((item) => item.slug)));
   const products = await prisma.product.findMany({
     where: { slug: { in: uniqueSlugs }, active: true },
@@ -102,6 +108,7 @@ export async function createOrder(input: CheckoutInput) {
         comboSlug: appliedComboSlug,
         total,
         notes: input.notes ? input.notes : null,
+        idempotencyKey: options?.idempotencyKey ?? null,
         items: { create: lines },
       },
       include: { items: true },
@@ -122,6 +129,17 @@ export async function createOrder(input: CheckoutInput) {
         path: "/checkout",
         value: total,
         meta: JSON.stringify({ code, items: lines.length }),
+      },
+    });
+
+    // Dentro de la misma transacción: si el pedido se crea, queda auditado.
+    await tx.auditLog.create({
+      data: {
+        actor: "cliente",
+        action: "order.create",
+        entity: "Order",
+        entityId: created.id,
+        detail: JSON.stringify({ code, total, items: lines.length }),
       },
     });
 
@@ -146,10 +164,10 @@ export async function listOrders(options?: { status?: string; query?: string; ta
       ...(query
         ? {
             OR: [
-              { code: { contains: query } },
-              { customerName: { contains: query } },
-              { customerEmail: { contains: query } },
-              { customerPhone: { contains: query } },
+              { code: { contains: query, mode: "insensitive" } },
+              { customerName: { contains: query, mode: "insensitive" } },
+              { customerEmail: { contains: query, mode: "insensitive" } },
+              { customerPhone: { contains: query, mode: "insensitive" } },
             ],
           }
         : {}),
@@ -165,6 +183,7 @@ export async function updateOrderStatus(params: {
   status: OrderStatus;
   actor: string;
   note?: string;
+  paymentRef?: string | null;
 }) {
   const order = await prisma.order.findUnique({ where: { id: params.orderId } });
   if (!order) throw new OrderError("Pedido no encontrado", 404);
@@ -181,10 +200,22 @@ export async function updateOrderStatus(params: {
   }
 
   return prisma.$transaction(async (tx) => {
-    const updated = await tx.order.update({
-      where: { id: order.id },
-      data: { status: params.status },
+    // Actualización condicionada al estado leído: si otro proceso (webhook,
+    // otro admin) cambió el pedido en medio, no se aplica una transición
+    // calculada sobre datos obsoletos.
+    const paidAt = params.status === "paid" ? (order.paidAt ?? new Date()) : order.paidAt;
+    const paymentRef = params.paymentRef ?? order.paymentRef ?? null;
+
+    const changed = await tx.order.updateMany({
+      where: { id: order.id, status: current },
+      data: { status: params.status, paidAt, paymentRef },
     });
+    if (changed.count === 0) {
+      throw new OrderError(
+        "El pedido cambió de estado mientras lo actualizabas. Recarga e intenta de nuevo.",
+        409,
+      );
+    }
     await tx.orderEvent.create({
       data: {
         orderId: order.id,
@@ -202,7 +233,7 @@ export async function updateOrderStatus(params: {
         detail: JSON.stringify({ from: current, to: params.status, code: order.code }),
       },
     });
-    return updated;
+    return tx.order.findUniqueOrThrow({ where: { id: order.id } });
   });
 }
 
@@ -232,7 +263,7 @@ export async function getOrderStats() {
     }),
     prisma.order.count(),
     prisma.order.count({
-      where: { createdAt: { gte: new Date(new Date().setHours(0, 0, 0, 0)) } },
+      where: { createdAt: { gte: businessDayStart() } },
     }),
   ]);
 

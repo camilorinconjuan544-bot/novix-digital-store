@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    name: Typecheck, lint, tests, build y smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: novix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/novix?schema=dev
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/novix?schema=dev
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/novix?schema=test
+      NEXT_PUBLIC_SITE_URL: http://localhost:12000
+      NEXT_PUBLIC_STORE_NAME: NOVIX DIGITAL STORE
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "5215512345678"
+      NEXT_PUBLIC_CONTACT_EMAIL: hola@novix.store
+      PAYMENT_WEBHOOK_SECRET: secreto-de-ci
+      SEED_ADMIN_EMAIL: admin@novix.store
+      SEED_ADMIN_PASSWORD: cambia-esta-clave-123
+      SEED_ADMIN_NAME: NOVIX Owner
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Generar cliente Prisma
+        run: npx prisma generate
+
+      - name: Tipos
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Pruebas (esquema test aislado)
+        run: npm test
+
+      - name: Aplicar migraciones y cargar datos de ejemplo
+        run: |
+          npx prisma migrate deploy
+          npm run db:seed
+
+      - name: Verificar que las migraciones cubren el esquema
+        run: >
+          npx prisma migrate diff
+          --from-url "$DATABASE_URL"
+          --to-schema-datamodel prisma/schema.prisma
+          --exit-code
+
+      - name: Build de producción
+        run: npm run build
+
+      - name: Smoke test con el servidor arriba
+        run: |
+          npm start > /tmp/novix-server.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:12000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://localhost:12000/api/health
+          npm run smoke
+
+      - name: Log del servidor si algo falla
+        if: failure()
+        run: tail -n 200 /tmp/novix-server.log || true

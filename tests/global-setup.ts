@@ -11,7 +11,9 @@ export default function setup() {
     );
   }
 
-  execFileSync("npx", ["prisma", "db", "push", "--skip-generate", "--accept-data-loss"], {
+  // `migrate reset` recrea el esquema de pruebas desde prisma/migrations, así que
+  // la suite también valida que las migraciones generen el esquema esperado.
+  execFileSync("npx", ["prisma", "migrate", "reset", "--force", "--skip-seed", "--skip-generate"], {
     cwd: root,
     env: { ...process.env, DATABASE_URL: url, DIRECT_URL: url },
     stdio: "pipe",

@@ -94,6 +94,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  await prisma.auditLog.deleteMany();
   await prisma.orderEvent.deleteMany();
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
@@ -107,7 +108,7 @@ describe("createOrder", () => {
   it("creates a pending order with a folio and snapshotted items", async () => {
     const order = await createOrder(baseOrder);
 
-    expect(order.code).toMatch(/^NVX-[A-Z0-9]{6}$/);
+    expect(order.code).toMatch(/^NVX-[A-Z0-9]{8}$/);
     expect(order.status).toBe("pending");
     expect(order.subtotal).toBe(21900);
     expect(order.discount).toBe(0);
@@ -120,7 +121,14 @@ describe("createOrder", () => {
     expect(events[0].status).toBe("pending");
   });
 
-  it("applies the combo discount when the cart contains every combo product", async () => {
+  it("guarda la clave de idempotencia para no duplicar el pedido", async () => {
+    const key = `test-${Date.now()}`;
+    const order = await createOrder(baseOrder, { idempotencyKey: key });
+    const stored = await prisma.order.findUnique({ where: { idempotencyKey: key } });
+    expect(stored?.id).toBe(order.id);
+  });
+
+  it("aplica el descuento del combo cuando el carrito tiene todos sus productos", async () => {
     const order = await createOrder({
       ...baseOrder,
       comboSlug: "test-duo",
@@ -197,5 +205,35 @@ describe("order status flow", () => {
   it("keeps delivered and cancelled as terminal states", () => {
     expect(STATUS_TRANSITIONS.delivered).toEqual([]);
     expect(STATUS_TRANSITIONS.cancelled).toEqual([]);
+  });
+
+  it("lets a confirmed payment move a pending order straight to paid", async () => {
+    const order = await createOrder(baseOrder);
+
+    const paid = await updateOrderStatus({ orderId: order.id, status: "paid", actor: "webhook" });
+
+    expect(paid.status).toBe("paid");
+    const events = await prisma.orderEvent.findMany({ where: { orderId: order.id } });
+    expect(events.map((event) => event.status)).toEqual(["pending", "paid"]);
+  });
+
+  it("rejects a payment for a cancelled order with a 422, not a crash", async () => {
+    const order = await createOrder(baseOrder);
+    await updateOrderStatus({ orderId: order.id, status: "cancelled", actor: "test" });
+
+    await expect(
+      updateOrderStatus({ orderId: order.id, status: "paid", actor: "webhook" }),
+    ).rejects.toMatchObject({ status: 422 });
+  });
+
+  it("records the order.create audit entry inside the order transaction", async () => {
+    const order = await createOrder(baseOrder);
+
+    const audit = await prisma.auditLog.findFirst({
+      where: { entityId: order.id, action: "order.create" },
+    });
+
+    expect(audit?.actor).toBe("cliente");
+    expect(audit?.detail).toContain(order.code);
   });
 });
