@@ -140,7 +140,19 @@ model AdminUser {
   totpEnabledAt   DateTime?
   totpBackupCodes String?
   sessions        Session[]
+  recoveryCodes   AdminRecoveryCode[]
   createdAt       DateTime  @default(now())
+}
+
+model AdminRecoveryCode {
+  id        String    @id @default(cuid())
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([adminId, usedAt])
 }
 
 model Session {

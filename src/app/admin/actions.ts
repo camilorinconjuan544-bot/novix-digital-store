@@ -27,6 +27,12 @@ import { updateOrderNotes, updateOrderStatus, OrderError } from "@/lib/services/
 import { clientIpFromHeaders, safeNextPath, sanitizeText } from "@/lib/http";
 import type { OrderStatus } from "@/lib/types";
 import {
+  generateRecoveryCodes,
+  hashRecoveryCode,
+  matchRecoveryCode,
+  normalizeRecoveryCode,
+} from "@/lib/recovery";
+import {
   consumeBackupCode,
   formatSecretForDisplay,
   generateBackupCodes,
@@ -50,6 +56,12 @@ export type SecurityState = {
   secret?: string;
   otpauth?: string;
   backupCodes?: string[];
+  recoveryCodes?: string[];
+} | null;
+
+export type RecoveryState = {
+  ok: boolean;
+  message: string;
 } | null;
 
 /**
@@ -169,36 +181,48 @@ async function completeOtpLogin(params: {
   }
 
   if (!verifyTotp(admin.totpSecret, token)) {
-    const remaining = consumeBackupCode(admin.totpBackupCodes, token);
-    if (!remaining) {
-      await prisma.auditLog.create({
-        data: {
-          actor: admin.email,
-          action: "auth.login_failed",
-          entity: "AdminUser",
-          entityId: admin.id,
-          detail: JSON.stringify({ ip: params.ip, stage: "totp" }),
-        },
+    const remainingBackup = consumeBackupCode(admin.totpBackupCodes, token);
+    if (remainingBackup) {
+      await prisma.adminUser.update({
+        where: { id: admin.id },
+        data: { totpBackupCodes: JSON.stringify(remainingBackup) },
       });
-      return {
-        ok: false,
-        otpRequired: true,
-        challenge: params.challenge,
-        field: "otp",
-        message: "Código incorrecto o expirado.",
-      };
+      await logAudit({
+        actor: admin.email,
+        action: "auth.backup_code_used",
+        entity: "AdminUser",
+        entityId: admin.id,
+        detail: { remaining: remainingBackup.length },
+      });
+    } else {
+      // Un código de recuperación sustituye al segundo factor cuando se perdió el teléfono.
+      const remainingRecovery = await consumeRecoveryCode(admin.id, token);
+      if (remainingRecovery === null) {
+        await prisma.auditLog.create({
+          data: {
+            actor: admin.email,
+            action: "auth.login_failed",
+            entity: "AdminUser",
+            entityId: admin.id,
+            detail: JSON.stringify({ ip: params.ip, stage: "totp" }),
+          },
+        });
+        return {
+          ok: false,
+          otpRequired: true,
+          challenge: params.challenge,
+          field: "otp",
+          message: "Código incorrecto o expirado.",
+        };
+      }
+      await logAudit({
+        actor: admin.email,
+        action: "auth.recovery_code_used",
+        entity: "AdminUser",
+        entityId: admin.id,
+        detail: { remaining: remainingRecovery, ip: params.ip },
+      });
     }
-    await prisma.adminUser.update({
-      where: { id: admin.id },
-      data: { totpBackupCodes: JSON.stringify(remaining) },
-    });
-    await logAudit({
-      actor: admin.email,
-      action: "auth.backup_code_used",
-      entity: "AdminUser",
-      entityId: admin.id,
-      detail: { remaining: remaining.length },
-    });
   }
 
   return establishSession(admin, params);
@@ -591,6 +615,172 @@ export async function regenerateBackupCodesAction(
   });
 
   return { ok: true, message: "Códigos nuevos. Los anteriores ya no funcionan.", backupCodes: codes };
+}
+
+/** Consume un código de recuperación y devuelve cuántos quedan, o `null` si no sirve. */
+async function consumeRecoveryCode(adminId: string, code: string): Promise<number | null> {
+  if (normalizeRecoveryCode(code).length !== 16) return null;
+
+  let codes: { id: string; codeHash: string }[];
+  try {
+    codes = await prisma.adminRecoveryCode.findMany({
+      where: { adminId, usedAt: null },
+      select: { id: true, codeHash: true },
+    });
+  } catch {
+    // Sin la migración aplicada el 2FA sigue funcionando: el código no aplica.
+    return null;
+  }
+
+  const matchedHash = matchRecoveryCode(codes.map((entry) => entry.codeHash), code);
+  const matched = matchedHash ? codes.find((entry) => entry.codeHash === matchedHash) : undefined;
+  if (!matched) return null;
+
+  await prisma.adminRecoveryCode.update({ where: { id: matched.id }, data: { usedAt: new Date() } });
+  return codes.length - 1;
+}
+
+/** Postgres responde P2021 cuando falta la tabla de códigos de recuperación. */
+const RECOVERY_MIGRATION_HINT =
+  "Esta función necesita la migración de la base de datos. Ejecuta `npm run db:deploy`.";
+
+function isMissingTable(error: unknown): boolean {
+  return typeof error === "object" && error !== null && (error as { code?: string }).code === "P2021";
+}
+
+export async function generateRecoveryCodesAction(
+  _prev: SecurityState,
+  formData: FormData,
+): Promise<SecurityState> {
+  const admin = await currentAdmin();
+  const current = String(formData.get("currentPassword") ?? "");
+
+  if (!(await verifyPassword(current, admin.passwordHash))) {
+    return { ok: false, message: "La contraseña actual no coincide." };
+  }
+
+  const codes = generateRecoveryCodes();
+  try {
+    await prisma.$transaction([
+      prisma.adminRecoveryCode.deleteMany({ where: { adminId: admin.id } }),
+      prisma.adminRecoveryCode.createMany({
+        data: codes.map((code) => ({ adminId: admin.id, codeHash: hashRecoveryCode(code) })),
+      }),
+    ]);
+  } catch (error) {
+    if (isMissingTable(error)) return { ok: false, message: RECOVERY_MIGRATION_HINT };
+    throw error;
+  }
+
+  await logAudit({
+    actor: admin.email,
+    action: "auth.recovery_codes_generated",
+    entity: "AdminUser",
+    entityId: admin.id,
+    detail: { count: codes.length },
+  });
+
+  return {
+    ok: true,
+    message: "Códigos nuevos. Los anteriores ya no sirven: guarda estos en un lugar seguro.",
+    recoveryCodes: codes,
+  };
+}
+
+export async function recoverPasswordAction(
+  _prev: RecoveryState,
+  formData: FormData,
+): Promise<RecoveryState> {
+  const headerStore = await headers();
+  const ip = clientIpFromHeaders(headerStore);
+
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const code = String(formData.get("code") ?? "");
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  const emailCheck = loginSchema.shape.email.safeParse(email);
+  if (!emailCheck.success) return { ok: false, message: "Escribe un correo válido." };
+
+  if (normalizeRecoveryCode(code).length !== 16) {
+    return { ok: false, message: "El código tiene 16 caracteres, tipo A1B2-C3D4-E5F6-7890." };
+  }
+
+  const passwordCheck = newPasswordSchema.safeParse(password);
+  if (!passwordCheck.success) {
+    return { ok: false, message: passwordCheck.error.issues[0]?.message ?? "Contraseña inválida." };
+  }
+  if (password !== confirm) {
+    return { ok: false, message: "La confirmación no coincide." };
+  }
+
+  const [perEmail, perIp] = await Promise.all([
+    rateLimit(`recover:email:${email}`, 5, 10 * 60 * 1000),
+    rateLimit(`recover:ip:${ip}`, 10, 10 * 60 * 1000),
+  ]);
+  if (!perEmail.ok || !perIp.ok) {
+    const blocked = perEmail.ok ? perIp : perEmail;
+    return {
+      ok: false,
+      message: `Demasiados intentos. Espera ${blocked.retryAfterSeconds} segundos.`,
+    };
+  }
+
+  const admin = await prisma.adminUser.findUnique({
+    where: { email },
+    select: { id: true, email: true, active: true },
+  });
+
+  let codes: { id: string; codeHash: string }[] = [];
+  if (admin?.active) {
+    try {
+      codes = await prisma.adminRecoveryCode.findMany({
+        where: { adminId: admin.id, usedAt: null },
+        select: { id: true, codeHash: true },
+      });
+    } catch (error) {
+      if (isMissingTable(error)) return { ok: false, message: RECOVERY_MIGRATION_HINT };
+      throw error;
+    }
+  }
+
+  const matchedHash = admin?.active ? matchRecoveryCode(codes.map((entry) => entry.codeHash), code) : null;
+  const matched = matchedHash ? codes.find((entry) => entry.codeHash === matchedHash) : undefined;
+
+  if (!admin || !admin.active || !matched) {
+    await prisma.auditLog.create({
+      data: {
+        actor: email,
+        action: "auth.password_recovery_failed",
+        entity: "AdminUser",
+        entityId: admin?.id ?? null,
+        detail: JSON.stringify({ ip }),
+      },
+    });
+    // Mismo mensaje siempre: no revela si el correo existe ni si el código sobraba.
+    return { ok: false, message: "El correo o el código no coinciden. Revisa e intenta de nuevo." };
+  }
+
+  const passwordHash = await hashPassword(password);
+  await prisma.$transaction([
+    prisma.adminRecoveryCode.update({ where: { id: matched.id }, data: { usedAt: new Date() } }),
+    prisma.adminUser.update({ where: { id: admin.id }, data: { passwordHash } }),
+    prisma.session.deleteMany({ where: { adminId: admin.id } }),
+  ]);
+
+  await logAudit({
+    actor: admin.email,
+    action: "auth.password_recovered",
+    entity: "AdminUser",
+    entityId: admin.id,
+    detail: {
+      ip,
+      userAgent: headerStore.get("user-agent")?.slice(0, 200) ?? null,
+      remainingCodes: codes.length - 1,
+    },
+  });
+
+  redirect("/admin/login?recuperado=1");
 }
 
 export async function changePasswordAction(

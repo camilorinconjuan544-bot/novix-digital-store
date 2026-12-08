@@ -46,17 +46,19 @@ export function LoginForm({ next }: { next?: string | null }) {
             <input
               type="text"
               name="otp"
-              inputMode="numeric"
+              inputMode="text"
               autoComplete="one-time-code"
+              autoCapitalize="characters"
+              spellCheck={false}
               autoFocus
               required
-              maxLength={11}
-              placeholder="123 456"
+              maxLength={19}
+              placeholder="123456 o A1B2-C3D4-E5F6-7890"
               aria-describedby={OTP_HINT_ID}
               className={`${INPUT} font-mono tracking-[0.3em]`}
             />
             <span id={OTP_HINT_ID} className="mt-1.5 block text-[0.65rem] text-bone/40">
-              De tu app autenticadora, o un código de respaldo.
+              De tu app autenticadora, un código de respaldo o uno de recuperación.
             </span>
           </label>
         </>
@@ -112,6 +114,15 @@ export function LoginForm({ next }: { next?: string | null }) {
               </span>
             )}
           </label>
+
+          <div className="flex justify-end">
+            <Link
+              href="/admin/recuperar"
+              className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-bone/40 transition hover:text-acid"
+            >
+              ¿Perdiste la contraseña?
+            </Link>
+          </div>
         </>
       )}
 
