@@ -24,10 +24,11 @@ export function LoginForm({ next }: { next?: string | null }) {
   const otpRef = useRef<HTMLInputElement>(null);
   const [seenState, setSeenState] = useState<ActionState | null>(null);
 
-  // Cada respuesta nueva limpia la contraseña equivocada; el correo se conserva.
+  // Cada respuesta nueva limpia la contraseña que no se aceptó; el correo se
+  // conserva. En el paso del código no hay contraseña que borrar.
   if (state !== seenState) {
     setSeenState(state);
-    if (state && !state.ok && state.field === "password") setPassword("");
+    if (state && !state.ok && !state.otpRequired) setPassword("");
   }
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export function LoginForm({ next }: { next?: string | null }) {
     if (state.field === "password") passwordRef.current?.focus();
     else if (state.field === "email") emailRef.current?.focus();
     else if (state.field === "otp") otpRef.current?.focus();
+    else if (!state.otpRequired) passwordRef.current?.focus();
   }, [state]);
 
   const failed = Boolean(state && !state.ok);
