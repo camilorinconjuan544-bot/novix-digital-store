@@ -37,6 +37,23 @@ export default async function SecurityPage() {
     currentSessionId(),
   ]);
 
+  let recovery = { remaining: 0, total: 0, generatedAt: null as Date | null, migrated: true };
+  try {
+    const codes = await prisma.adminRecoveryCode.findMany({
+      where: { adminId: session.id },
+      select: { usedAt: true, createdAt: true },
+      orderBy: { createdAt: "desc" },
+    });
+    recovery = {
+      remaining: codes.filter((code) => !code.usedAt).length,
+      total: codes.length,
+      generatedAt: codes[0]?.createdAt ?? null,
+      migrated: true,
+    };
+  } catch {
+    recovery = { remaining: 0, total: 0, generatedAt: null, migrated: false };
+  }
+
   const enabled = Boolean(admin?.totpEnabledAt);
   const pendingSecret =
     !enabled && admin?.totpSecret ? formatSecretForDisplay(admin.totpSecret) : null;
@@ -54,6 +71,10 @@ export default async function SecurityPage() {
         enabled={enabled}
         pendingSecret={pendingSecret}
         backupCodesRemaining={parseBackupCodes(admin?.totpBackupCodes ?? null).length}
+        recoveryCodesRemaining={recovery.remaining}
+        recoveryCodesTotal={recovery.total}
+        recoveryCodesGeneratedAt={recovery.generatedAt ? stamp(recovery.generatedAt) : null}
+        recoveryMigrationPending={!recovery.migrated}
         lastLoginAt={admin?.lastLoginAt ? stamp(admin.lastLoginAt) : null}
         sessions={sessions.map((entry) => ({
           id: entry.id,

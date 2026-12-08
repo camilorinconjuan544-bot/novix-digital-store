@@ -28,10 +28,13 @@ function isAdminPath(pathname: string): boolean {
   return pathname === "/admin" || pathname.startsWith("/admin/");
 }
 
+/** Rutas del área admin que se abren sin sesión: acceso y recuperación. */
+const PUBLIC_ADMIN_PATHS = new Set(["/admin/login", "/admin/recuperar"]);
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (isAdminPath(pathname) && pathname !== "/admin/login") {
+  if (isAdminPath(pathname) && !PUBLIC_ADMIN_PATHS.has(pathname)) {
     const session = request.cookies.get(SESSION_COOKIE)?.value;
     if (!session) {
       const url = request.nextUrl.clone();

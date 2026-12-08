@@ -15,11 +15,13 @@ export const metadata: Metadata = {
 export default async function AdminLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; recuperado?: string }>;
 }) {
   const session = await getSession();
   if (session) redirect("/admin");
-  const next = safeNextPath((await searchParams).next);
+  const params = await searchParams;
+  const next = safeNextPath(params.next);
+  const recovered = params.recuperado === "1";
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
@@ -53,6 +55,14 @@ export default async function AdminLoginPage({
           <p className="mt-2 text-sm text-bone/45">
             Ingresa con tu cuenta administrativa para gestionar la tienda.
           </p>
+          {recovered && (
+            <p
+              role="status"
+              className="mt-6 border border-acid/40 bg-acid/10 px-3 py-2 text-[0.75rem] leading-relaxed text-acid"
+            >
+              Contraseña actualizada. Entra con la nueva; el código que usaste ya no funciona.
+            </p>
+          )}
           <div className="mt-8">
             <LoginForm next={next} />
           </div>

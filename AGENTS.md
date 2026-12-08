@@ -43,6 +43,18 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
   retención `ANALYTICS_RETENTION_DAYS`.
 - Admin: TOTP con códigos de respaldo y cambio de contraseña están en `/admin/seguridad`; el login
   pide OTP solo si `totpEnabledAt` está definido. `revokeOtherSessions()` cierra el resto de sesiones.
+- Recuperación por correo: `requestEmailCodeAction` guarda un código de 6 dígitos en `AdminEmailCode`
+  (hash con sal por registro, TTL 10 min, 5 intentos) y lo manda con `src/lib/mail.ts` (Resend vía
+  `RESEND_API_KEY`; sin la clave solo queda en el log del servidor). `resetPasswordWithEmailCodeAction`
+  lo consume y revoca sesiones. La respuesta no revela si el correo existe.
+- Equipo: `/admin/usuarios` es solo para `role === "owner"`; las acciones lo vuelven a comprobar con
+  `requireOwner()`. Nunca permitas desactivar o degradar al último propietario activo ni la propia
+  cuenta. Un `admin` gestiona la tienda, no al equipo.
+- Recuperación de acceso: `/admin/recuperar` (pública, en `PUBLIC_ADMIN_PATHS` del middleware) pide
+  correo + código de recuperación + contraseña nueva. Los códigos viven en `AdminRecoveryCode`
+  (hash SHA-256, `usedAt` para el consumo único) y se generan en `/admin/seguridad` con la contraseña
+  actual. El mismo código también se acepta en el paso OTP del login (`consumeRecoveryCode` en
+  `src/app/admin/actions.ts`), que es el único camino cuando se perdió el teléfono del 2FA.
 - Webhook de pagos: `src/app/api/webhooks/payments/route.ts`, firma HMAC SHA256 con `PAYMENT_WEBHOOK_SECRET`. Un `OrderError` se traduce a su código HTTP (409/422) y se audita; nunca debe escapar como 500.
 - Transiciones de pedido: `STATUS_TRANSITIONS` en `src/lib/services/orders.ts`. `pending → paid` es válido porque el webhook puede confirmar el pago antes de que el equipo marque `awaiting_payment`. La escritura usa `updateMany` condicionado al estado leído para no pisar cambios concurrentes.
 - Cabeceras de seguridad: solo en `next.config.ts`. El middleware únicamente protege `/admin` y añade `X-Robots-Tag`; no debe volver a fijar `X-Frame-Options` (lo sobrescribía con un valor más laxo).
