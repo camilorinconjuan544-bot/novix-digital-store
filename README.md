@@ -94,8 +94,18 @@ No se requieren claves privadas en el frontend. Ninguna credencial de cliente se
 | `npm run db:push` | Sincroniza el esquema de Prisma. |
 | `npm run db:seed` | Siembra catálogo, combos y administrador. |
 | `npm run db:reset` | Recrea el esquema en `DIRECT_URL` y vuelve a sembrar. **Borra los datos reales.** |
+| `npm run admin:password` | Crea el administrador o restablece su contraseña (`ADMIN_EMAIL`, `ADMIN_PASSWORD`) y revoca sus sesiones. |
 
 `BASE_URL=https://dominio.com npm run smoke` permite auditar un despliegue real.
+
+Para recuperar el acceso al panel si se pierde la contraseña (el seed **no** actualiza un usuario
+existente), se ejecuta el script contra la base real:
+
+```bash
+DATABASE_URL="postgresql://...:5432/postgres?schema=public" \
+ADMIN_EMAIL=admin@novix.store ADMIN_PASSWORD='una-clave-larga-y-unica' \
+npm run admin:password
+```
 
 ---
 

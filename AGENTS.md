@@ -18,6 +18,7 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
 - `npm run lint` (ESLint flat config) · `npm run typecheck` (tsc --noEmit) · `npm test` (Vitest contra `TEST_DATABASE_URL`, esquema `test`).
 - `npx tsx scripts/smoke.ts` — comprueba rutas públicas, admin y API (requiere el servidor arriba).
 - `npm run db:reset` — recrea el esquema en `DIRECT_URL` y vuelve a sembrar. **Borra pedidos reales.**
+- `npm run admin:password` — crea o restablece el administrador (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, mínimo 10 caracteres) y revoca sus sesiones. `db:seed` **no** cambia la contraseña de un usuario existente: para recuperar el acceso hay que usar este script contra la base real.
 - CI: `.github/workflows/ci.yml` (push a `main` y PRs) corre tipos, lint, `npm test`, `prisma db push`,
   seed, build y smoke contra un PostgreSQL 17 efímero. Si cambias variables de entorno necesarias para
   build o pruebas, actualízalas también ahí.
