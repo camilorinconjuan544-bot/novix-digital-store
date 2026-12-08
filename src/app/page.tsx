@@ -15,7 +15,7 @@ import { getCategories, getProducts } from "@/lib/services/catalog";
 import { getCombos } from "@/lib/services/combos";
 import { SLOGAN, STORE_NAME } from "@/lib/constants";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: `${STORE_NAME} — ${SLOGAN}`,

@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 
 // Se genera por petición: el build no depende de la base de datos y el sitemap
 // refleja altas y bajas del catálogo sin esperar a un redeploy.
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const STATIC_ROUTES = [
   "",

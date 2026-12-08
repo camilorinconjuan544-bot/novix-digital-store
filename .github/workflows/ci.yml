@@ -66,10 +66,17 @@ jobs:
       - name: Pruebas (esquema test aislado)
         run: npm test
 
-      - name: Preparar esquema dev y datos de ejemplo
+      - name: Aplicar migraciones y cargar datos de ejemplo
         run: |
-          npx prisma db push
+          npx prisma migrate deploy
           npm run db:seed
+
+      - name: Verificar que las migraciones cubren el esquema
+        run: >
+          npx prisma migrate diff
+          --from-url "$DATABASE_URL"
+          --to-schema-datamodel prisma/schema.prisma
+          --exit-code
 
       - name: Build de producción
         run: npm run build
@@ -81,6 +88,7 @@ jobs:
             if curl -sf http://localhost:12000/ > /dev/null; then break; fi
             sleep 1
           done
+          curl -sf http://localhost:12000/api/health
           npm run smoke
 
       - name: Log del servidor si algo falla

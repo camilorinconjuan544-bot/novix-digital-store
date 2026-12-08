@@ -52,19 +52,22 @@ describe("assertSameOrigin", () => {
 });
 
 describe("rateLimit", () => {
-  it("allows up to the limit and then blocks", () => {
+  it("allows up to the limit and then blocks", async () => {
     for (let i = 0; i < 3; i += 1) {
-      expect(rateLimit("test-key", 3, 60_000).ok).toBe(true);
+      const attempt = await rateLimit("test-key", 3, 60_000);
+      expect(attempt.ok).toBe(true);
     }
-    const blocked = rateLimit("test-key", 3, 60_000);
+    const blocked = await rateLimit("test-key", 3, 60_000);
     expect(blocked.ok).toBe(false);
     expect(blocked.retryAfterSeconds).toBeGreaterThan(0);
   });
 
-  it("keeps counters independent per key", () => {
-    rateLimit("a", 1, 60_000);
-    expect(rateLimit("a", 1, 60_000).ok).toBe(false);
-    expect(rateLimit("b", 1, 60_000).ok).toBe(true);
+  it("keeps counters independent per key", async () => {
+    await rateLimit("a", 1, 60_000);
+    const blocked = await rateLimit("a", 1, 60_000);
+    const other = await rateLimit("b", 1, 60_000);
+    expect(blocked.ok).toBe(false);
+    expect(other.ok).toBe(true);
   });
 });
 

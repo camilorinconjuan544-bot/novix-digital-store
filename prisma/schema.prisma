@@ -71,25 +71,28 @@ model Combo {
 }
 
 model Order {
-  id            String       @id @default(cuid())
-  code          String       @unique
-  customerName  String
-  customerEmail String
-  customerPhone String
-  paymentMethod String
-  status        String       @default("pending")
-  subtotal      Int
-  discount      Int          @default(0)
-  comboSlug     String?
-  total         Int
-  currency      String       @default("MXN")
-  notes         String?
-  adminNotes    String?
-  source        String       @default("web")
-  items         OrderItem[]
-  events        OrderEvent[]
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
+  id             String       @id @default(cuid())
+  code           String       @unique
+  customerName   String
+  customerEmail  String
+  customerPhone  String
+  paymentMethod  String
+  status         String       @default("pending")
+  subtotal       Int
+  discount       Int          @default(0)
+  comboSlug      String?
+  total          Int
+  currency       String       @default("MXN")
+  notes          String?
+  adminNotes     String?
+  source         String       @default("web")
+  idempotencyKey String?      @unique
+  paidAt         DateTime?
+  paymentRef     String?
+  items          OrderItem[]
+  events         OrderEvent[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
 
   @@index([status])
   @@index([createdAt])
@@ -126,15 +129,18 @@ model OrderEvent {
 }
 
 model AdminUser {
-  id           String    @id @default(cuid())
-  email        String    @unique
-  name         String
-  passwordHash String
-  role         String    @default("admin")
-  active       Boolean   @default(true)
-  lastLoginAt  DateTime?
-  sessions     Session[]
-  createdAt    DateTime  @default(now())
+  id              String    @id @default(cuid())
+  email           String    @unique
+  name            String
+  passwordHash    String
+  role            String    @default("admin")
+  active          Boolean   @default(true)
+  lastLoginAt     DateTime?
+  totpSecret      String?
+  totpEnabledAt   DateTime?
+  totpBackupCodes String?
+  sessions        Session[]
+  createdAt       DateTime  @default(now())
 }
 
 model Session {
@@ -158,6 +164,7 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+  @@index([entity, entityId])
 }
 
 model SiteEvent {
@@ -173,10 +180,24 @@ model SiteEvent {
 
   @@index([type, createdAt])
   @@index([productSlug])
+  @@index([createdAt])
 }
 
 model Setting {
   key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+/// Resumen diario inmutable: sobrevive a la purga de SiteEvent.
+model AnalyticsDaily {
+  day            String   @id
+  pageViews      Int      @default(0)
+  productViews   Int      @default(0)
+  whatsappClicks Int      @default(0)
+  addToCart      Int      @default(0)
+  ordersCreated  Int      @default(0)
+  ordersCount    Int      @default(0)
+  revenue        Int      @default(0)
+  updatedAt      DateTime @updatedAt
 }

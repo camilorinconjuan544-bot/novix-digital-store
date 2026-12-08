@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
 import { getCategories, getProducts } from "@/lib/services/catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Catálogo de entretenimiento digital",

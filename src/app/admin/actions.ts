@@ -8,16 +8,52 @@ import {
   createSession,
   destroySession,
   getSession,
+  hashPassword,
   logAudit,
+  revokeOtherSessions,
   verifyPassword,
 } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
-import { loginSchema, productSchema, comboSchema, orderStatusSchema } from "@/lib/validation";
+import {
+  loginSchema,
+  newPasswordSchema,
+  productSchema,
+  comboSchema,
+  orderStatusSchema,
+} from "@/lib/validation";
 import { updateOrderNotes, updateOrderStatus, OrderError } from "@/lib/services/orders";
 import { clientIpFromHeaders, sanitizeText } from "@/lib/http";
 import type { OrderStatus } from "@/lib/types";
+import {
+  consumeBackupCode,
+  formatSecretForDisplay,
+  generateBackupCodes,
+  generateTotpSecret,
+  hashBackupCode,
+  otpauthUrl,
+  verifyTotp,
+} from "@/lib/totp";
 
-export type ActionState = { ok: boolean; message: string; field?: string } | null;
+export type ActionState = {
+  ok: boolean;
+  message: string;
+  field?: string;
+  otpRequired?: boolean;
+} | null;
+
+export type SecurityState = {
+  ok: boolean;
+  message: string;
+  secret?: string;
+  otpauth?: string;
+  backupCodes?: string[];
+} | null;
+
+/**
+ * Hash de relleno: cuando el correo no existe igual se ejecuta un bcrypt para
+ * que el tiempo de respuesta no delate qué cuentas son válidas.
+ */
+const DUMMY_HASH = "$2b$12$zXGPFYSg2NZr5kctNrD6xuqqVDH4nR4s2DHnKuOe9EwKN4pQUq7wq";
 
 async function requireSession() {
   const session = await getSession();
@@ -46,19 +82,25 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   const parsed = loginSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
+    otp: formData.get("otp") ?? "",
   });
   if (!parsed.success) return fieldError(parsed.error);
 
-  const limit = rateLimit(`login:${ip}:${parsed.data.email}`, 5, 10 * 60 * 1000);
-  if (!limit.ok) {
+  const [perEmail, perIp] = await Promise.all([
+    rateLimit(`login:email:${parsed.data.email}`, 5, 10 * 60 * 1000),
+    rateLimit(`login:ip:${ip}`, 20, 10 * 60 * 1000),
+  ]);
+  if (!perEmail.ok || !perIp.ok) {
+    const blocked = perEmail.ok ? perIp : perEmail;
     return {
       ok: false,
-      message: `Demasiados intentos. Espera ${limit.retryAfterSeconds} segundos.`,
+      message: `Demasiados intentos. Espera ${blocked.retryAfterSeconds} segundos.`,
     };
   }
 
   const admin = await prisma.adminUser.findUnique({ where: { email: parsed.data.email } });
-  const valid = admin?.active ? await verifyPassword(parsed.data.password, admin.passwordHash) : false;
+  const passwordValid = await verifyPassword(parsed.data.password, admin?.passwordHash ?? DUMMY_HASH);
+  const valid = Boolean(admin?.active) && passwordValid;
 
   if (!admin || !valid) {
     await prisma.auditLog.create({
@@ -66,10 +108,48 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
         actor: parsed.data.email,
         action: "auth.login_failed",
         entity: "AdminUser",
-        detail: JSON.stringify({ ip }),
+        detail: JSON.stringify({ ip, stage: "password" }),
       },
     });
     return { ok: false, message: "Credenciales incorrectas." };
+  }
+
+  if (admin.totpEnabledAt && admin.totpSecret) {
+    const token = parsed.data.otp.trim();
+    if (!token) {
+      return {
+        ok: false,
+        otpRequired: true,
+        field: "otp",
+        message: "Escribe el código de 6 dígitos de tu app autenticadora.",
+      };
+    }
+    if (!verifyTotp(admin.totpSecret, token)) {
+      const remaining = consumeBackupCode(admin.totpBackupCodes, token);
+      if (!remaining) {
+        await prisma.auditLog.create({
+          data: {
+            actor: admin.email,
+            action: "auth.login_failed",
+            entity: "AdminUser",
+            entityId: admin.id,
+            detail: JSON.stringify({ ip, stage: "totp" }),
+          },
+        });
+        return { ok: false, otpRequired: true, field: "otp", message: "Código incorrecto o expirado." };
+      }
+      await prisma.adminUser.update({
+        where: { id: admin.id },
+        data: { totpBackupCodes: JSON.stringify(remaining) },
+      });
+      await logAudit({
+        actor: admin.email,
+        action: "auth.backup_code_used",
+        entity: "AdminUser",
+        entityId: admin.id,
+        detail: { remaining: remaining.length },
+      });
+    }
   }
 
   await prisma.adminUser.update({
@@ -135,6 +215,7 @@ export async function saveProductAction(_prev: ActionState, formData: FormData):
     await prisma.product.update({ where: { id }, data });
     await logAudit({ actor: session.email, action: "product.update", entity: "Product", entityId: id, detail: { slug: data.slug } });
     revalidatePath("/admin/productos");
+    revalidatePath("/");
     revalidatePath("/catalogo");
     revalidatePath(`/producto/${data.slug}`);
     return { ok: true, message: "Producto actualizado." };
@@ -143,6 +224,7 @@ export async function saveProductAction(_prev: ActionState, formData: FormData):
   const created = await prisma.product.create({ data });
   await logAudit({ actor: session.email, action: "product.create", entity: "Product", entityId: created.id, detail: { slug: created.slug } });
   revalidatePath("/admin/productos");
+  revalidatePath("/");
   revalidatePath("/catalogo");
   redirect("/admin/productos?creado=1");
 }
@@ -162,6 +244,7 @@ export async function toggleProductAction(formData: FormData): Promise<void> {
     detail: { active: !product.active },
   });
   revalidatePath("/admin/productos");
+  revalidatePath("/");
   revalidatePath("/catalogo");
 }
 
@@ -180,6 +263,7 @@ export async function verifyPriceAction(formData: FormData): Promise<void> {
     detail: { priceVerified: !product.priceVerified },
   });
   revalidatePath("/admin/productos");
+  revalidatePath("/");
   revalidatePath("/catalogo");
   revalidatePath(`/producto/${product.slug}`);
 }
@@ -295,6 +379,7 @@ export async function saveComboAction(_prev: ActionState, formData: FormData): P
     await prisma.combo.update({ where: { id }, data });
     await logAudit({ actor: session.email, action: "combo.update", entity: "Combo", entityId: id, detail: { slug: data.slug } });
     revalidatePath("/admin/promociones");
+    revalidatePath("/");
     revalidatePath("/combos");
     return { ok: true, message: "Promoción actualizada." };
   }
@@ -315,4 +400,168 @@ export async function deleteComboAction(formData: FormData): Promise<void> {
   await logAudit({ actor: session.email, action: "combo.delete", entity: "Combo", entityId: id, detail: { slug: combo.slug } });
   revalidatePath("/admin/promociones");
   revalidatePath("/combos");
+}
+
+async function currentAdmin() {
+  const session = await requireSession();
+  const admin = await prisma.adminUser.findUnique({ where: { id: session.id } });
+  if (!admin) redirect("/admin/login");
+  return admin;
+}
+
+export async function startTotpSetupAction(): Promise<SecurityState> {
+  const admin = await currentAdmin();
+  if (admin.totpEnabledAt) {
+    return { ok: false, message: "La verificación en dos pasos ya está activa." };
+  }
+
+  const secret = generateTotpSecret();
+  await prisma.adminUser.update({
+    where: { id: admin.id },
+    data: { totpSecret: secret, totpEnabledAt: null },
+  });
+  await logAudit({ actor: admin.email, action: "auth.2fa_setup_started", entity: "AdminUser", entityId: admin.id });
+
+  return {
+    ok: true,
+    message: "Agrega la cuenta en tu app autenticadora y confirma con un código.",
+    secret: formatSecretForDisplay(secret),
+    otpauth: otpauthUrl({ secret, account: admin.email }),
+  };
+}
+
+export async function enableTotpAction(
+  _prev: SecurityState,
+  formData: FormData,
+): Promise<SecurityState> {
+  const admin = await currentAdmin();
+  if (!admin.totpSecret) {
+    return { ok: false, message: "Genera un código nuevo antes de continuar." };
+  }
+
+  const code = String(formData.get("otp") ?? "");
+  if (!verifyTotp(admin.totpSecret, code)) {
+    return { ok: false, message: "El código no coincide. Revisa la hora de tu teléfono." };
+  }
+
+  const codes = generateBackupCodes();
+  await prisma.adminUser.update({
+    where: { id: admin.id },
+    data: {
+      totpEnabledAt: new Date(),
+      totpBackupCodes: JSON.stringify(codes.map(hashBackupCode)),
+    },
+  });
+  await logAudit({ actor: admin.email, action: "auth.2fa_enabled", entity: "AdminUser", entityId: admin.id });
+  await revokeOtherSessions(admin.id);
+
+  return {
+    ok: true,
+    message: "Verificación en dos pasos activada. Guarda estos códigos de respaldo.",
+    backupCodes: codes,
+  };
+}
+
+export async function disableTotpAction(
+  _prev: SecurityState,
+  formData: FormData,
+): Promise<SecurityState> {
+  const admin = await currentAdmin();
+  const password = String(formData.get("password") ?? "");
+  const code = String(formData.get("otp") ?? "");
+
+  const passwordValid = await verifyPassword(password, admin.passwordHash);
+  const codeValid =
+    (admin.totpSecret ? verifyTotp(admin.totpSecret, code) : false) ||
+    Boolean(consumeBackupCode(admin.totpBackupCodes, code));
+
+  if (!passwordValid || !codeValid) {
+    return { ok: false, message: "Contraseña o código incorrectos." };
+  }
+
+  await prisma.adminUser.update({
+    where: { id: admin.id },
+    data: { totpSecret: null, totpEnabledAt: null, totpBackupCodes: null },
+  });
+  await logAudit({ actor: admin.email, action: "auth.2fa_disabled", entity: "AdminUser", entityId: admin.id });
+
+  return { ok: true, message: "Verificación en dos pasos desactivada." };
+}
+
+export async function regenerateBackupCodesAction(
+  _prev: SecurityState,
+  formData: FormData,
+): Promise<SecurityState> {
+  const admin = await currentAdmin();
+  if (!admin.totpEnabledAt) {
+    return { ok: false, message: "Activa primero la verificación en dos pasos." };
+  }
+
+  const password = String(formData.get("password") ?? "");
+  if (!(await verifyPassword(password, admin.passwordHash))) {
+    return { ok: false, message: "Contraseña incorrecta." };
+  }
+
+  const codes = generateBackupCodes();
+  await prisma.adminUser.update({
+    where: { id: admin.id },
+    data: { totpBackupCodes: JSON.stringify(codes.map(hashBackupCode)) },
+  });
+  await logAudit({
+    actor: admin.email,
+    action: "auth.backup_codes_regenerated",
+    entity: "AdminUser",
+    entityId: admin.id,
+  });
+
+  return { ok: true, message: "Códigos nuevos. Los anteriores ya no funcionan.", backupCodes: codes };
+}
+
+export async function changePasswordAction(
+  _prev: SecurityState,
+  formData: FormData,
+): Promise<SecurityState> {
+  const admin = await currentAdmin();
+  const current = String(formData.get("currentPassword") ?? "");
+  const next = String(formData.get("newPassword") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  if (!(await verifyPassword(current, admin.passwordHash))) {
+    return { ok: false, message: "La contraseña actual no coincide." };
+  }
+
+  const parsed = newPasswordSchema.safeParse(next);
+  if (!parsed.success) {
+    return { ok: false, message: parsed.error.issues[0]?.message ?? "Contraseña inválida." };
+  }
+  if (next !== confirm) return { ok: false, message: "La confirmación no coincide." };
+  if (next === current) return { ok: false, message: "Usa una contraseña distinta a la actual." };
+
+  await prisma.adminUser.update({
+    where: { id: admin.id },
+    data: { passwordHash: await hashPassword(next) },
+  });
+  const revoked = await revokeOtherSessions(admin.id);
+  await logAudit({
+    actor: admin.email,
+    action: "auth.password_changed",
+    entity: "AdminUser",
+    entityId: admin.id,
+    detail: { revokedSessions: revoked },
+  });
+
+  return { ok: true, message: `Contraseña actualizada. Sesiones cerradas: ${revoked}.` };
+}
+
+export async function logoutEverywhereAction(): Promise<void> {
+  const session = await requireSession();
+  const revoked = await revokeOtherSessions(session.id);
+  await logAudit({
+    actor: session.email,
+    action: "auth.sessions_revoked",
+    entity: "AdminUser",
+    entityId: session.id,
+    detail: { revoked },
+  });
+  redirect("/admin/seguridad?cerradas=1");
 }

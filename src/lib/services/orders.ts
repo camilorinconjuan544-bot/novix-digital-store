@@ -3,6 +3,7 @@ import { prisma } from "../prisma";
 import type { CheckoutInput } from "../validation";
 import type { OrderStatus } from "../types";
 import { resolveComboDiscount } from "./combos";
+import { businessDayStart } from "../time";
 
 export const STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
   // Un pago confirmado (webhook) puede llegar antes de que el equipo marque el
@@ -26,7 +27,7 @@ export class OrderError extends Error {
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 function randomCode(): string {
-  const bytes = randomBytes(6);
+  const bytes = randomBytes(8);
   let code = "";
   for (const byte of bytes) code += CODE_ALPHABET[byte % CODE_ALPHABET.length];
   return `NVX-${code}`;
@@ -41,7 +42,10 @@ async function uniqueOrderCode(): Promise<string> {
   throw new OrderError("No se pudo generar el folio del pedido", 500);
 }
 
-export async function createOrder(input: CheckoutInput) {
+export async function createOrder(
+  input: CheckoutInput,
+  options?: { idempotencyKey?: string | null },
+) {
   const uniqueSlugs = Array.from(new Set(input.items.map((item) => item.slug)));
   const products = await prisma.product.findMany({
     where: { slug: { in: uniqueSlugs }, active: true },
@@ -104,6 +108,7 @@ export async function createOrder(input: CheckoutInput) {
         comboSlug: appliedComboSlug,
         total,
         notes: input.notes ? input.notes : null,
+        idempotencyKey: options?.idempotencyKey ?? null,
         items: { create: lines },
       },
       include: { items: true },
@@ -178,6 +183,7 @@ export async function updateOrderStatus(params: {
   status: OrderStatus;
   actor: string;
   note?: string;
+  paymentRef?: string | null;
 }) {
   const order = await prisma.order.findUnique({ where: { id: params.orderId } });
   if (!order) throw new OrderError("Pedido no encontrado", 404);
@@ -197,9 +203,12 @@ export async function updateOrderStatus(params: {
     // Actualización condicionada al estado leído: si otro proceso (webhook,
     // otro admin) cambió el pedido en medio, no se aplica una transición
     // calculada sobre datos obsoletos.
+    const paidAt = params.status === "paid" ? (order.paidAt ?? new Date()) : order.paidAt;
+    const paymentRef = params.paymentRef ?? order.paymentRef ?? null;
+
     const changed = await tx.order.updateMany({
       where: { id: order.id, status: current },
-      data: { status: params.status },
+      data: { status: params.status, paidAt, paymentRef },
     });
     if (changed.count === 0) {
       throw new OrderError(
@@ -254,7 +263,7 @@ export async function getOrderStats() {
     }),
     prisma.order.count(),
     prisma.order.count({
-      where: { createdAt: { gte: new Date(new Date().setHours(0, 0, 0, 0)) } },
+      where: { createdAt: { gte: businessDayStart() } },
     }),
   ]);
 

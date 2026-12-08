@@ -30,6 +30,16 @@ export function CheckoutClient() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<Errors>(null);
 
+  // Una clave por intento de compra: si la red falla y el usuario reintenta, el
+  // servidor devuelve el mismo pedido en lugar de crear un duplicado.
+  const [idempotencyKey] = useState(() => {
+    const stored = typeof window !== "undefined" ? window.sessionStorage.getItem("novix_checkout_key") : null;
+    if (stored) return stored;
+    const generated = crypto.randomUUID().replace(/-/g, "");
+    if (typeof window !== "undefined") window.sessionStorage.setItem("novix_checkout_key", generated);
+    return generated;
+  });
+
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
@@ -49,7 +59,7 @@ export function CheckoutClient() {
     try {
       const response = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },
         body: JSON.stringify({
           customerName: values.customerName,
           customerEmail: values.customerEmail,
@@ -66,6 +76,7 @@ export function CheckoutClient() {
         setSubmitting(false);
         return;
       }
+      window.sessionStorage.removeItem("novix_checkout_key");
       clear();
       router.push(`/pedido/${data.order.code}?nuevo=1`);
     } catch {

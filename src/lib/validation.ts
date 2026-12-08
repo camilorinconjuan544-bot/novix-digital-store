@@ -33,7 +33,13 @@ export type CheckoutInput = z.infer<typeof checkoutSchema>;
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Correo inválido"),
   password: z.string().min(1, "Escribe tu contraseña").max(200),
+  otp: z.string().trim().max(20).optional().default(""),
 });
+
+export const newPasswordSchema = z
+  .string()
+  .min(10, "La contraseña debe tener al menos 10 caracteres")
+  .max(100, "Máximo 100 caracteres");
 
 export const productSchema = z.object({
   slug: z

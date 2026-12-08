@@ -7,7 +7,7 @@ import { rateLimit } from "@/lib/rate-limit";
 export async function POST(request: Request) {
   if (!assertSameOrigin(request)) return new NextResponse(null, { status: 403 });
 
-  const limit = rateLimit(`events:${clientIp(request)}`, 60, 60 * 1000);
+  const limit = await rateLimit(`events:${clientIp(request)}`, 60, 60 * 1000);
   if (!limit.ok) return new NextResponse(null, { status: 429 });
 
   try {

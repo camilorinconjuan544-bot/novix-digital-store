@@ -7,6 +7,9 @@ import { ORDER_STATUSES, ORDER_STATUS_MAP, PAYMENT_METHOD_MAP } from "@/lib/cons
 import { formatMoney } from "@/lib/money";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getOrderByCode } from "@/lib/services/orders";
+import { headers } from "next/headers";
+import { clientIpFromHeaders } from "@/lib/http";
+import { rateLimit } from "@/lib/rate-limit";
 import { maskEmail, maskPhone } from "@/lib/mask";
 import type { OrderStatus, PaymentMethod } from "@/lib/types";
 
@@ -28,6 +31,19 @@ export default async function OrderPage({
 }) {
   const { code } = await params;
   const { nuevo } = await searchParams;
+
+  const limit = await rateLimit(`pedido:${clientIpFromHeaders(await headers())}`, 30, 60 * 1000);
+  if (!limit.ok) {
+    return (
+      <div className="container-nx max-w-3xl py-20">
+        <h1 className="font-mono text-2xl font-bold text-bone">Demasiadas consultas</h1>
+        <p className="mt-3 text-sm leading-relaxed text-bone/55">
+          Espera un minuto antes de volver a consultar un pedido. Si necesitas ayuda inmediata,
+          escríbenos por WhatsApp.
+        </p>
+      </div>
+    );
+  }
   const order = await getOrderByCode(code.toUpperCase());
   if (!order) notFound();
 

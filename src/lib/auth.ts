@@ -57,6 +57,17 @@ export async function destroySession() {
   store.delete(COOKIE_NAME);
 }
 
+/** Cierra todas las sesiones del admin menos la actual. */
+export async function revokeOtherSessions(adminId: string): Promise<number> {
+  const store = await cookies();
+  const token = store.get(COOKIE_NAME)?.value;
+  if (!token) return 0;
+  const result = await prisma.session.deleteMany({
+    where: { adminId, NOT: { id: hashToken(token) } },
+  });
+  return result.count;
+}
+
 export async function getSession(): Promise<AdminSession | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;

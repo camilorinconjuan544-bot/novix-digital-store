@@ -12,7 +12,7 @@ import { AVAILABILITY_LABEL, SITE_URL, STORE_NAME } from "@/lib/constants";
 import { discountPercent } from "@/lib/money";
 import { getProduct, getRelatedProducts } from "@/lib/services/catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Params = { params: Promise<{ slug: string }> };
 

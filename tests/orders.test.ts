@@ -108,7 +108,7 @@ describe("createOrder", () => {
   it("creates a pending order with a folio and snapshotted items", async () => {
     const order = await createOrder(baseOrder);
 
-    expect(order.code).toMatch(/^NVX-[A-Z0-9]{6}$/);
+    expect(order.code).toMatch(/^NVX-[A-Z0-9]{8}$/);
     expect(order.status).toBe("pending");
     expect(order.subtotal).toBe(21900);
     expect(order.discount).toBe(0);
@@ -121,7 +121,14 @@ describe("createOrder", () => {
     expect(events[0].status).toBe("pending");
   });
 
-  it("applies the combo discount when the cart contains every combo product", async () => {
+  it("guarda la clave de idempotencia para no duplicar el pedido", async () => {
+    const key = `test-${Date.now()}`;
+    const order = await createOrder(baseOrder, { idempotencyKey: key });
+    const stored = await prisma.order.findUnique({ where: { idempotencyKey: key } });
+    expect(stored?.id).toBe(order.id);
+  });
+
+  it("aplica el descuento del combo cuando el carrito tiene todos sus productos", async () => {
     const order = await createOrder({
       ...baseOrder,
       comboSlug: "test-duo",
