@@ -2,10 +2,25 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 
+const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#B7FF00"/><path d="M17 32V16l14 16V16" fill="none" stroke="#08080B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const MARK_URI = `data:image/svg+xml;base64,${Buffer.from(MARK).toString("base64")}`;
+
+async function loadAnton(origin: string) {
+  try {
+    const res = await fetch(new URL("/fonts/anton-latin.ttf", origin));
+    if (!res.ok) return null;
+    return await res.arrayBuffer();
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
+  const { searchParams, origin } = new URL(request.url);
   const title = searchParams.get("title")?.trim().slice(0, 90) || null;
   const subtitle = searchParams.get("subtitle")?.trim().slice(0, 70) || "CATÁLOGO DIGITAL";
+  const anton = await loadAnton(origin);
+  const display = anton ? "Anton" : "sans-serif";
 
   return new ImageResponse(
     (
@@ -16,39 +31,27 @@ export async function GET(request: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#08080B",
+          backgroundColor: "#08080B",
+          backgroundImage:
+            "linear-gradient(135deg, #2a0f4d 0%, #12081f 38%, #08080b 62%, #04222b 100%)",
           padding: "64px",
           position: "relative",
           fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(60% 70% at 82% 18%, rgba(160,32,240,0.55), transparent 65%), radial-gradient(45% 50% at 8% 92%, rgba(0,217,255,0.18), transparent 70%)",
-          }}
-        />
         <div style={{ display: "flex", alignItems: "center", gap: 18, position: "relative" }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              background: "#F5F3EE",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#08080B",
-              fontSize: 30,
-              fontWeight: 800,
-            }}
-          >
-            Ø
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={MARK_URI} width={60} height={60} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ color: "#F5F3EE", fontSize: 34, fontWeight: 800, letterSpacing: -1 }}>
+            <span
+              style={{
+                color: "#F5F3EE",
+                fontFamily: display,
+                fontSize: 40,
+                letterSpacing: 1,
+                lineHeight: 1,
+              }}
+            >
               NØVIX
             </span>
             <span style={{ color: "#B7FF00", fontSize: 14, letterSpacing: 6 }}>DIGITAL STORE</span>
@@ -86,7 +89,8 @@ export async function GET(request: Request) {
             >
               <span>EL ENTRETENIMIENTO</span>
               <span>
-                NO TIENE <span style={{ color: "#B7FF00" }}>LÍMITES.</span>
+                NO TIENE{" "}
+                <span style={{ color: "#B7FF00", marginLeft: 16 }}>LÍMITES.</span>
               </span>
             </span>
           )}
@@ -111,6 +115,12 @@ export async function GET(request: Request) {
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    {
+      width: 1200,
+      height: 630,
+      fonts: anton
+        ? [{ name: "Anton", data: anton, style: "normal" as const, weight: 400 as const }]
+        : undefined,
+    },
   );
 }
