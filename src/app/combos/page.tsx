@@ -8,6 +8,8 @@ import { getCombos } from "@/lib/services/combos";
 
 export const revalidate = 300;
 
+import { ogImage } from "@/lib/og-image";
+
 export const metadata: Metadata = {
   title: "Combos y promociones",
   description:
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
     title: "Combos y promociones — NØVIX",
     description: "Ahorro real sobre el catálogo: DUO, TRIPLE y MAX.",
     url: `${SITE_URL}/combos`,
+    images: ogImage("Combos y promociones", "PROMOCIONES"),
   },
 };
 

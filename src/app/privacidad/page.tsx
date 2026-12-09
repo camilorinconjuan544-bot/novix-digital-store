@@ -4,12 +4,14 @@ import { LegalLayout, LegalSection } from "@/components/legal/LegalLayout";
 import { CONTACT_EMAIL } from "@/lib/whatsapp";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
 
+import { ogImage } from "@/lib/og-image";
+
 export const metadata: Metadata = {
   title: "Política de privacidad",
   description:
     "Qué datos recopila NØVIX, para qué los usa, cuánto tiempo los conserva y cómo ejercer tus derechos.",
   alternates: { canonical: "/privacidad" },
-  openGraph: { title: "Política de privacidad — NØVIX", url: `${SITE_URL}/privacidad` },
+  openGraph: { title: "Política de privacidad — NØVIX", url: `${SITE_URL}/privacidad`, images: ogImage("Política de privacidad", "LEGAL") },
 };
 
 const SECTIONS = [

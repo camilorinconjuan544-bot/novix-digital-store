@@ -8,6 +8,8 @@ import { getCategories, getProducts } from "@/lib/services/catalog";
 
 export const revalidate = 300;
 
+import { ogImage } from "@/lib/og-image";
+
 export const metadata: Metadata = {
   title: "Catálogo de entretenimiento digital",
   description:
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
     description:
       "Streaming, música, anime y herramientas digitales con información completa y precios claros.",
     url: `${SITE_URL}/catalogo`,
+    images: ogImage("Catálogo", "CATÁLOGO DIGITAL"),
   },
 };
 

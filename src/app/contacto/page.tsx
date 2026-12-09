@@ -6,6 +6,8 @@ import { Icon } from "@/components/ui/Icon";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
 
+import { ogImage } from "@/lib/og-image";
+
 export const metadata: Metadata = {
   title: "Contacto y soporte",
   description:
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
     title: "Contacto y soporte — NØVIX",
     description: "Atención personalizada por WhatsApp.",
     url: `${SITE_URL}/contacto`,
+    images: ogImage("Contacto y soporte", "ATENCIÓN AL CLIENTE"),
   },
 };
 

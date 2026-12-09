@@ -4,12 +4,14 @@ import { LegalLayout, LegalSection } from "@/components/legal/LegalLayout";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
 
+import { ogImage } from "@/lib/og-image";
+
 export const metadata: Metadata = {
   title: "Términos y condiciones",
   description:
     "Condiciones de compra, activación, pagos, disponibilidad y uso de los servicios digitales de NØVIX.",
   alternates: { canonical: "/terminos" },
-  openGraph: { title: "Términos y condiciones — NØVIX", url: `${SITE_URL}/terminos` },
+  openGraph: { title: "Términos y condiciones — NØVIX", url: `${SITE_URL}/terminos`, images: ogImage("Términos y condiciones", "LEGAL") },
 };
 
 const SECTIONS = [
