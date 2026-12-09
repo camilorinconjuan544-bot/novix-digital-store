@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useCart } from "@/components/shop/CartProvider";
-import { AbstractArt } from "@/components/brand/AbstractArt";
+import { BrandArt } from "@/components/brand/BrandArt";
 import { Mascot } from "@/components/brand/Mascot";
 import { Icon } from "@/components/ui/Icon";
 import { PAYMENT_METHODS } from "@/lib/constants";
@@ -267,7 +267,7 @@ export function CheckoutClient() {
             {items.map((item) => (
               <li key={item.slug} className="flex items-center gap-3 px-5 py-3">
                 <div className="h-12 w-12 shrink-0 overflow-hidden border border-line">
-                  <AbstractArt motif={item.art} accent={item.accent} />
+                  <BrandArt slug={item.slug} name={item.name} accent={item.accent} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-bone">{item.name}</p>
