@@ -82,7 +82,7 @@ export default async function CombosPage() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {combos.map((combo) => (
-              <div key={combo.slug} id={combo.slug} className="scroll-mt-28">
+              <div key={combo.slug} id={combo.slug} className="flex h-full scroll-mt-28 flex-col">
                 <ComboCard combo={combo} />
                 <div className="mt-3 space-y-1.5 border border-line/60 bg-[#0A0810] p-4">
                   <p className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-bone/30">

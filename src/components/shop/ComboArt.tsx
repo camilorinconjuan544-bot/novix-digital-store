@@ -111,7 +111,7 @@ export function ComboArt({ combo, style = "caja" }: { combo: ComboView; style?: 
   if (style === "recibo") {
     const rows = combo.products.slice(0, 4);
     return (
-      <svg viewBox="0 0 400 300" className="block h-full w-full" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="66 0 268 300" className="block h-full w-full" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
         <defs>
           <radialGradient id={`${id}-glow`} cx="0.5" cy="0.4" r="0.6">
             <stop offset="0" stopColor={accent} stopOpacity="0.28" />
