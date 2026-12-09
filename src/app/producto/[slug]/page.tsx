@@ -16,6 +16,8 @@ export const revalidate = 300;
 
 type Params = { params: Promise<{ slug: string }> };
 
+import { OG_IMAGE_VERSION } from "@/lib/og-image";
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProduct(slug);
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `${SITE_URL}/producto/${product.slug}`,
       images: [
         {
-          url: `/api/og?title=${encodeURIComponent(product.name)}&subtitle=${encodeURIComponent(product.category.name)}`,
+          url: `/api/og?title=${encodeURIComponent(product.name)}&subtitle=${encodeURIComponent(product.category.name)}&v=${OG_IMAGE_VERSION}`,
           width: 1200,
           height: 630,
           alt: product.name,
