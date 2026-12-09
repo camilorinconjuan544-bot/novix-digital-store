@@ -76,13 +76,13 @@ function Ticket({ accent, copy }: { accent: string; copy: Copy }) {
     x += w + 2.4;
   }
   return (
-    <g>
+    <g transform="rotate(-4 130 96)">
       <rect x="18" y="40" width="224" height="112" rx="6" fill="#F5F3EE" />
       <circle cx="18" cy="96" r="7" fill="#0B0910" />
       <circle cx="242" cy="96" r="7" fill="#0B0910" />
       <path d="M186 40v112" stroke="#0B0910" strokeOpacity="0.35" strokeWidth="1.4" strokeDasharray="4 4" />
       <rect x="18" y="40" width="224" height="10" fill={accent} />
-      <text x="44" y="106" fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="26" fontWeight="800" fill="#08080B">
+      <text x="44" y="106" fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="28" fontWeight="800" fill="#08080B">
         {copy.tag}
       </text>
       <text
@@ -147,7 +147,17 @@ function Cube({ accent, copy }: { accent: string; copy: Copy }) {
   );
 }
 
-export function CategoryArt({ slug, accent }: { slug: string; accent: string }) {
+export type CategoryArtVariant = "e" | "g" | "h";
+
+export function CategoryArt({
+  slug,
+  accent,
+  variant = CATEGORY_ART_VARIANT,
+}: {
+  slug: string;
+  accent: string;
+  variant?: CategoryArtVariant;
+}) {
   const copy = COPY[slug] ?? FALLBACK;
   return (
     <svg
@@ -158,9 +168,9 @@ export function CategoryArt({ slug, accent }: { slug: string; accent: string }) 
     >
       <rect width="260" height="190" fill="#0A0810" />
       <g transform="translate(130 95) scale(0.93) translate(-130 -95)">
-        {CATEGORY_ART_VARIANT === "e" && <Crt slug={slug} accent={accent} copy={copy} />}
-        {CATEGORY_ART_VARIANT === "g" && <Ticket accent={accent} copy={copy} />}
-        {CATEGORY_ART_VARIANT === "h" && <Cube accent={accent} copy={copy} />}
+        {variant === "e" && <Crt slug={slug} accent={accent} copy={copy} />}
+        {variant === "g" && <Ticket accent={accent} copy={copy} />}
+        {variant === "h" && <Cube accent={accent} copy={copy} />}
       </g>
     </svg>
   );
