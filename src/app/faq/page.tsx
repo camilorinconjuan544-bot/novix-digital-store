@@ -6,6 +6,8 @@ import { Icon } from "@/components/ui/Icon";
 import { SITE_URL } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
 
+import { ogImage } from "@/lib/og-image";
+
 export const metadata: Metadata = {
   title: "Preguntas frecuentes",
   description:
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
     title: "Preguntas frecuentes — NØVIX",
     description: "Todo lo que necesitas saber antes de comprar entretenimiento digital.",
     url: `${SITE_URL}/faq`,
+    images: ogImage("Preguntas frecuentes", "AYUDA"),
   },
 };
 
