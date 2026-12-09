@@ -1,5 +1,5 @@
 /** Cambiar esta letra para ver otra propuesta en la portada. */
-export const CATEGORY_ART_VARIANT: "e" | "g" | "h" = "e";
+export const CATEGORY_ART_VARIANT: "e" | "g" | "h" = "g";
 
 type Copy = { glyph: string; osd: string; tag: string; counter: string };
 
