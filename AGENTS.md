@@ -54,6 +54,7 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
   panel llaman `revalidatePath` para no servir catálogo viejo.
 - Datos personales en rutas públicas: `/pedido/[code]` enmascara correo y teléfono con `src/lib/mask.ts`. No imprimir `customerEmail`/`customerPhone` completos en páginas accesibles por folio.
 - Marca: colores y tipografías en `src/app/globals.css` (`@theme`), logo en `src/components/brand/Logo.tsx`, mascota en `src/components/brand/Mascot.tsx` (variantes `main | controller | headphones | promo | support | loading | campaign`).
+- Imágenes de producto: `BrandArt` (`src/components/brand/BrandArt.tsx`) dibuja el logo de la plataforma en estilo neón. La marca se resuelve en `src/lib/brands.ts` con palabras clave sobre nombre y slug; si no hay coincidencia genera un rótulo con el nombre y un color estable. Producto nuevo = imagen automática; para una plataforma nueva, agregar una entrada en `BRANDS` con color, etiqueta y palabras clave (el trazado del logo es opcional: sin él se usa el nombre como rótulo). `AbstractArt` queda solo para categorías y combos.
 - Toda animación debe respetar `prefers-reduced-motion` (ver `globals.css`).
 
 ## Trampas conocidas
