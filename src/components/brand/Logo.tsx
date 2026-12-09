@@ -2,39 +2,38 @@ import { clsx } from "clsx";
 
 type LogoVariant = "full" | "horizontal" | "compact" | "isotope" | "stacked" | "social";
 
-const WORDMARK_PATH = [
-  // N
-  "M0 105V19L14 5H58L58 71L58 5H76V105H58L18 39V105Z",
-  // Ø
-  "M116 5H140A30 30 0 0 1 170 35V75A30 30 0 0 1 140 105H116A30 30 0 0 1 86 75V35A30 30 0 0 1 116 5ZM116 25A10 10 0 0 0 106 35V75A10 10 0 0 0 116 85H140A10 10 0 0 0 150 75V35A10 10 0 0 0 140 25Z",
-  "M166.14 5.54 177.46 16.86 89.86 104.46 78.54 93.14Z",
-  // V
-  "M180 5H200L217 68 234 5H254L226 105H208Z",
-  // I
-  "M264 20 279 5H292V105H264Z",
-  // X
-  "M302 5H322L380 105H360Z",
-  "M360 5H380L322 105H302Z",
-].join(" ");
-
+/**
+ * Símbolo: la N dentro de un marco redondeado. Un solo trazo de 5 sobre una
+ * retícula de 48 para que se lea igual a 16px que a 200px.
+ */
 export function Isotope({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden="true" fill="currentColor">
-      <path
-        fillRule="evenodd"
-        d="M46 8h28a38 38 0 0 1 38 38v28a38 38 0 0 1-38 38H46A38 38 0 0 1 8 74V46A38 38 0 0 1 46 8Zm0 22a16 16 0 0 0-16 16v28a16 16 0 0 0 16 16h28a16 16 0 0 0 16-16V46a16 16 0 0 0-16-16Z"
-      />
-      <path d="M75.3 3.6 88.6 16.9 44.7 60.8 31.4 47.5Z" />
+    <svg
+      viewBox="0 0 48 48"
+      className={className}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="4" y="4" width="40" height="40" rx="13" />
+      <path d="M17 32V16l14 16V16" />
     </svg>
   );
 }
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 380 110" className={className} aria-hidden="true" role="presentation">
-      <path d={WORDMARK_PATH} fill="currentColor" fillRule="evenodd" />
-    </svg>
+    <span className={clsx("font-display uppercase leading-[0.8] tracking-[0.005em]", className)}>
+      NØVIX
+    </span>
   );
+}
+
+function Subtitle({ className }: { className?: string }) {
+  return <span className={clsx("font-mono uppercase", className)}>DIGITAL STORE</span>;
 }
 
 export function Logo({
@@ -53,14 +52,15 @@ export function Logo({
   if (variant === "full" || variant === "social") {
     return (
       <span className={clsx("inline-flex flex-col items-start", className)}>
-        <Wordmark className="h-auto w-full" />
+        <span className="inline-flex items-center gap-2.5">
+          <Isotope className="h-[1.6em] w-[1.6em]" />
+          <Wordmark className="text-[1.5em]" />
+        </span>
         {subtitle && (
-          <span className="mt-1 flex w-full items-center gap-2">
-            <span className="h-px flex-1 bg-bone/25" />
-            <span className="font-mono text-[0.55em] tracking-[0.42em] text-bone/70">
-              DIGITAL STORE
-            </span>
-            <span className="h-px flex-1 bg-bone/25" />
+          <span className="mt-2 flex w-full items-center gap-2 opacity-50">
+            <span className="h-px flex-1 bg-current" />
+            <Subtitle className="text-[0.42em] tracking-[0.4em]" />
+            <span className="h-px flex-1 bg-current" />
           </span>
         )}
       </span>
@@ -70,13 +70,9 @@ export function Logo({
   if (variant === "stacked") {
     return (
       <span className={clsx("inline-flex flex-col items-center", className)}>
-        <Isotope className="h-[0.9em] w-[0.9em] text-neon" />
-        <Wordmark className="mt-2 h-auto w-full" />
-        {subtitle && (
-          <span className="mt-1 font-mono text-[0.3em] tracking-[0.5em] text-bone/60">
-            DIGITAL STORE
-          </span>
-        )}
+        <Isotope className="h-[1.4em] w-[1.4em]" />
+        <Wordmark className="mt-3 text-[1.5em]" />
+        {subtitle && <Subtitle className="mt-2 text-[0.3em] tracking-[0.5em] opacity-60" />}
       </span>
     );
   }
@@ -84,21 +80,19 @@ export function Logo({
   if (variant === "compact") {
     return (
       <span className={clsx("inline-flex items-center gap-2", className)}>
-        <Isotope className="h-[1.1em] w-[1.1em] text-bone" />
-        <Wordmark className="h-[0.62em] w-auto" />
+        <Isotope className="h-[1.15em] w-[1.15em]" />
+        <Wordmark className="text-[0.95em]" />
       </span>
     );
   }
 
   return (
     <span className={clsx("inline-flex items-center gap-2.5", className)}>
-      <Isotope className="h-9 w-9 shrink-0 text-bone" />
+      <Isotope className="h-9 w-9 shrink-0" />
       <span className="inline-flex flex-col leading-none">
-        <Wordmark className="h-[1.05rem] w-auto" />
+        <Wordmark className="text-[1.55rem]" />
         {subtitle && (
-          <span className="mt-1 font-mono text-[0.5rem] tracking-[0.34em] text-bone/55">
-            DIGITAL STORE
-          </span>
+          <Subtitle className="mt-[0.3rem] text-[0.5rem] tracking-[0.4em] opacity-60" />
         )}
       </span>
     </span>
