@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { AbstractArt } from "@/components/brand/AbstractArt";
+import { CategoryArt } from "@/components/brand/CategoryArt";
 import { Mascot } from "@/components/brand/Mascot";
 import { Hero } from "@/components/home/Hero";
 import { ProductCard } from "@/components/shop/ProductCard";
@@ -111,8 +111,8 @@ export default async function HomePage() {
                 href={`/${category.slug}`}
                 className="group relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden border border-line bg-[#0B0910] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/25"
               >
-                <div className="absolute inset-0 opacity-70 transition-transform duration-700 group-hover:scale-105">
-                  <AbstractArt motif={category.art} accent={category.accent} dense />
+                <div className="absolute inset-x-4 top-12 h-[50%] overflow-hidden opacity-70 transition-transform duration-700 group-hover:scale-105">
+                  <CategoryArt slug={category.slug} accent={category.accent} />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08080B] via-[#08080B]/40 to-transparent" />
                 <div className="relative z-10 flex items-start justify-between">
