@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 
-const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#B7FF00"/><path d="M17 32V16l14 16V16" fill="none" stroke="#08080B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke="#B7FF00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="40" height="40" rx="13"/><path d="M17 32V16l14 16V16"/></g></svg>`;
 const MARK_URI = `data:image/svg+xml;base64,${Buffer.from(MARK).toString("base64")}`;
 
 async function loadAnton(origin: string) {
@@ -41,7 +41,7 @@ export async function GET(request: Request) {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18, position: "relative" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MARK_URI} width={60} height={60} alt="" />
+          <img src={MARK_URI} width={72} height={72} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span
               style={{
