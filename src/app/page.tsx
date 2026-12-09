@@ -64,15 +64,7 @@ const STEPS = [
   { title: "Seguimiento directo", text: "El equipo valida el pago, activa y te acompaña por WhatsApp." },
 ];
 
-const ART_VARIANTS = ["e", "g", "h"] as const;
-
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ art?: string }>;
-}) {
-  const { art } = await searchParams;
-  const variant = ART_VARIANTS.find((item) => item === art);
+export default async function HomePage() {
   const [categories, featured, combos] = await Promise.all([
     getCategories(),
     getProducts({ featured: true, limit: 6 }),
@@ -119,8 +111,8 @@ export default async function HomePage({
                 href={`/${category.slug}`}
                 className="group relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden border border-line bg-[#0B0910] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/25"
               >
-                <div className={`absolute inset-x-4 top-12 h-[50%] overflow-hidden transition-transform duration-700 group-hover:scale-105 ${variant === "g" ? "opacity-100" : "opacity-70"}`}>
-                  <CategoryArt slug={category.slug} accent={category.accent} variant={variant} />
+                <div className="absolute inset-x-4 top-12 h-[50%] overflow-hidden opacity-70 transition-transform duration-700 group-hover:scale-105">
+                  <CategoryArt slug={category.slug} accent={category.accent} />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08080B] via-[#08080B]/40 to-transparent" />
                 <div className="relative z-10 flex items-start justify-between">
@@ -135,9 +127,6 @@ export default async function HomePage({
                   <h3 className="display text-3xl text-bone">{category.name}</h3>
                   <p className="mt-2 max-w-[16rem] text-[0.78rem] leading-relaxed text-bone/55">
                     {category.tagline}
-                  </p>
-                  <p className="mt-3 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/35">
-                    {String(category.productCount ?? 0).padStart(2, "0")} servicios
                   </p>
                 </div>
               </Link>
