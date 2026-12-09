@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { AbstractArt } from "@/components/brand/AbstractArt";
+import { BrandArt } from "@/components/brand/BrandArt";
 import { ProductPurchase } from "@/components/shop/ProductPurchase";
 import { ProductViewTracker } from "@/components/analytics/ProductViewTracker";
 import { ProductCard } from "@/components/shop/ProductCard";
@@ -99,7 +99,7 @@ export default async function ProductPage({ params }: Params) {
         <div>
           <div className="relative overflow-hidden border border-line">
             <div className="aspect-[4/3]">
-              <AbstractArt motif={product.art} accent={product.accent} label={product.name} />
+              <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} />
             </div>
             <div className="absolute left-4 top-4 flex flex-wrap gap-2">
               {product.badge && <Badge tone="acid">{product.badge}</Badge>}

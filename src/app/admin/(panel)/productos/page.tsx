@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AbstractArt } from "@/components/brand/AbstractArt";
+import { BrandArt } from "@/components/brand/BrandArt";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
@@ -64,7 +64,7 @@ export default async function AdminProductsPage({
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-14 shrink-0 overflow-hidden border border-line">
-                      <AbstractArt motif={product.art} accent={product.accent} />
+                      <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} />
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm text-bone">{product.name}</p>

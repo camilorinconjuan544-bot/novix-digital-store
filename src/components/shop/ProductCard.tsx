@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { clsx } from "clsx";
-import { AbstractArt } from "@/components/brand/AbstractArt";
+import { BrandArt } from "@/components/brand/BrandArt";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { Price } from "@/components/ui/Price";
@@ -32,7 +32,7 @@ export function ProductCard({ product }: { product: ProductView }) {
         aria-label={`Ver ${product.name}`}
       >
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.06]">
-          <AbstractArt motif={product.art} accent={product.accent} label={product.name} />
+          <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} />
         </div>
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           {product.badge && <Badge tone="acid">{product.badge}</Badge>}

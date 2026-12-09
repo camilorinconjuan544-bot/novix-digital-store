@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCart } from "./CartProvider";
-import { AbstractArt } from "@/components/brand/AbstractArt";
+import { BrandArt } from "@/components/brand/BrandArt";
 import { Mascot } from "@/components/brand/Mascot";
 import { Icon } from "@/components/ui/Icon";
 import { ButtonLink } from "@/components/ui/Button";
@@ -80,7 +80,7 @@ export function CartDrawer() {
                       className="surface chamfer-sm flex gap-3 p-3"
                     >
                       <div className="h-20 w-20 shrink-0 overflow-hidden">
-                        <AbstractArt motif={item.art} accent={item.accent} />
+                        <BrandArt slug={item.slug} name={item.name} accent={item.accent} />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
