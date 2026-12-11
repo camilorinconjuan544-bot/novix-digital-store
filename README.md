@@ -21,8 +21,8 @@ panel administrativo con analíticas.
 | Hosting | Vercel (deploy automático desde `main`) |
 
 Variables de producción cargadas en Vercel: `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SITE_URL`,
-`NEXT_PUBLIC_STORE_NAME`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CONTACT_EMAIL` y
-`PAYMENT_WEBHOOK_SECRET`. Las credenciales del administrador no viven en el código.
+`NEXT_PUBLIC_STORE_NAME`, `NEXT_PUBLIC_CONTACT_EMAIL` y `PAYMENT_WEBHOOK_SECRET`. Las credenciales
+del administrador no viven en el código.
 
 ---
 
@@ -74,7 +74,7 @@ Las credenciales del administrador salen de `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PAS
 Tres esquemas conviven en la misma base: `dev` (tu máquina), `public` (producción) y `test`
 (Vitest). Así `npm run db:reset` en local nunca puede borrar pedidos reales.
 | `NEXT_PUBLIC_SITE_URL` | Sí | URL pública, usada en metadatos, sitemap y Open Graph. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Sí | Número de WhatsApp Business, solo dígitos con lada internacional. |
+| `WHATSAPP_NUMBER` | Código | No es variable de entorno: vive en `src/lib/constants.ts` (solo dígitos con indicativo de Colombia). |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | Correo público de contacto (por defecto `hola@novix.store`). |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` / `SEED_ADMIN_NAME` | Solo seed | Administrador inicial. |
 | `PAYMENT_WEBHOOK_SECRET` | No | Secreto HMAC para validar `/api/webhooks/payments`. Si está vacío, el endpoint responde `503`. |
@@ -285,7 +285,7 @@ reproduzcan exactamente el esquema y la suite de Vitest recrea el esquema de pru
 
 Estas piezas están implementadas pero requieren datos reales; no se simulan:
 
-1. **WhatsApp**: número real en `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+1. **WhatsApp**: número real en `WHATSAPP_NUMBER` (`src/lib/constants.ts`).
 2. **Datos de pago**: cuentas SPEI / referencia OXXO que el equipo envía manualmente al confirmar.
 3. **Pasarela de pagos** (opcional): configurar `PAYMENT_WEBHOOK_SECRET` y adaptar el payload del
    proveedor en `/api/webhooks/payments`.

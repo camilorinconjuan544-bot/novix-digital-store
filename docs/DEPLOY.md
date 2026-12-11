@@ -7,7 +7,7 @@ pasos operativos que debe ejecutar el negocio.
 
 ## 1. Antes de publicar (obligatorio)
 
-- [ ] `NEXT_PUBLIC_WHATSAPP_NUMBER` con el número real de WhatsApp Business.
+- [ ] `WHATSAPP_NUMBER` en `src/lib/constants.ts` con el número real de WhatsApp Business.
 - [ ] `NEXT_PUBLIC_SITE_URL` con el dominio final (`https://...`, sin barra final).
 - [ ] `NEXT_PUBLIC_CONTACT_EMAIL` con el correo atendido por el equipo.
 - [ ] Revisar **cada precio** en `/admin/productos` y marcar “precio verificado”. Mientras no se
@@ -74,7 +74,7 @@ npm run db:seed
 | `DATABASE_URL` | `postgresql://postgres.<ref>:pass@aws-0-<region>.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1` | Pooler transaccional. |
 | `DIRECT_URL` | `postgresql://postgres.<ref>:pass@aws-0-<region>.pooler.supabase.com:5432/postgres` | Solo para `db push`, seed y migraciones. |
 | `NEXT_PUBLIC_SITE_URL` | `https://novix.store` | Afecta canonical, sitemap y OG. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | `573001234567` | Solo dígitos, con indicativo de Colombia (57). |
+| `WHATSAPP_NUMBER` (código) | `573223193844` | En `src/lib/constants.ts`; solo dígitos, con indicativo de Colombia (57). |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `hola@novix.store` | Público. |
 | `SEED_ADMIN_*` | — | Solo para el seed inicial; no se usan en runtime. |
 | `PAYMENT_WEBHOOK_SECRET` | cadena aleatoria larga | Vacío = webhook deshabilitado (503). |

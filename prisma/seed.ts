@@ -308,6 +308,7 @@ async function main() {
       conditions: product.conditions,
       price: product.price,
       comparePrice: product.comparePrice ?? null,
+      currency: "COP",
       availability: product.availability ?? "available",
       badge: product.badge ?? null,
       accent: product.accent,

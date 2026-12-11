@@ -4,6 +4,7 @@ import type { CheckoutInput } from "../validation";
 import type { OrderStatus } from "../types";
 import { resolveComboDiscount } from "./combos";
 import { businessDayStart } from "../time";
+import { DEFAULT_CURRENCY } from "../money";
 
 export const STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
   // Un pago confirmado (webhook) puede llegar antes de que el equipo marque el
@@ -103,6 +104,7 @@ export async function createOrder(
         customerPhone: input.customerPhone,
         paymentMethod: input.paymentMethod,
         status: "pending",
+        currency: DEFAULT_CURRENCY,
         subtotal,
         discount,
         comboSlug: appliedComboSlug,

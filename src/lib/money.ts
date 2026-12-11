@@ -1,5 +1,5 @@
 const LOCALE = "es-CO";
-const DEFAULT_CURRENCY = "COP";
+export const DEFAULT_CURRENCY = "COP";
 
 const formatter = new Intl.NumberFormat(LOCALE, {
   style: "currency",

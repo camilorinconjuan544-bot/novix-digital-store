@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../prisma";
+import { DEFAULT_CURRENCY } from "../money";
 import type { Availability, CategoryView, ProductView } from "../types";
 
 export type ProductWithCategory = Prisma.ProductGetPayload<{ include: { category: true } }>;
@@ -16,7 +17,7 @@ export function toProductView(product: ProductWithCategory): ProductView {
     conditions: product.conditions,
     price: product.price,
     comparePrice: product.comparePrice,
-    currency: product.currency,
+    currency: DEFAULT_CURRENCY,
     availability: product.availability as Availability,
     badge: product.badge,
     accent: product.accent,
