@@ -5,15 +5,21 @@ import { LoginForm } from "@/components/admin/LoginForm";
 import { Mascot } from "@/components/brand/Mascot";
 import { Logo } from "@/components/brand/Logo";
 import { getSession } from "@/lib/auth";
+import { safeNextPath } from "@/lib/http";
 
 export const metadata: Metadata = {
   title: "Acceso administrativo",
   robots: { index: false, follow: false },
 };
 
-export default async function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
   const session = await getSession();
   if (session) redirect("/admin");
+  const next = safeNextPath((await searchParams).next);
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
@@ -48,7 +54,7 @@ export default async function AdminLoginPage() {
             Ingresa con tu cuenta administrativa para gestionar la tienda.
           </p>
           <div className="mt-8">
-            <LoginForm />
+            <LoginForm next={next} />
           </div>
           <Link
             href="/"

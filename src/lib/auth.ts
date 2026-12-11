@@ -68,6 +68,13 @@ export async function revokeOtherSessions(adminId: string): Promise<number> {
   return result.count;
 }
 
+/** Identificador (ya hasheado) de la sesión actual, para marcarla en la lista. */
+export async function currentSessionId(): Promise<string | null> {
+  const store = await cookies();
+  const token = store.get(COOKIE_NAME)?.value;
+  return token ? hashToken(token) : null;
+}
+
 export async function getSession(): Promise<AdminSession | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;

@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import {
   createSession,
+  currentSessionId,
   destroySession,
   getSession,
   hashPassword,
@@ -14,6 +15,7 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
+import { createLoginChallenge, parseLoginChallenge, verifyLoginChallenge } from "@/lib/login-challenge";
 import {
   loginSchema,
   newPasswordSchema,
@@ -22,7 +24,7 @@ import {
   orderStatusSchema,
 } from "@/lib/validation";
 import { updateOrderNotes, updateOrderStatus, OrderError } from "@/lib/services/orders";
-import { clientIpFromHeaders, sanitizeText } from "@/lib/http";
+import { clientIpFromHeaders, safeNextPath, sanitizeText } from "@/lib/http";
 import type { OrderStatus } from "@/lib/types";
 import {
   consumeBackupCode,
@@ -39,6 +41,7 @@ export type ActionState = {
   message: string;
   field?: string;
   otpRequired?: boolean;
+  challenge?: string;
 } | null;
 
 export type SecurityState = {
@@ -78,11 +81,18 @@ function toCents(value: FormDataEntryValue | null): number {
 export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const headerStore = await headers();
   const ip = clientIpFromHeaders(headerStore);
+  const userAgent = headerStore.get("user-agent");
+  const next = safeNextPath(formData.get("next"));
+
+  const challenge = String(formData.get("challenge") ?? "").trim();
+  if (challenge) {
+    return completeOtpLogin({ challenge, otp: String(formData.get("otp") ?? ""), ip, userAgent, next });
+  }
 
   const parsed = loginSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
-    otp: formData.get("otp") ?? "",
+    otp: "",
   });
   if (!parsed.success) return fieldError(parsed.error);
 
@@ -114,52 +124,118 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
     return { ok: false, message: "Credenciales incorrectas." };
   }
 
-  if (admin.totpEnabledAt && admin.totpSecret) {
-    const token = parsed.data.otp.trim();
-    if (!token) {
+  if (admin.totpEnabledAt && admin.totpSecret) return startOtpStep(admin);
+  return establishSession(admin, { ip, userAgent, next });
+}
+
+/** Verifica el código de la app autenticadora y abre la sesión. */
+async function completeOtpLogin(params: {
+  challenge: string;
+  otp: string;
+  ip: string;
+  userAgent: string | null;
+  next: string | null;
+}): Promise<ActionState> {
+  const parsedChallenge = parseLoginChallenge(params.challenge);
+  const expired: ActionState = {
+    ok: false,
+    message: "La verificación expiró. Vuelve a escribir tu contraseña.",
+  };
+  if (!parsedChallenge) return expired;
+
+  const limit = await rateLimit(`login:otp:${parsedChallenge.adminId}`, 8, 10 * 60 * 1000);
+  if (!limit.ok) {
+    return {
+      ok: false,
+      otpRequired: true,
+      challenge: params.challenge,
+      message: `Demasiados intentos. Espera ${limit.retryAfterSeconds} segundos.`,
+    };
+  }
+
+  const admin = await prisma.adminUser.findUnique({ where: { id: parsedChallenge.adminId } });
+  if (!admin || !admin.active || !admin.totpEnabledAt || !admin.totpSecret) return expired;
+  if (!verifyLoginChallenge(params.challenge, admin.passwordHash)) return expired;
+
+  const token = params.otp.trim();
+  if (!token) {
+    return {
+      ok: false,
+      otpRequired: true,
+      challenge: params.challenge,
+      field: "otp",
+      message: "Escribe el código de 6 dígitos de tu app autenticadora.",
+    };
+  }
+
+  if (!verifyTotp(admin.totpSecret, token)) {
+    const remaining = consumeBackupCode(admin.totpBackupCodes, token);
+    if (!remaining) {
+      await prisma.auditLog.create({
+        data: {
+          actor: admin.email,
+          action: "auth.login_failed",
+          entity: "AdminUser",
+          entityId: admin.id,
+          detail: JSON.stringify({ ip: params.ip, stage: "totp" }),
+        },
+      });
       return {
         ok: false,
         otpRequired: true,
+        challenge: params.challenge,
         field: "otp",
-        message: "Escribe el código de 6 dígitos de tu app autenticadora.",
+        message: "Código incorrecto o expirado.",
       };
     }
-    if (!verifyTotp(admin.totpSecret, token)) {
-      const remaining = consumeBackupCode(admin.totpBackupCodes, token);
-      if (!remaining) {
-        await prisma.auditLog.create({
-          data: {
-            actor: admin.email,
-            action: "auth.login_failed",
-            entity: "AdminUser",
-            entityId: admin.id,
-            detail: JSON.stringify({ ip, stage: "totp" }),
-          },
-        });
-        return { ok: false, otpRequired: true, field: "otp", message: "Código incorrecto o expirado." };
-      }
-      await prisma.adminUser.update({
-        where: { id: admin.id },
-        data: { totpBackupCodes: JSON.stringify(remaining) },
-      });
-      await logAudit({
-        actor: admin.email,
-        action: "auth.backup_code_used",
-        entity: "AdminUser",
-        entityId: admin.id,
-        detail: { remaining: remaining.length },
-      });
-    }
+    await prisma.adminUser.update({
+      where: { id: admin.id },
+      data: { totpBackupCodes: JSON.stringify(remaining) },
+    });
+    await logAudit({
+      actor: admin.email,
+      action: "auth.backup_code_used",
+      entity: "AdminUser",
+      entityId: admin.id,
+      detail: { remaining: remaining.length },
+    });
   }
 
-  await prisma.adminUser.update({
-    where: { id: admin.id },
-    data: { lastLoginAt: new Date() },
-  });
-  await createSession(admin.id, headerStore.get("user-agent"));
-  await logAudit({ actor: admin.email, action: "auth.login", entity: "AdminUser", entityId: admin.id });
+  return establishSession(admin, params);
+}
 
-  redirect("/admin");
+type PendingAdmin = { id: string; email: string; passwordHash: string; totpEnabledAt: Date | null };
+
+/** Segundo paso: la contraseña ya quedó validada, solo falta el código. */
+function startOtpStep(admin: PendingAdmin): ActionState {
+  return {
+    ok: false,
+    otpRequired: true,
+    challenge: createLoginChallenge(admin.id, admin.passwordHash),
+    field: "otp",
+    message: "Escribe el código de 6 dígitos de tu app autenticadora.",
+  };
+}
+
+async function establishSession(
+  admin: PendingAdmin,
+  params: { ip: string; userAgent: string | null; next: string | null },
+): Promise<never> {
+  await prisma.adminUser.update({ where: { id: admin.id }, data: { lastLoginAt: new Date() } });
+  await createSession(admin.id, params.userAgent);
+  await logAudit({
+    actor: admin.email,
+    action: "auth.login",
+    entity: "AdminUser",
+    entityId: admin.id,
+    detail: {
+      ip: params.ip,
+      userAgent: params.userAgent?.slice(0, 120) ?? null,
+      otp: Boolean(admin.totpEnabledAt),
+    },
+  });
+
+  redirect(params.next ?? "/admin");
 }
 
 export async function logoutAction(): Promise<void> {
@@ -551,6 +627,27 @@ export async function changePasswordAction(
   });
 
   return { ok: true, message: `Contraseña actualizada. Sesiones cerradas: ${revoked}.` };
+}
+
+export async function revokeSessionAction(formData: FormData): Promise<void> {
+  const session = await requireSession();
+  const target = String(formData.get("sessionId") ?? "");
+  if (!target) return;
+
+  const deleted = await prisma.session.deleteMany({ where: { id: target, adminId: session.id } });
+  await logAudit({
+    actor: session.email,
+    action: "auth.session_revoked",
+    entity: "AdminUser",
+    entityId: session.id,
+    detail: { sessionId: target.slice(0, 16), deleted: deleted.count },
+  });
+
+  if (target === (await currentSessionId())) {
+    await destroySession();
+    redirect("/admin/login");
+  }
+  revalidatePath("/admin/seguridad");
 }
 
 export async function logoutEverywhereAction(): Promise<void> {

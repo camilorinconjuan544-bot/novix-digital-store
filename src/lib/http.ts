@@ -53,6 +53,20 @@ export function clientIp(request: Request): string {
   return clientIpFromHeaders(request.headers);
 }
 
+/**
+ * Devuelve la ruta local a la que volver tras el login, o `null` si el valor no
+ * es una ruta relativa del propio sitio. Bloquea `//host`, `https://...` y las
+ * variantes con barra invertida que usan los navegadores para salir del dominio.
+ */
+export function safeNextPath(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const path = value.trim();
+  if (!path.startsWith("/") || path.startsWith("//")) return null;
+  if (/[\\\u0000-\u001F\u007F]/.test(path)) return null;
+  if (path.startsWith("/admin/login")) return null;
+  return path.slice(0, 300);
+}
+
 /** Limpia texto libre: sin caracteres de control, sin espacios repetidos. */
 export function sanitizeText(value: string, maxLength = 500): string {
   return value
