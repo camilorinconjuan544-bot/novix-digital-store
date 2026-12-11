@@ -6,8 +6,8 @@ Tienda digital de entretenimiento (streaming, música, anime y herramientas digi
 de marca propia, catálogo administrable, carrito, checkout sin registro, seguimiento de pedidos y
 panel administrativo con analíticas.
 
-- Idioma del sitio: **español (México)**.
-- Moneda: **MXN** (precios almacenados en centavos, enteros).
+- Idioma del sitio: **español (Colombia)**, precios en COP.
+- Moneda: **COP** (precios almacenados en centavos, enteros; sin decimales en pantalla).
 - No se procesan cobros automáticos: el pago se coordina y valida manualmente con el cliente.
 
 ### Producción
@@ -228,7 +228,7 @@ siempre lo confirma el usuario**. No hay envíos automáticos ni conversaciones 
 El panel calcula visitas, vistas por producto, conversión, ingresos cobrados, ticket promedio y
 pedidos pendientes a partir de `SiteEvent` y `Order`.
 
-Los eventos crudos se consolidan por día de negocio (calendario de Ciudad de México, no UTC) en la
+Los eventos crudos se consolidan por día de negocio (calendario de Colombia, no UTC) en la
 tabla `AnalyticsDaily` mediante `/api/cron/analytics`, que además purga lo que supera
 `ANALYTICS_RETENTION_DAYS`. El job es idempotente: recalcula el mismo día sin duplicar filas.
 

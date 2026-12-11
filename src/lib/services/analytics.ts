@@ -148,7 +148,7 @@ export async function rollupAnalytics(
   const todayKey = businessDayKey();
 
   const eventRows = await prisma.$queryRaw<DailyEventRow[]>`
-    SELECT to_char(("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Mexico_City'), 'YYYY-MM-DD') AS day,
+    SELECT to_char(("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Bogota'), 'YYYY-MM-DD') AS day,
            "type",
            count(*)::int AS count
     FROM "SiteEvent"
@@ -157,7 +157,7 @@ export async function rollupAnalytics(
   `;
 
   const orderRows = await prisma.$queryRaw<DailyOrderRow[]>`
-    SELECT to_char(("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Mexico_City'), 'YYYY-MM-DD') AS day,
+    SELECT to_char(("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Bogota'), 'YYYY-MM-DD') AS day,
            count(*)::int AS orders,
            coalesce(sum(CASE WHEN "status" IN ('paid', 'processing', 'delivered') THEN "total" ELSE 0 END), 0)::int AS revenue
     FROM "Order"

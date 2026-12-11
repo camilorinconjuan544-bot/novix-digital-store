@@ -26,7 +26,8 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
   build o pruebas, actualízalas también ahí.
 
 ## Convenciones
-- Idioma de la interfaz: español (es-MX). Código e identificadores en inglés.
+- Idioma de la interfaz: español (Colombia, `es-CO`). Código e identificadores en inglés.
+- Moneda: **COP**, sin decimales en pantalla (`src/lib/money.ts`). Los precios siguen guardados en centavos enteros; 1 COP = 100 centavos. Métodos de pago del sitio: transferencia Bancolombia, Nequi/Daviplata y WhatsApp (el valor interno `oxxo` de `PaymentMethod` quedó del catálogo original y solo cambia la etiqueta).
 - Precios: se guardan en **centavos** (`Int`), se formatean con `src/lib/money.ts`. `Price` y `formatMoney` son la única vía de salida.
 - Datos del catálogo en `prisma/seed.ts`; los precios sembrados son **referencia** (`priceVerified: false`) y la tienda los marca con `REF`.
 - Servicios de datos en `src/lib/services/*`; nunca consultar Prisma desde componentes de cliente.
@@ -38,7 +39,7 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
 - Pedidos: el checkout manda `Idempotency-Key`; `POST /api/orders` responde `replayed: true` con el
   pedido existente. `Order.paidAt`/`paymentRef` los fija el servicio al pasar a `paid`; no los
   escribas a mano desde el panel.
-- Analítica: el día de negocio se calcula en hora de Ciudad de México (`src/lib/time.ts`). El
+- Analítica: el día de negocio se calcula en hora de Colombia (`America/Bogota`, `src/lib/time.ts`). El
   consolidado vive en `AnalyticsDaily` y corre por `/api/cron/analytics` (auth `CRON_SECRET`) con
   retención `ANALYTICS_RETENTION_DAYS`.
 - Admin: TOTP con códigos de respaldo y cambio de contraseña están en `/admin/seguridad`; el login
@@ -47,7 +48,7 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
 - Transiciones de pedido: `STATUS_TRANSITIONS` en `src/lib/services/orders.ts`. `pending → paid` es válido porque el webhook puede confirmar el pago antes de que el equipo marque `awaiting_payment`. La escritura usa `updateMany` condicionado al estado leído para no pisar cambios concurrentes.
 - Cabeceras de seguridad: solo en `next.config.ts`. El middleware únicamente protege `/admin` y añade `X-Robots-Tag`; no debe volver a fijar `X-Frame-Options` (lo sobrescribía con un valor más laxo).
 - Fechas en SQL crudo: `Prisma` guarda `DateTime` como `timestamp(3)` **sin** zona. Para agrupar por
-  día local hay que hacer `("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Mexico_City')`; un
+  día local hay que hacer `("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Bogota')`; un
   solo `AT TIME ZONE` interpreta el valor como local y desplaza el día. Hay prueba de regresión.
 - Rutas públicas: home, catálogo, combos, categorías y sitemap son ISR (`revalidate`); si agregas un
   `force-dynamic` o lees `cookies()`/`headers()` en una de ellas, pierdes la caché. Las mutaciones del

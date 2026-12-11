@@ -129,7 +129,7 @@ export function ProductForm({
           <Field label="Duración *">
             <input name="duration" defaultValue={product?.duration} required className={inputClass} />
           </Field>
-          <Field label="Precio (MXN) *">
+          <Field label="Precio (COP) *">
             <input
               name="price"
               type="number"
@@ -140,7 +140,7 @@ export function ProductForm({
               className={inputClass}
             />
           </Field>
-          <Field label="Precio anterior (MXN)" hint="Opcional. Se muestra tachado.">
+          <Field label="Precio anterior (COP)" hint="Opcional. Se muestra tachado.">
             <input
               name="comparePrice"
               type="number"

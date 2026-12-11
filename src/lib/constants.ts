@@ -63,15 +63,15 @@ export const PAYMENT_METHODS: {
 }[] = [
   {
     value: "transfer",
-    label: "Transferencia SPEI",
+    label: "Transferencia Bancolombia",
     description: "Recibes los datos bancarios al confirmar el pedido.",
     note: "El pedido queda en espera hasta validar el pago.",
   },
   {
     value: "oxxo",
-    label: "Depósito en OXXO",
-    description: "Referencia de depósito enviada por WhatsApp.",
-    note: "La referencia se genera al confirmar el pedido.",
+    label: "Nequi o Daviplata",
+    description: "Te enviamos el número y el monto por WhatsApp.",
+    note: "Envías el comprobante para validar el pago.",
   },
   {
     value: "whatsapp",

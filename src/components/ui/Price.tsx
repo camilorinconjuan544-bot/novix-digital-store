@@ -26,7 +26,7 @@ export function Price({
       <span className={clsx("font-mono font-bold tracking-tight text-acid", sizes[size])}>
         {formatMoneyShort(cents)}
       </span>
-      <span className="font-mono text-[0.6em] uppercase tracking-widest text-bone/40">MXN</span>
+      <span className="font-mono text-[0.6em] uppercase tracking-widest text-bone/40">COP</span>
       {!verified && (
         <span
           className="chamfer-sm border border-bone/20 px-1.5 py-0.5 font-mono text-[0.5em] uppercase tracking-[0.18em] text-bone/55"

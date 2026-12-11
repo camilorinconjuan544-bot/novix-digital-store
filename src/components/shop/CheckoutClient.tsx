@@ -18,7 +18,7 @@ type Errors = { message: string; field?: string | null } | null;
 const FIELDS = [
   { name: "customerName", label: "Nombre completo", type: "text", placeholder: "Nombre y apellido", autoComplete: "name" },
   { name: "customerEmail", label: "Correo electrónico", type: "email", placeholder: "tu@correo.com", autoComplete: "email" },
-  { name: "customerPhone", label: "WhatsApp", type: "tel", placeholder: "55 1234 5678", autoComplete: "tel" },
+  { name: "customerPhone", label: "WhatsApp", type: "tel", placeholder: "300 123 4567", autoComplete: "tel" },
 ] as const;
 
 export function CheckoutClient() {

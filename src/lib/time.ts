@@ -1,9 +1,9 @@
 /**
- * La tienda opera en horario de Ciudad de México. En Vercel el proceso corre en
+ * La tienda opera en horario de Colombia. En Vercel el proceso corre en
  * UTC, así que "hoy" y los cortes de día deben calcularse con esta zona y no con
  * el reloj del servidor.
  */
-export const BUSINESS_TIME_ZONE = "America/Mexico_City";
+export const BUSINESS_TIME_ZONE = "America/Bogota";
 
 const DAY_FORMATTER = new Intl.DateTimeFormat("en-CA", {
   timeZone: BUSINESS_TIME_ZONE,

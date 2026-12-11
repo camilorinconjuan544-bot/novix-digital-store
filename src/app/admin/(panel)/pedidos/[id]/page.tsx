@@ -42,7 +42,7 @@ export default async function AdminOrderDetailPage({
             <span className="eyebrow text-acid">Pedido</span>
             <h1 className="mt-1 font-mono text-3xl font-bold text-bone">{order.code}</h1>
             <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-bone/30">
-              {new Intl.DateTimeFormat("es-MX", { dateStyle: "long", timeStyle: "short" }).format(order.createdAt)}
+              {new Intl.DateTimeFormat("es-CO", { dateStyle: "long", timeStyle: "short" }).format(order.createdAt)}
             </p>
           </div>
         </div>
@@ -167,7 +167,7 @@ export default async function AdminOrderDetailPage({
                     {event.note ? ` — ${event.note}` : ""}
                     <span className="ml-2 font-mono text-[0.52rem] uppercase tracking-[0.08em] text-bone/20">
                       {event.actor} ·{" "}
-                      {new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short" }).format(event.createdAt)}
+                      {new Intl.DateTimeFormat("es-CO", { dateStyle: "short", timeStyle: "short" }).format(event.createdAt)}
                     </span>
                   </span>
                 </li>

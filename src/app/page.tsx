@@ -43,7 +43,7 @@ const TRUST = [
   {
     icon: "card" as const,
     title: "Medios de pago disponibles",
-    text: "Transferencia SPEI, depósito en OXXO o coordinación directa por WhatsApp.",
+    text: "Transferencia Bancolombia, Nequi o coordinación directa por WhatsApp.",
   },
   {
     icon: "refresh" as const,

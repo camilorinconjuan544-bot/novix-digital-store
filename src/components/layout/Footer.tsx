@@ -5,7 +5,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { CONTACT_EMAIL, NAV_LINKS, SECONDARY_LINKS, SLOGAN } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
 
-const PAYMENTS = ["Transferencia SPEI", "Depósito OXXO", "Coordinación WhatsApp"];
+const PAYMENTS = ["Bancolombia", "Nequi", "Daviplata", "WhatsApp"];
 
 export function Footer() {
   return (
@@ -129,7 +129,7 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-2 text-bone/25">
             <Isotope className="h-4 w-4" />
-            <span className="font-mono text-[0.55rem] uppercase tracking-[0.3em]">México</span>
+            <span className="font-mono text-[0.55rem] uppercase tracking-[0.3em]">Colombia</span>
           </div>
         </div>
       </div>

@@ -71,7 +71,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-MX" className="grain">
+    <html lang="es-CO" className="grain">
       <body className="min-h-screen antialiased">
         <a
           href="#contenido"

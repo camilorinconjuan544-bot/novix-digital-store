@@ -92,13 +92,13 @@ export default async function CombosPage() {
                   {combo.startsAt && (
                     <p className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-bone/25">
                       Vigente desde{" "}
-                      {new Intl.DateTimeFormat("es-MX", { dateStyle: "medium" }).format(new Date(combo.startsAt))}
+                      {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium" }).format(new Date(combo.startsAt))}
                     </p>
                   )}
                   {combo.endsAt && (
                     <p className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-bone/25">
                       Hasta{" "}
-                      {new Intl.DateTimeFormat("es-MX", { dateStyle: "medium" }).format(new Date(combo.endsAt))}
+                      {new Intl.DateTimeFormat("es-CO", { dateStyle: "medium" }).format(new Date(combo.endsAt))}
                     </p>
                   )}
                 </div>
