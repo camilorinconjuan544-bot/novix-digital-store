@@ -34,7 +34,7 @@ model Product {
   conditions    String
   price         Int
   comparePrice  Int?
-  currency      String      @default("MXN")
+  currency      String      @default("COP")
   availability  String      @default("available")
   badge         String?
   accent        String      @default("#A020F0")
@@ -82,7 +82,7 @@ model Order {
   discount       Int          @default(0)
   comboSlug      String?
   total          Int
-  currency       String       @default("MXN")
+  currency       String       @default("COP")
   notes          String?
   adminNotes     String?
   source         String       @default("web")

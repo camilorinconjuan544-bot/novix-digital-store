@@ -71,7 +71,7 @@ export default async function AdminCustomersPage({
                 <td className="px-4 py-3 font-mono text-[0.7rem] text-bone/70">{customer.orders}</td>
                 <td className="px-4 py-3 font-mono text-[0.7rem] text-acid">{formatMoney(customer.totalSpent)}</td>
                 <td className="px-4 py-3 font-mono text-[0.55rem] text-bone/35">
-                  {new Intl.DateTimeFormat("es-MX", { dateStyle: "short" }).format(customer.lastOrderAt)}
+                  {new Intl.DateTimeFormat("es-CO", { dateStyle: "short" }).format(customer.lastOrderAt)}
                 </td>
                 <td className="px-4 py-3 text-right">
                   <Link

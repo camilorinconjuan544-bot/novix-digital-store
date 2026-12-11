@@ -58,7 +58,7 @@ const GROUPS: FaqGroup[] = [
       {
         question: "¿Qué métodos de pago aceptan?",
         answer:
-          "Transferencia SPEI, depósito en OXXO y coordinación directa por WhatsApp. Los datos de pago se comparten contigo después de confirmar el pedido; no se muestran de forma pública en el sitio.",
+          "Transferencia Bancolombia, Nequi, Daviplata y coordinación directa por WhatsApp. Los datos de pago se comparten contigo después de confirmar el pedido; no se muestran de forma pública en el sitio.",
       },
       {
         question: "¿El sitio cobra automáticamente?",

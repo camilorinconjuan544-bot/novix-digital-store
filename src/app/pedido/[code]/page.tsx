@@ -75,7 +75,7 @@ export default async function OrderPage({
           </h1>
           <p className="mt-2 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-bone/35">
             Creado el{" "}
-            {new Intl.DateTimeFormat("es-MX", {
+            {new Intl.DateTimeFormat("es-CO", {
               dateStyle: "long",
               timeStyle: "short",
             }).format(order.createdAt)}
@@ -233,7 +233,7 @@ export default async function OrderPage({
                 </span>
                 {event.note ? ` — ${event.note}` : ""}
                 <span className="ml-2 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-bone/25">
-                  {new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short" }).format(
+                  {new Intl.DateTimeFormat("es-CO", { dateStyle: "short", timeStyle: "short" }).format(
                     event.createdAt,
                   )}
                 </span>

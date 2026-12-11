@@ -3,7 +3,7 @@ import type { Availability, OrderStatus, PaymentMethod } from "./types";
 export const STORE_NAME = "NØVIX DIGITAL STORE";
 export const SLOGAN = "TU ENTRETENIMIENTO. SIN LÍMITES.";
 
-export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+export const WHATSAPP_NUMBER = "573223193844";
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hola@novix.store";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:12000";
 
@@ -63,15 +63,15 @@ export const PAYMENT_METHODS: {
 }[] = [
   {
     value: "transfer",
-    label: "Transferencia SPEI",
+    label: "Transferencia Bancolombia",
     description: "Recibes los datos bancarios al confirmar el pedido.",
     note: "El pedido queda en espera hasta validar el pago.",
   },
   {
     value: "oxxo",
-    label: "Depósito en OXXO",
-    description: "Referencia de depósito enviada por WhatsApp.",
-    note: "La referencia se genera al confirmar el pedido.",
+    label: "Nequi o Daviplata",
+    description: "Te enviamos el número y el monto por WhatsApp.",
+    note: "Envías el comprobante para validar el pago.",
   },
   {
     value: "whatsapp",

@@ -78,8 +78,8 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "El servicio se activa sobre una cuenta del cliente. NØVIX no solicita ni almacena contraseñas. Sujeto a los Términos de Uso y a la disponibilidad de planes de Netflix.",
-    price: 21900,
-    comparePrice: 29900,
+    price: 4200000,
+    comparePrice: 5200000,
     availability: "available",
     badge: "Más vendido",
     accent: "#E50914",
@@ -97,8 +97,8 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Requiere una cuenta de Amazon activa del cliente. La disponibilidad de contenido depende de la región configurada en la cuenta.",
-    price: 9900,
-    comparePrice: 12900,
+    price: 2000000,
+    comparePrice: 2500000,
     availability: "available",
     accent: "#00A8E1",
     art: "scan",
@@ -115,7 +115,7 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Se activa sobre la cuenta del cliente. El catálogo y la calidad de video dependen del plan contratado y de la región.",
-    price: 24900,
+    price: 3200000,
     availability: "available",
     accent: "#1F80E0",
     art: "prism",
@@ -132,8 +132,8 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Activación sobre cuenta del cliente. La calidad de transmisión depende del plan y de la conexión del usuario.",
-    price: 18900,
-    comparePrice: 23900,
+    price: 2800000,
+    comparePrice: 3500000,
     availability: "limited",
     badge: "Cupo limitado",
     accent: "#8B2BE2",
@@ -151,7 +151,7 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Requiere cuenta Paramount+ del cliente. Algunos eventos deportivos se transmiten solo en regiones específicas.",
-    price: 12900,
+    price: 2000000,
     availability: "available",
     accent: "#0064FF",
     art: "signal",
@@ -167,7 +167,7 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Disponible para cuentas ViX. El catálogo puede variar por país y por acuerdos de distribución vigentes.",
-    price: 14900,
+    price: 1800000,
     availability: "available",
     accent: "#FF5A1F",
     art: "tower",
@@ -183,8 +183,8 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Se aplica sobre la cuenta Spotify del cliente. No se comparten cuentas ni credenciales entre usuarios.",
-    price: 12900,
-    comparePrice: 14900,
+    price: 2200000,
+    comparePrice: 2590000,
     availability: "available",
     badge: "Popular",
     accent: "#1DB954",
@@ -202,7 +202,7 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Requiere una cuenta de Google del cliente. Las funciones disponibles dependen del dispositivo y de la región.",
-    price: 13900,
+    price: 2400000,
     availability: "available",
     accent: "#FF0033",
     art: "scan",
@@ -218,8 +218,8 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "Activación sobre cuenta Crunchyroll del cliente. El simulcast depende del calendario de estrenos de cada temporada.",
-    price: 11900,
-    comparePrice: 14900,
+    price: 1800000,
+    comparePrice: 2300000,
     availability: "available",
     accent: "#F47521",
     art: "ink",
@@ -236,7 +236,7 @@ const products: SeedProduct[] = [
     duration: "30 días",
     conditions:
       "La licencia se asigna a la cuenta del cliente. NØVIX no accede a las conversaciones ni a los datos del usuario. Sujeto a las políticas de OpenAI.",
-    price: 39900,
+    price: 9500000,
     availability: "on_request",
     badge: "Bajo pedido",
     accent: "#10A37F",
@@ -308,6 +308,7 @@ async function main() {
       conditions: product.conditions,
       price: product.price,
       comparePrice: product.comparePrice ?? null,
+      currency: "COP",
       availability: product.availability ?? "available",
       badge: product.badge ?? null,
       accent: product.accent,

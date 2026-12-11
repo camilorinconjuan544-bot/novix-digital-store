@@ -41,7 +41,7 @@ export default function TermsPage() {
       <LegalSection id="identidad" title="Identidad del prestador">
         <p>
           {STORE_NAME} (en adelante, «NØVIX») opera este sitio web y ofrece servicios de
-          entretenimiento y herramientas digitales en México. Para cualquier asunto relacionado con
+          entretenimiento y herramientas digitales en Colombia. Para cualquier asunto relacionado con
           estos términos puedes escribir a {CONTACT_EMAIL} o por WhatsApp al {WHATSAPP_DISPLAY}.
         </p>
         <p>
@@ -96,12 +96,12 @@ export default function TermsPage() {
 
       <LegalSection id="precios" title="Precios y pagos">
         <p>
-          Los precios se muestran en pesos mexicanos (MXN). Cuando una ficha indica «REF.» el precio
+          Los precios se muestran en pesos colombianos (COP). Cuando una ficha indica «REF.» el precio
           es de referencia y se confirma antes de pagar. El total definitivo es el que el equipo
           comunica al validar el pedido.
         </p>
         <p>
-          Los métodos disponibles son transferencia SPEI, depósito en OXXO y coordinación directa por
+          Los métodos disponibles son transferencia Bancolombia, Nequi, Daviplata y coordinación directa por
           WhatsApp. El sitio no procesa cobros automáticos ni almacena datos de tarjetas.
         </p>
         <p>

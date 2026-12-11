@@ -12,7 +12,7 @@ export const checkoutSchema = z.object({
   customerPhone: z
     .string()
     .trim()
-    .regex(phoneRegex, "Teléfono inválido (incluye lada, 8 a 20 caracteres)")
+    .regex(phoneRegex, "Teléfono inválido (incluye indicativo, 8 a 20 caracteres)")
     .transform((value) => value.replace(/[^\d+]/g, "")),
   paymentMethod: z.enum(["transfer", "oxxo", "whatsapp"]),
   notes: z.string().trim().max(500, "Máximo 500 caracteres").optional().or(z.literal("")),

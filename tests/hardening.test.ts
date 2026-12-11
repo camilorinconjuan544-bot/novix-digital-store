@@ -14,15 +14,15 @@ import {
 import { rollupAnalytics } from "@/lib/services/analytics";
 
 describe("zona horaria de negocio", () => {
-  it("etiqueta el día con el calendario de Ciudad de México, no con UTC", () => {
-    // 04:00 UTC del 1 de marzo son las 22:00 del 28 de febrero en CDMX.
+  it("etiqueta el día con el calendario de Colombia, no con UTC", () => {
+    // 04:00 UTC del 1 de marzo son las 23:00 del 28 de febrero en Bogotá.
     expect(businessDayKey(new Date("2026-03-01T04:00:00Z"))).toBe("2026-02-28");
     expect(businessDayKey(new Date("2026-03-01T07:00:00Z"))).toBe("2026-03-01");
   });
 
   it("calcula el inicio del día de negocio como un instante UTC", () => {
     expect(businessDayStart(new Date("2026-03-01T12:00:00Z")).toISOString()).toBe(
-      "2026-03-01T06:00:00.000Z",
+      "2026-03-01T05:00:00.000Z",
     );
   });
 
@@ -33,7 +33,7 @@ describe("zona horaria de negocio", () => {
 
   it("retrocede 14 días completos", () => {
     const start = businessDaysAgo(13, new Date("2026-03-01T12:00:00Z"));
-    expect(start.toISOString()).toBe("2026-02-16T06:00:00.000Z");
+    expect(start.toISOString()).toBe("2026-02-16T05:00:00.000Z");
   });
 });
 

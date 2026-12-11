@@ -2,13 +2,11 @@ import { describe, expect, it } from "vitest";
 import { discountPercent, formatMoney, formatMoneyShort } from "@/lib/money";
 
 describe("formatMoney", () => {
-  it("formats cents as MXN currency", () => {
-    expect(formatMoney(21900)).toContain("219");
-    expect(formatMoney(21900)).toContain("$");
-  });
-
-  it("keeps two decimals", () => {
-    expect(formatMoney(30624)).toMatch(/306[.,]24/);
+  it("formats cents as COP without decimals", () => {
+    const formatted = formatMoney(4500000);
+    expect(formatted).toContain("$");
+    expect(formatted).toContain("45.000");
+    expect(formatted).not.toContain(",");
   });
 
   it("supports other currencies", () => {
@@ -17,12 +15,12 @@ describe("formatMoney", () => {
 });
 
 describe("formatMoneyShort", () => {
-  it("drops decimals for whole amounts", () => {
-    expect(formatMoneyShort(21900)).toBe("219");
+  it("groups thousands for whole amounts", () => {
+    expect(formatMoneyShort(4500000)).toBe("45.000");
   });
 
-  it("keeps decimals when they are meaningful", () => {
-    expect(formatMoneyShort(30624)).toMatch(/306[.,]24/);
+  it("keeps cents when they are meaningful", () => {
+    expect(formatMoneyShort(30624)).toBe("306,24");
   });
 });
 
@@ -37,6 +35,6 @@ describe("discountPercent", () => {
   });
 
   it("rounds the discount percentage", () => {
-    expect(discountPercent(21900, 29900)).toBe(27);
+    expect(discountPercent(4200000, 5200000)).toBe(19);
   });
 });

@@ -104,7 +104,7 @@ export default async function AdminOrdersPage({
                     </Badge>
                   </td>
                   <td className="px-4 py-3 font-mono text-[0.58rem] text-bone/35">
-                    {new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short" }).format(order.createdAt)}
+                    {new Intl.DateTimeFormat("es-CO", { dateStyle: "short", timeStyle: "short" }).format(order.createdAt)}
                   </td>
                   <td className="px-4 py-3 text-right">
                     <Link href={`/admin/pedidos/${order.id}`} className="inline-flex h-8 items-center gap-1.5 border border-line px-2.5 font-mono text-[0.52rem] uppercase tracking-[0.1em] text-bone/60 transition hover:border-acid/50 hover:text-acid">
