@@ -42,8 +42,9 @@ export function whatsappLink(template: WhatsAppTemplate, ctx: WhatsAppContext = 
 }
 
 function formatPhone(value: string): string {
-  if (value.length === 13) return `+${value.slice(0, 2)} ${value.slice(2, 5)} ${value.slice(5, 9)} ${value.slice(9)}`;
-  if (value.length === 12) return `+${value.slice(0, 2)} ${value.slice(2, 4)} ${value.slice(4, 8)} ${value.slice(8)}`;
+  if (value.startsWith("57") && value.length === 12) {
+    return `+57 ${value.slice(2, 5)} ${value.slice(5, 8)} ${value.slice(8)}`;
+  }
   return `+${value}`;
 }
 

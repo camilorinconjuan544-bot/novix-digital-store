@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildWhatsAppMessage, whatsappLink } from "@/lib/whatsapp";
+import { WHATSAPP_DISPLAY, buildWhatsAppMessage, whatsappLink } from "@/lib/whatsapp";
 
 const product = {
   name: "Netflix",
@@ -36,6 +36,16 @@ describe("whatsappLink", () => {
     expect(link.startsWith("https://wa.me/")).toBe(true);
     expect(link).toContain("text=");
     expect(link).not.toContain(" ");
+  });
+
+  it("apunta al número de Colombia", () => {
+    expect(whatsappLink("support")).toContain("https://wa.me/573223193844");
+  });
+});
+
+describe("WHATSAPP_DISPLAY", () => {
+  it("formatea el celular colombiano como +57 XXX XXX XXXX", () => {
+    expect(WHATSAPP_DISPLAY).toBe("+57 322 319 3844");
   });
 });
 
