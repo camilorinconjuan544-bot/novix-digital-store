@@ -16,6 +16,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: "JetBrains Mono";
   src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
   font-weight: 400 700;
@@ -39,6 +46,7 @@
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-ui: "Outfit", "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
@@ -191,6 +199,164 @@
   .mask-fade-r {
     mask-image: linear-gradient(to right, black 70%, transparent 100%);
   }
+}
+
+/* ── Header de la tienda: dos niveles, estética oscura con acentos neón ── */
+@layer components {
+  .nx-topbar {
+    background: #0d0e12;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .nx-topbar-text {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a0a5b5;
+  }
+  .nx-topbar-link {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a0a5b5;
+    transition: color 0.2s ease;
+  }
+  .nx-topbar-link:hover { color: #ffffff; }
+
+  .nx-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+  }
+
+  .nx-navbar {
+    background-image: linear-gradient(180deg, #11131a 0%, #0a0b0e 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .nx-wordmark {
+    font-family: var(--font-ui);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #ffffff;
+  }
+  .nx-wordmark-sub {
+    font-family: var(--font-ui);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    line-height: 1;
+    color: #8e95a5;
+  }
+  .nx-isotope { filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4)); }
+
+  .nx-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a0a5b5;
+    transition: color 0.2s ease;
+  }
+  .nx-nav-link:hover { color: #ffffff; }
+  .nx-nav-link[data-active="true"] { color: #ffffff; }
+  .nx-nav-link[data-active="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 2px;
+    background: #00e5ff;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.85);
+  }
+
+  .nx-icon-btn {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .nx-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 229, 255, 0.45);
+    color: #00e5ff;
+  }
+
+  .nx-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    padding: 10px 20px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(#0c0e13, #0c0e13) padding-box,
+      linear-gradient(120deg, #00e5ff 0%, #8a2be2 100%) border-box;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+    color: #ffffff;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .nx-cart:hover {
+    box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+    transform: translateY(-1px);
+  }
+  .nx-cart-badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    display: flex;
+    height: 20px;
+    min-width: 20px;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 4px;
+    border-radius: 9999px;
+    background: #00e5ff;
+    color: #05070a;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+  }
+  .nx-menu {
+    background: #0a0b0e;
+    font-family: var(--font-ui);
+  }
+  .nx-menu-link {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a0a5b5;
+    transition: color 0.2s ease;
+  }
+  .nx-menu-link:hover, .nx-menu-link[data-active="true"] { color: #ffffff; }
 }
 
 @keyframes marquee {
