@@ -15,6 +15,8 @@ const EXPRESSIONS = [
   { key: "surprised", label: "Sorpresa" },
   { key: "thinking", label: "Pensativo" },
   { key: "celebrate", label: "Celebración" },
+  { key: "tired", label: "Cansado" },
+  { key: "smirk", label: "Pícaro" },
 ] as const;
 
 const DOWNLOADS = [
@@ -89,7 +91,7 @@ export default function MarcaPage() {
 
         <section className="mt-8">
           <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-acid">Stickers</p>
-          <h2 className="display mt-1 text-2xl">Seis estados para WhatsApp</h2>
+          <h2 className="display mt-1 text-2xl">Ocho estados para WhatsApp</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EXPRESSIONS.map((e) => (
               <div key={e.key} className="rounded-[1.6rem] border-[6px] border-white bg-white p-1 shadow-[0_12px_30px_rgba(0,0,0,0.35)]">

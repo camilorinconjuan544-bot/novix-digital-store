@@ -5,9 +5,10 @@
 - Concepto **A · Mensajero de la Señal** definido y aprobado como base.
 - Componente `MascotNova` con:
   - ojo-señal Ø, bolso cruzado, control holográfico, cola con señal;
-  - seis expresiones (`smile`, `neutral`, `wink`, `surprised`, `thinking`, `celebrate`);
+  - ocho expresiones (`smile`, `neutral`, `wink`, `surprised`, `thinking`, `celebrate`, `tired`, `smirk`);
+  - poses (`hero`, `wave`, `point`, `loading`, `support`) y vista trasera (`back`);
   - recorte de cabeza por `viewBox` para hojas de expresión.
-- Hoja de producción en `/preview/concepto-a`: personaje, expresiones, props y lockup.
+- Hojas: `/preview/concepto-a`, `/preview/poses`, `/preview/turnaround`, `/preview/marca`.
 - Documentos: `nova-study.md`, `nova-concepts.md`, `nova-brief.md`, `nova-moodboard.md`.
 
 ## Estudio: qué funciona
@@ -36,11 +37,16 @@
 
 ### P0 — Ejecución profesional (impacto alto, esfuerzo alto)
 
-- **Turnaround** del personaje: frente, 3/4, perfil, espalda.
-- **Render 3D estilizado** o ilustración pintada con volumen, textura y luz.
-- **Poses de producción**: hero, bienvenida, soporte, carga, 404, promo.
-- **Expresiones en alta fidelidad** (las seis actuales + cansado, guiño cómplice).
-- **Rig de animación**: idle, parpadeo, saludo, cola, guiño.
+- [x] **Turnaround vectorial de trabajo**: frente, 3/4, perfil y espalda (`/preview/turnaround`).
+- [ ] **Render 3D estilizado** o ilustración pintada con volumen, textura y luz.
+- [x] **Poses base**: hero, bienvenida, señal, carga y guardián (`/preview/poses`).
+- [ ] **Poses 404 y promo** (siguiente iteración).
+- [x] **Expresiones**: ocho estados (seis base + cansado + pícaro).
+- [x] **Rig básico**: idle, parpadeo, cola, saludo, señal, carga y guardián.
+- [ ] **Rig avanzado**: IK, pesos y secondary motion.
+
+> Las vistas 3/4 y perfil del turnaround son una aproximación vectorial con perspectiva. El
+> turnaround final se entrega en 3D o ilustración pintada, con la misma anatomía y props.
 
 ### P1 — Sistema de marca (impacto alto, esfuerzo medio)
 

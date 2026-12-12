@@ -16,6 +16,8 @@ const EXPRESSIONS = [
   { key: "surprised", label: "Sorpresa" },
   { key: "thinking", label: "Pensativo" },
   { key: "celebrate", label: "Celebración" },
+  { key: "tired", label: "Cansado" },
+  { key: "smirk", label: "Pícaro" },
 ] as const;
 
 function PropCard({ title, children }: { title: string; children: ReactNode }) {
@@ -44,12 +46,18 @@ export default function ConceptoAPage() {
               ilustrador o estudio 3D.
             </p>
           </div>
-          <div className="flex gap-2 font-mono text-[0.55rem] uppercase tracking-[0.16em]">
+          <div className="flex flex-wrap gap-2 font-mono text-[0.55rem] uppercase tracking-[0.16em]">
             <Link href="/preview/conceptos" className="border border-line px-3 py-2 text-bone/60 transition hover:border-acid/60 hover:text-acid">
               Conceptos
             </Link>
             <Link href="/preview/mascota" className="border border-line px-3 py-2 text-bone/60 transition hover:border-acid/60 hover:text-acid">
               Mascota
+            </Link>
+            <Link href="/preview/poses" className="border border-line px-3 py-2 text-bone/60 transition hover:border-acid/60 hover:text-acid">
+              Poses
+            </Link>
+            <Link href="/preview/turnaround" className="border border-line px-3 py-2 text-bone/60 transition hover:border-acid/60 hover:text-acid">
+              Turnaround
             </Link>
           </div>
         </div>
@@ -93,7 +101,7 @@ export default function ConceptoAPage() {
           <div className="flex items-end justify-between gap-3">
             <div>
               <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-acid">Expresiones</p>
-              <h2 className="display mt-1 text-2xl">Seis estados base</h2>
+              <h2 className="display mt-1 text-2xl">Ocho estados base</h2>
             </div>
             <p className="hidden max-w-xs text-right text-[0.7rem] leading-relaxed text-bone/40 sm:block">
               La Ø del ojo derecho se mantiene en todos los estados; el izquierdo y la boca
