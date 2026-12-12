@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotNova } from "@/components/brand/MascotNova";
 import { Icon } from "@/components/ui/Icon";
 
 export default function NotFound() {
@@ -14,7 +14,7 @@ export default function NotFound() {
       <p className="mt-5 max-w-md text-sm leading-relaxed text-bone/50">
         La página que buscas no existe o cambió de lugar. El catálogo sigue abierto.
       </p>
-      <Mascot variant="loading" className="mt-8 h-48 opacity-80" />
+      <MascotNova pose="404" className="mt-8 h-56 w-auto" />
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href="/" className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-6 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-void">
           Volver al inicio

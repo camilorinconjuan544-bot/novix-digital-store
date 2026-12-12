@@ -13,6 +13,8 @@ const POSES = [
   { key: "point", label: "Señal", desc: "Apunta al producto o al CTA." },
   { key: "loading", label: "Cargando", desc: "Anillo holográfico girando." },
   { key: "support", label: "Guardián", desc: "Escudo Ø para soporte y pagos." },
+  { key: "404", label: "404", desc: "Se encoge de hombros; la señal se perdió." },
+  { key: "promo", label: "Promo", desc: "Bolsa y etiqueta de oferta." },
 ] as const;
 
 export default function PosesPage() {
@@ -24,10 +26,10 @@ export default function PosesPage() {
             <p className="font-mono text-[0.55rem] uppercase tracking-[0.28em] text-acid">
               NØVA · Poses base
             </p>
-            <h1 className="display mt-2 text-3xl">Un personaje, cinco acciones</h1>
+            <h1 className="display mt-2 text-3xl">Un personaje, siete acciones</h1>
             <p className="mt-2 max-w-xl text-[0.82rem] leading-relaxed text-bone/50">
-              Poses vectoriales de trabajo para hero, bienvenida, producto, carga y soporte.
-              El rig final se produce en el render 3D.
+              Poses vectoriales de trabajo para hero, bienvenida, producto, carga, soporte,
+              404 y promo. El rig final se produce en el render 3D.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 font-mono text-[0.55rem] uppercase tracking-[0.16em]">

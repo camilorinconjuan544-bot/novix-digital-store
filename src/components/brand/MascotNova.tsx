@@ -19,7 +19,7 @@ type NovaExpression =
   | "tired"
   | "smirk";
 
-type NovaPose = "hero" | "wave" | "point" | "loading" | "support";
+type NovaPose = "hero" | "wave" | "point" | "loading" | "support" | "404" | "promo";
 
 type Props = {
   reduced?: boolean;
@@ -386,9 +386,11 @@ export function MascotNova({
               ? undefined
               : pose === "wave"
                 ? { rotate: [-18, -26, -12, -18] }
-                : pose === "hero"
-                  ? { rotate: [0, 7, -3, 0] }
-                  : { rotate: [0, 3, 0] }
+                : pose === "404"
+                  ? { rotate: [-28, -36, -28] }
+                  : pose === "hero"
+                    ? { rotate: [0, 7, -3, 0] }
+                    : { rotate: [0, 3, 0] }
           }
           transition={
             pose === "wave"
@@ -406,7 +408,7 @@ export function MascotNova({
           <circle cx="104" cy="156" r="9" fill="none" stroke="#FF2E9A" strokeWidth="2" opacity="0.8" filter="url(#nvx-glow)" />
           <path d="M100 151L110 156L100 161Z" fill="#FF2E9A" />
           <rect x="82" y="188" width="44" height="36" rx="9" fill="#0D0A13" stroke="#00D9FF" strokeWidth="2" filter="url(#nvx-glow)" />
-          <path d="M96 198V214L112 206Z" fill="#FF2E9A" />
+          {pose !== "404" && <path d="M96 198V214L112 206Z" fill="#FF2E9A" />}
           <rect x="86" y="192" width="36" height="28" rx="6" fill="none" stroke="#00D9FF" strokeWidth="1" opacity="0.4" />
           <circle cx="104" cy="206" r="18" fill="none" stroke="#FF2E9A" strokeWidth="1.5" opacity="0.45" />
           <circle cx="104" cy="206" r="24" fill="none" stroke="#00D9FF" strokeWidth="1" strokeDasharray="2 4" opacity="0.35" />
@@ -430,11 +432,13 @@ export function MascotNova({
           animate={
             reduced
               ? undefined
-              : pose === "point"
+              : pose === "point" || pose === "promo"
                 ? { rotate: [-32, -40, -32] }
-                : pose === "support"
-                  ? { rotate: [-12, -8, -12] }
-                  : undefined
+                : pose === "404"
+                  ? { rotate: [-45, -54, -45] }
+                  : pose === "support"
+                    ? { rotate: [-12, -8, -12] }
+                    : undefined
           }
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         >
@@ -459,6 +463,40 @@ export function MascotNova({
             <path d="M318 258L344 240" stroke="#B7FF00" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
             <path d="M338 238L346 236L342 244Z" fill="#B7FF00" opacity="0.9" />
             <circle cx="350" cy="232" r="10" fill="none" stroke="#FF2E9A" strokeWidth="2" opacity="0.6" />
+          </g>
+        )}
+
+        {pose === "404" && (
+          <g>
+            <motion.g
+              animate={reduced ? undefined : { y: [-4, 4, -4] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <text x="330" y="160" fontFamily="Anton, sans-serif" fontSize="46" fill="#B7FF00" opacity="0.9">?</text>
+              <text x="330" y="160" fontFamily="Anton, sans-serif" fontSize="46" fill="none" stroke="#00D9FF" strokeWidth="1" opacity="0.5">?</text>
+            </motion.g>
+            <text x="104" y="212" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="16" fill="#B7FF00">?</text>
+            <path d="M86 232H126" stroke="#FF2E9A" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
+            <path d="M90 238H122" stroke="#B7FF00" strokeWidth="1.5" strokeDasharray="2 4" opacity="0.5" />
+          </g>
+        )}
+
+        {pose === "promo" && (
+          <g>
+            <text x="336" y="300" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="12" fill="#FF2E9A" letterSpacing="3">PROMO</text>
+            <g transform="translate(336 330)">
+              <path d="M-26 -10H26L20 54H-20Z" fill="#0D0A13" stroke="#FF2E9A" strokeWidth="2.5" />
+              <path d="M-14 -10C-14 -26 14 -26 14 -10" fill="none" stroke="#B7FF00" strokeWidth="2.5" />
+              <text x="0" y="26" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="20" fill="#B7FF00">-20%</text>
+              <path d="M-18 40H18" stroke="#00D9FF" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.6" />
+            </g>
+            <motion.g
+              animate={reduced ? undefined : { scale: [0.9, 1.1, 0.9], opacity: [0.6, 1, 0.6] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
+            >
+              <path d="M300 250L306 264L320 266L310 276L312 290L300 283L288 290L290 276L280 266L294 264Z" fill="#B7FF00" opacity="0.9" />
+            </motion.g>
           </g>
         )}
 

@@ -40,7 +40,7 @@
 - [x] **Turnaround vectorial de trabajo**: frente, 3/4, perfil y espalda (`/preview/turnaround`).
 - [ ] **Render 3D estilizado** o ilustración pintada con volumen, textura y luz.
 - [x] **Poses base**: hero, bienvenida, señal, carga y guardián (`/preview/poses`).
-- [ ] **Poses 404 y promo** (siguiente iteración).
+- [x] **Poses 404 y promo**: en `/preview/poses` y en `not-found.tsx`.
 - [x] **Expresiones**: ocho estados (seis base + cansado + pícaro).
 - [x] **Rig básico**: idle, parpadeo, cola, saludo, señal, carga y guardián.
 - [ ] **Rig avanzado**: IK, pesos y secondary motion.
