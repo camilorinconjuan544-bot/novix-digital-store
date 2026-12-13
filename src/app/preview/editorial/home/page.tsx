@@ -101,7 +101,7 @@ export default function EditorialHome() {
             </div>
             {[disney, spotify].map((product) => (
               <div key={product.slug}>
-                <Cover product={product} ratio="aspect-square" />
+                <Cover product={product} ratio="aspect-[4/3]" />
                 <div className="mt-2 flex items-baseline justify-between gap-2">
                   <p className="ed-serif text-[0.85rem] font-semibold text-[#171412]">{product.name}</p>
                   <p className="text-[0.62rem] text-[#8A8175]">{formatMoney(product.price)}</p>

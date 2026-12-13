@@ -10,7 +10,7 @@ export function PlanRow({ product }: { product: MockProduct }) {
       href={`/preview/editorial/producto/${product.slug}`}
       className="group grid gap-5 border-b border-[#D9D0C1] py-6 sm:grid-cols-[112px_1fr_auto] sm:items-center"
     >
-      <Cover product={product} ratio="aspect-square" className="w-28" />
+      <Cover product={product} ratio="aspect-[4/3]" className="w-28" />
       <div>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h3 className="ed-serif text-[1.45rem] font-semibold tracking-[-0.02em] text-[#171412]">
