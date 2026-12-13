@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { TrustSeals } from "@/components/trust/TrustSeals";
 
 export const metadata: Metadata = {
   title: "NØVIX — opciones de confianza",
@@ -102,45 +103,6 @@ const ROUTE: RouteStep[] = [
     title: "Condiciones",
     see: "Modalidad, duración y entrega visibles antes de comprar.",
     check: "Ficha del producto y términos.",
-  },
-];
-
-type Seal = {
-  icon: IconName;
-  title: string;
-  text: string;
-  href: string;
-  cta: string;
-};
-
-const SEALS: Seal[] = [
-  {
-    icon: "users",
-    title: "Pago validado por una persona",
-    text: "El equipo revisa antes de activar.",
-    href: "/pedido/NX-0000",
-    cta: "Ver ejemplo",
-  },
-  {
-    icon: "eye",
-    title: "Folio consultable",
-    text: "El estado real de tu pedido, cuando quieras.",
-    href: "/pedido/NX-0000",
-    cta: "Consultar",
-  },
-  {
-    icon: "tag",
-    title: "Condiciones en cada ficha",
-    text: "Modalidad, duración y entrega antes de comprar.",
-    href: "/catalogo",
-    cta: "Ver catálogo",
-  },
-  {
-    icon: "lock",
-    title: "Nunca pedimos contraseñas",
-    text: "No accedemos a tus cuentas.",
-    href: "/faq",
-    cta: "Leer FAQ",
   },
 ];
 
@@ -360,48 +322,8 @@ export default function TrustPreviewPage() {
         </section>
 
         <section className="mt-20">
-          <OptionLabel number="04" title="Sellos con evidencia" note="Prueba compacta" />
-          <div className="mt-6 border border-line bg-[#0A0810] p-6 md:p-10">
-            <Badge tone="acid">Sellos con evidencia</Badge>
-            <h3 className="display mt-5 text-4xl leading-[0.95] md:text-5xl">
-              Cuatro cosas
-              <br />
-              <span className="text-acid">que puedes comprobar.</span>
-            </h3>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {SEALS.map((seal) => (
-                <Link
-                  key={seal.title}
-                  href={seal.href}
-                  className="group flex flex-col border border-line bg-void/40 p-5 transition hover:border-acid/50"
-                >
-                  <Icon name={seal.icon} size={22} className="text-acid" />
-                  <p className="mt-4 text-sm font-semibold text-bone">{seal.title}</p>
-                  <p className="mt-2 flex-1 text-[0.72rem] leading-relaxed text-bone/45">
-                    {seal.text}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-acid">
-                    {seal.cta}
-                    <Icon name="arrowRight" size={12} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-6">
-              <span className="mr-2 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-bone/35">
-                Compruébalo tú
-              </span>
-              <ButtonLink href="/pedido/NX-0000" size="sm" icon="arrowRight">
-                Consultar folio
-              </ButtonLink>
-              <ButtonLink href="/faq" variant="secondary" size="sm" icon="arrowRight">
-                Leer condiciones
-              </ButtonLink>
-              <ButtonLink href="/contacto" variant="ghost" size="sm" icon="headset">
-                Hablar con el equipo
-              </ButtonLink>
-            </div>
-          </div>
+          <OptionLabel number="04" title="Sellos con evidencia" note="Versión compacta" />
+          <TrustSeals className="mt-6" />
         </section>
 
         <footer className="mt-20 border-t border-line pt-6">
