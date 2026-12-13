@@ -11,7 +11,7 @@ export function Marquee({
 
   return (
     <div
-      className={`nvx-marquee overflow-hidden border-y border-[#171412]/15 bg-[#171412] py-3 text-[#F4EFE6] ${
+      className={`nvx-marquee overflow-hidden border-y border-[#171310]/15 bg-[#171310] py-3 text-[#F3EAD8] ${
         reverse ? "nvx-marquee-reverse" : ""
       } ${className}`}
       aria-hidden="true"
@@ -23,7 +23,7 @@ export function Marquee({
             className="flex items-center gap-8 font-display text-[0.9rem] uppercase tracking-[0.18em]"
           >
             {item}
-            <span className="text-[#B7FF00]">Ø</span>
+            <span className="text-[#F2C14E]">Ø</span>
           </span>
         ))}
       </div>
