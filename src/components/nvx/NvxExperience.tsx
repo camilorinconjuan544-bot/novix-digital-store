@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Cover } from "@/components/editorial/Cover";
 import { DialMark } from "@/components/brand/DialLogo";
 import { MascotNova } from "@/components/brand/MascotNova";
@@ -108,13 +108,31 @@ export function NvxExperience() {
   const hbo = MOCK_PRODUCTS[2];
   const spotify = MOCK_PRODUCTS[4];
 
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const heroX = useSpring(pointerX, { stiffness: 80, damping: 20 });
+  const heroY = useSpring(pointerY, { stiffness: 80, damping: 20 });
+
+  const handleHeroMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 16);
+    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 16);
+  };
+
+  const handleHeroLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
     <main>
       {/* HERO */}
       <section id="inicio" className="scroll-mt-28 relative overflow-hidden border-b border-[#171310]/15">
         <div className="nvx-halftone pointer-events-none absolute inset-0 z-0 opacity-[0.05]" aria-hidden="true" />
         <div className="relative z-[1] mx-auto grid max-w-[1200px] gap-10 px-5 pb-14 pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:pb-24 lg:pt-20">
-          <div>
+          <Reveal>
             <div className="flex flex-wrap items-center gap-3 text-[0.62rem] uppercase tracking-[0.2em] text-[#6E6559]">
               <span className="nvx-blink h-2 w-2 rounded-full bg-[#C8552F]" />
               <span className="font-mono text-[0.58rem] tracking-[0.16em] text-[#C8552F]">ON AIR</span>
@@ -158,42 +176,67 @@ export function NvxExperience() {
                 la señal llega, tú eliges qué ver.
               </p>
             </div>
-          </div>
+          </Reveal>
 
           <div>
-            <div className="relative hidden min-h-[560px] lg:block">
+            <div
+              className="relative hidden min-h-[560px] lg:block"
+              onPointerMove={handleHeroMove}
+              onPointerLeave={handleHeroLeave}
+            >
+              <motion.div className="absolute inset-0" style={{ x: heroX, y: heroY }}>
               <SignalRings />
               <motion.div
                 className="absolute left-0 top-4 z-20 w-[62%] -rotate-3"
                 whileHover={{ y: -10, rotate: -1 }}
                 transition={{ type: "spring", stiffness: 220, damping: 18 }}
               >
-                <Tape className="-top-3 left-10 z-30 w-20 -rotate-3" />
-                <Cover product={netflix} ratio="aspect-[4/3]" className="shadow-[0_28px_70px_rgba(23,20,18,0.22)]" />
-                <div className="mt-2 inline-flex items-center gap-2 bg-[#F3EAD8] px-2 py-1 text-[0.58rem] uppercase tracking-[0.14em] text-[#6E6559]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2440D8]" /> Portadas de referencia
-                </div>
+                <motion.div
+                  animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
+                  transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <Tape className="-top-3 left-10 z-30 w-20 -rotate-3" />
+                  <Cover product={netflix} ratio="aspect-[4/3]" className="shadow-[0_28px_70px_rgba(23,20,18,0.22)]" />
+                  <div className="mt-2 inline-flex items-center gap-2 bg-[#F3EAD8] px-2 py-1 text-[0.58rem] uppercase tracking-[0.14em] text-[#6E6559]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2440D8]" /> Portadas de referencia
+                  </div>
+                </motion.div>
               </motion.div>
               <motion.div
                 className="absolute right-0 top-0 z-10 w-[40%] rotate-[5deg]"
                 whileHover={{ y: -8, rotate: 2 }}
                 transition={{ type: "spring", stiffness: 220, damping: 18 }}
               >
-                <Cover product={disney} ratio="aspect-[4/3]" className="shadow-[0_18px_40px_rgba(23,20,18,0.18)]" />
+                <motion.div
+                  animate={reduceMotion ? undefined : { y: [0, -7, 0] }}
+                  transition={{ duration: 6.1, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                >
+                  <Cover product={disney} ratio="aspect-[4/3]" className="shadow-[0_18px_40px_rgba(23,20,18,0.18)]" />
+                </motion.div>
               </motion.div>
               <motion.div
                 className="absolute bottom-6 right-2 z-30 w-[44%] -rotate-2"
                 whileHover={{ y: -8, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 220, damping: 18 }}
               >
-                <Cover product={spotify} ratio="aspect-[4/3]" className="shadow-[0_22px_50px_rgba(23,20,18,0.2)]" />
+                <motion.div
+                  animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
+                  transition={{ duration: 5.7, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+                >
+                  <Cover product={spotify} ratio="aspect-[4/3]" className="shadow-[0_22px_50px_rgba(23,20,18,0.2)]" />
+                </motion.div>
               </motion.div>
               <motion.div
                 className="absolute bottom-16 left-0 z-10 w-[32%] rotate-[7deg]"
                 whileHover={{ y: -8, rotate: 3 }}
                 transition={{ type: "spring", stiffness: 220, damping: 18 }}
               >
-                <Cover product={hbo} ratio="aspect-[4/3]" className="shadow-[0_16px_36px_rgba(23,20,18,0.16)]" />
+                <motion.div
+                  animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
+                  transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+                >
+                  <Cover product={hbo} ratio="aspect-[4/3]" className="shadow-[0_16px_36px_rgba(23,20,18,0.16)]" />
+                </motion.div>
               </motion.div>
               <div className="nvx-float absolute right-0 top-[42%] z-40 max-w-[170px] rotate-[8deg] bg-[#F2C14E] px-3 py-2 text-center text-[0.56rem] font-bold uppercase leading-tight tracking-[0.12em] text-[#171310] shadow-lg">
                 Pago validado
@@ -201,16 +244,22 @@ export function NvxExperience() {
                 por una persona
               </div>
               <div className="absolute -bottom-2 left-4 z-40 flex items-end gap-2">
-                <MascotNova
-                  pose="support"
-                  bare
-                  className="nvx-duotone h-24 w-auto drop-shadow-xl"
-                  label="NØVA, mascota de NØVIX"
-                />
+                <motion.div
+                  animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <MascotNova
+                    pose="support"
+                    bare
+                    className="nvx-duotone h-24 w-auto drop-shadow-xl"
+                    label="NØVA, mascota de NØVIX"
+                  />
+                </motion.div>
                 <div className="mb-3 max-w-[150px] border border-[#171310]/15 bg-[#FBF4E4] px-3 py-2 text-[0.66rem] leading-snug text-[#171310] shadow-sm">
                   ¿Te ayudo a elegir?
                 </div>
               </div>
+              </motion.div>
             </div>
 
             <div className="relative mt-2 lg:hidden">
