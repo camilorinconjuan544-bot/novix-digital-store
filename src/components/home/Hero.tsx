@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotNova } from "@/components/brand/MascotNova";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
@@ -138,9 +138,11 @@ export function Hero({
                 </textPath>
               </text>
             </svg>
-            <Mascot
-              variant="main"
-              label="Personaje oficial de NØVIX con visor y pasamontañas"
+            <MascotNova
+              pose="hero"
+              bare
+              reduced={!!reduced}
+              label="NØVA, mascota oficial de NØVIX, mensajera de la señal"
               className="absolute inset-0 h-full w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.65)]"
             />
 

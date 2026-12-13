@@ -29,6 +29,7 @@ type Props = {
   pose?: NovaPose;
   viewBox?: string;
   back?: boolean;
+  bare?: boolean;
 };
 
 /**
@@ -45,6 +46,7 @@ export function MascotNova({
   pose = "hero",
   viewBox = "0 0 460 600",
   back = false,
+  bare = false,
 }: Props) {
   return (
     <svg
@@ -183,8 +185,10 @@ export function MascotNova({
         </clipPath>
       </defs>
 
-      {/* fondo / escenario */}
-      <rect x="0" y="0" width="460" height="600" fill="url(#nvx-bg)" />
+      {!bare && (
+        <>
+          {/* fondo / escenario */}
+          <rect x="0" y="0" width="460" height="600" fill="url(#nvx-bg)" />
       <circle cx="230" cy="280" r="210" fill="none" stroke="url(#nvx-ring)" strokeWidth="2" opacity="0.5" />
       <circle cx="230" cy="280" r="180" fill="none" stroke="#00D9FF" strokeWidth="1" opacity="0.2" strokeDasharray="4 10" />
       <ellipse cx="230" cy="320" rx="220" ry="200" fill="url(#nvx-halo)" />
@@ -228,6 +232,8 @@ export function MascotNova({
         <circle cx="340" cy="90" r="1" opacity="0.5" />
         <circle cx="120" cy="300" r="1" opacity="0.35" />
       </g>
+        </>
+      )}
 
       <motion.g
         animate={reduced ? undefined : { y: [0, -7, 0] }}
