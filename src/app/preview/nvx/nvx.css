@@ -1,0 +1,57 @@
+.nvx-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+@keyframes nvx-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.nvx-marquee-track {
+  animation: nvx-marquee 32s linear infinite;
+}
+
+.nvx-marquee:hover .nvx-marquee-track {
+  animation-play-state: paused;
+}
+
+.nvx-marquee-reverse .nvx-marquee-track {
+  animation-direction: reverse;
+}
+
+@keyframes nvx-spin {
+  to { transform: rotate(360deg); }
+}
+
+.nvx-spin-slow {
+  animation: nvx-spin 44s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes nvx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.nvx-float {
+  animation: nvx-float 7s ease-in-out infinite;
+}
+
+.nvx-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvx-marquee-track,
+  .nvx-spin-slow,
+  .nvx-float {
+    animation: none !important;
+  }
+}

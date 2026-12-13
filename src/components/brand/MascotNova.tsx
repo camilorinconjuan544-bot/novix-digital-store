@@ -786,8 +786,9 @@ export function MascotNova({
         <text x="70" y="128" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="6" letterSpacing="2" fill="#00D9FF">SIGNAL</text>
       </motion.g>
 
-      {/* viñeta */}
-      <rect x="0" y="0" width="460" height="600" fill="url(#nvx-vignette)" opacity="0.42" pointerEvents="none" />
+      {!bare && (
+        <rect x="0" y="0" width="460" height="600" fill="url(#nvx-vignette)" opacity="0.42" pointerEvents="none" />
+      )}
     </svg>
   );
 }
