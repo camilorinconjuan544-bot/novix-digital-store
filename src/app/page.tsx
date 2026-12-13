@@ -11,6 +11,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TrustSeals } from "@/components/trust/TrustSeals";
 import { getCategories, getProducts } from "@/lib/services/catalog";
 import { getCombos } from "@/lib/services/combos";
 import { SLOGAN, STORE_NAME } from "@/lib/constants";
@@ -23,39 +24,6 @@ export const metadata: Metadata = {
     "Streaming, música, anime y herramientas digitales con precios claros y atención personalizada. Explora el catálogo de NØVIX DIGITAL STORE.",
   alternates: { canonical: "/" },
 };
-
-const TRUST = [
-  {
-    icon: "headset" as const,
-    title: "Atención personalizada",
-    text: "Cada pedido lo revisa una persona del equipo NØVIX antes de confirmar la activación.",
-  },
-  {
-    icon: "eye" as const,
-    title: "Información transparente",
-    text: "Modalidad, duración y condiciones visibles en cada ficha, antes de comprar.",
-  },
-  {
-    icon: "shield" as const,
-    title: "Condiciones claras",
-    text: "Sin cargos ocultos. Si un servicio no está disponible, se avisa antes de cobrar.",
-  },
-  {
-    icon: "card" as const,
-    title: "Medios de pago disponibles",
-    text: "Transferencia Bancolombia, Nequi o coordinación directa por WhatsApp.",
-  },
-  {
-    icon: "refresh" as const,
-    title: "Soporte posterior",
-    text: "Seguimiento del pedido por WhatsApp hasta que el servicio quede activo.",
-  },
-  {
-    icon: "lock" as const,
-    title: "Datos protegidos",
-    text: "No solicitamos ni almacenamos contraseñas de tus plataformas.",
-  },
-];
 
 const STEPS = [
   { title: "Elige tu servicio", text: "Filtra por categoría y revisa modalidad, duración y condiciones." },
@@ -215,27 +183,17 @@ export default async function HomePage() {
                 </>
               }
               description="No prometemos activaciones instantáneas ni soporte 24/7. Prometemos un proceso claro, con seguimiento humano y condiciones visibles."
+              action={
+                <ButtonLink href="/pedido" variant="secondary" icon="arrowRight">
+                  Consultar folio
+                </ButtonLink>
+              }
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {TRUST.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.04}>
-                <div className="group h-full bg-[#0A0810] p-6 transition-colors hover:bg-[#100C18]">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center border border-line text-acid transition group-hover:border-acid/50">
-                      <Icon name={item.icon} size={18} />
-                    </span>
-                    <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-bone/20">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-base font-semibold text-bone">{item.title}</h3>
-                  <p className="mt-2 text-[0.82rem] leading-relaxed text-bone/50">{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal>
+            <TrustSeals className="mt-10" showHeader={false} />
+          </Reveal>
 
           <Reveal>
             <div className="mt-14 border border-line bg-[#0C0A12] p-6 md:p-10">

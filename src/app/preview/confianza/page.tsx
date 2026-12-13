@@ -328,8 +328,8 @@ export default function TrustPreviewPage() {
 
         <footer className="mt-20 border-t border-line pt-6">
           <p className="text-[0.75rem] leading-relaxed text-bone/40">
-            Vista previa interna. Los enlaces de folio usan un código de ejemplo; los enlaces a
-            catálogo, FAQ, términos y contacto son reales.
+            Vista previa interna. La opción 1 usa un folio de ejemplo; la banda compacta ya enlaza
+            a la consulta real de pedidos.
           </p>
         </footer>
       </div>

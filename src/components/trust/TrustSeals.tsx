@@ -13,13 +13,13 @@ const SEALS: Seal[] = [
   {
     icon: "users",
     title: "Pago validado por una persona",
-    href: "/pedido/NX-0000",
-    cta: "Ver ejemplo",
+    href: "/faq",
+    cta: "Cómo funciona",
   },
   {
     icon: "eye",
     title: "Folio consultable",
-    href: "/pedido/NX-0000",
+    href: "/pedido",
     cta: "Consultar",
   },
   {
@@ -36,23 +36,31 @@ const SEALS: Seal[] = [
   },
 ];
 
-export function TrustSeals({ className }: { className?: string }) {
+export function TrustSeals({
+  className,
+  showHeader = true,
+}: {
+  className?: string;
+  showHeader?: boolean;
+}) {
   return (
     <div className={className}>
       <div className="border border-line bg-[#0A0810]">
-        <div className="flex flex-col gap-3 border-b border-line p-5 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-acid">
-              Confianza verificable
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-bone/55">
-              Cuatro cosas que puedes comprobar. Sin activación inmediata ni soporte 24/7.
-            </p>
+        {showHeader && (
+          <div className="flex flex-col gap-3 border-b border-line p-5 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-acid">
+                Confianza verificable
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-bone/55">
+                Cuatro cosas que puedes comprobar. Sin activación inmediata ni soporte 24/7.
+              </p>
+            </div>
+            <ButtonLink href="/pedido" size="sm" icon="arrowRight" className="shrink-0">
+              Consultar folio
+            </ButtonLink>
           </div>
-          <ButtonLink href="/pedido/NX-0000" size="sm" icon="arrowRight" className="shrink-0">
-            Consultar folio
-          </ButtonLink>
-        </div>
+        )}
         <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
           {SEALS.map((seal) => (
             <Link
