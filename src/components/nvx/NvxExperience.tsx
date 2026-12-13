@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Cover } from "@/components/editorial/Cover";
-import { Isotope } from "@/components/brand/Logo";
+import { DialMark } from "@/components/brand/DialLogo";
 import { MascotNova } from "@/components/brand/MascotNova";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MOCK_PRODUCTS, type MockProduct } from "@/components/preview-a/data";
@@ -369,7 +369,7 @@ export function NvxExperience() {
             rel="noopener noreferrer"
             className="relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-[#F2C14E] p-6 text-[#171310] sm:col-span-2"
           >
-            <Isotope className="pointer-events-none absolute -bottom-10 -right-6 h-56 w-56 text-[#171310]/10" />
+            <DialMark className="pointer-events-none absolute -bottom-10 -right-6 h-56 w-56 opacity-10" />
             <p className="relative font-display text-[0.68rem] uppercase tracking-[0.16em]">¿No ves tu plataforma?</p>
             <div className="relative">
               <p className="ed-serif text-[1.8rem] leading-tight">Pregúntanos por WhatsApp.</p>
@@ -524,7 +524,7 @@ export function NvxExperience() {
               <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#F2C14E]">On air</span>
               <Waveform className="h-4 w-16 text-[#F2C14E]" />
             </div>
-            <Isotope className="mt-6 h-32 w-32 text-[#F2C14E]" />
+            <DialMark className="mt-6 h-32 w-32" />
             <p className="mt-4 font-display text-[0.68rem] uppercase tracking-[0.2em] text-white/35">
               La señal NØVIX
             </p>
