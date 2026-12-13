@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Caveat, DM_Sans, Fraunces } from "next/font/google";
-import { Logo } from "@/components/brand/Logo";
+import { DialLogo, DialMark } from "@/components/brand/DialLogo";
 import { Icon } from "@/components/ui/Icon";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Barcode } from "./Bits";
@@ -23,7 +23,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-[#171310]/15 bg-[#F3EAD8]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-5 px-5 py-4">
         <Link href="#inicio" aria-label="NØVIX, inicio" className="flex items-center gap-3">
-          <Logo variant="horizontal" subtitle={false} />
+          <DialLogo />
           <span className="hidden text-[0.55rem] uppercase tracking-[0.16em] text-[#8A7F6E] sm:block">
             Edición 02
           </span>
@@ -71,7 +71,10 @@ function Footer() {
       <div className="mx-auto max-w-[1200px] px-5 pt-14">
         <div className="grid gap-8 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
-            <p className="text-[0.62rem] uppercase tracking-[0.2em] text-white/40">NØVIX · Colombia</p>
+            <div className="flex items-center gap-2">
+              <DialMark className="h-5 w-5" />
+              <p className="text-[0.62rem] uppercase tracking-[0.2em] text-white/40">NØVIX · Colombia</p>
+            </div>
             <p className="ed-serif mt-2 max-w-md text-[1.8rem] leading-tight text-white">
               La señal de tu entretenimiento.
             </p>
