@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 export function StoreChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (pathname.startsWith("/admin")) return null;
+  const isNvxExperience = pathname === "/" || pathname.startsWith("/preview");
+  if (pathname.startsWith("/admin") || isNvxExperience) return null;
   return <>{children}</>;
 }

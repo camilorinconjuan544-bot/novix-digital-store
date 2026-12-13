@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Caveat, DM_Sans, Fraunces } from "next/font/google";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
-import { CONTACT_EMAIL } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Barcode } from "./Bits";
 import { NvxScroll } from "./NvxScroll";
@@ -93,7 +92,6 @@ function Footer() {
             <p className="text-[0.6rem] uppercase tracking-[0.16em] text-white/35">Contacto</p>
             <ul className="mt-3 space-y-2 text-[0.8rem] text-white/60">
               <li><a href={whatsappLink("support")} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a></li>
-              <li><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">{CONTACT_EMAIL}</a></li>
               <li><a href="#seguimiento" className="hover:text-white">Consultar pedido</a></li>
               <li><Link href="/terminos" className="hover:text-white">Términos</Link></li>
               <li><Link href="/privacidad" className="hover:text-white">Privacidad</Link></li>
