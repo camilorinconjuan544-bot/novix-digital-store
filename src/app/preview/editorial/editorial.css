@@ -1,0 +1,19 @@
+.ed {
+  font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  background: #f4efe6;
+  color: #171412;
+}
+
+.ed-serif {
+  font-family: var(--font-editorial), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+
+.ed-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.ed ::selection {
+  background: #1d3fe8;
+  color: #fff;
+}
