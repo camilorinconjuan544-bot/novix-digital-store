@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Cover } from "@/components/editorial/Cover";
 import { DialMark } from "@/components/brand/DialLogo";
-import { MascotNova } from "@/components/brand/MascotNova";
+import { MascotNovaPremium } from "@/components/brand/MascotNovaPremium";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MOCK_PRODUCTS, type MockProduct } from "@/components/preview-a/data";
 import { formatMoney } from "@/lib/money";
@@ -248,12 +248,13 @@ export function NvxExperience() {
                   animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <MascotNova
-                    pose="support"
-                    bare
-                    className="nvx-duotone h-24 w-auto drop-shadow-xl"
-                    label="NØVA, mascota de NØVIX"
-                  />
+                  <div className="h-24 w-24 overflow-hidden rounded-full border border-[#D9A441]/50 bg-[#070707] shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+                    <MascotNovaPremium
+                      viewBox="150 70 340 340"
+                      className="h-full w-full"
+                      label="NØVA, mascota de NØVIX"
+                    />
+                  </div>
                 </motion.div>
                 <div className="mb-3 max-w-[150px] border border-[#171310]/15 bg-[#FBF4E4] px-3 py-2 text-[0.66rem] leading-snug text-[#171310] shadow-sm">
                   ¿Te ayudo a elegir?
@@ -285,7 +286,9 @@ export function NvxExperience() {
                 <div className="rotate-[-2deg] bg-[#F2C14E] px-3 py-2 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#171310]">
                   Pago validado por una persona
                 </div>
-                <MascotNova pose="support" bare className="h-16 w-auto" label="NØVA" />
+                <div className="h-16 w-16 overflow-hidden rounded-full border border-[#171310]/20 bg-[#070707]">
+                  <MascotNovaPremium viewBox="150 70 340 340" className="h-full w-full" label="NØVA" />
+                </div>
               </div>
             </div>
           </div>
@@ -577,14 +580,10 @@ export function NvxExperience() {
             <p className="mt-4 font-display text-[0.68rem] uppercase tracking-[0.2em] text-white/35">
               La señal NØVIX
             </p>
-            <MascotNova
-              pose="support"
-              bare
-              className="nvx-duotone mt-6 h-64 w-auto"
-              label="NØVA, mascota de NØVIX"
-            />
+            <div className="mt-6 w-full max-w-[340px] border border-[#D9A441]/40 bg-[#070707] shadow-[0_30px_70px_rgba(0,0,0,0.55)]">
+              <MascotNovaPremium className="h-auto w-full" label="NØVA, mascota de NØVIX" />
+            </div>
             <Stamp className="absolute right-0 top-8 rotate-[6deg] text-[#F2C14E]">Sin contraseñas</Stamp>
-            <Stamp className="absolute bottom-2 left-0 rotate-[-4deg] text-white/70">Pago validado</Stamp>
             <span className="nvx-hand absolute bottom-16 right-2 rotate-[-6deg] text-[1.2rem] text-[#F2C14E]">
               la mensajera
             </span>
