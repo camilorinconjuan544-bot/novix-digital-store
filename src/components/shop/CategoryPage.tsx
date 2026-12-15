@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { AbstractArt } from "@/components/brand/AbstractArt";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { CatalogExplorer } from "@/components/shop/CatalogExplorer";
 import { Icon } from "@/components/ui/Icon";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
@@ -113,7 +113,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/combos"
-                className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-5 font-semibold uppercase tracking-[0.14em] text-void transition hover:bg-[#c8ff2e]"
+                className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-5 font-semibold uppercase tracking-[0.14em] text-bone transition hover:bg-[#db2777]"
               >
                 Ver combos
                 <Icon name="arrowRight" size={15} />
@@ -131,7 +131,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
             <div className="absolute inset-0 opacity-70">
               <AbstractArt motif={category.art} accent={category.accent} dense />
             </div>
-            <Mascot variant={copy.mascot} className="relative z-10 w-full" />
+            <MascotSignal className="relative z-10 w-full" label="NØVA, mascota de NØVIX" />
           </div>
         </div>
       </section>
@@ -143,7 +143,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
             href={`/${item.slug}`}
             className={`chamfer-sm border px-4 py-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] transition ${
               item.slug === slug
-                ? "border-acid bg-acid text-void"
+                ? "border-acid bg-acid text-bone"
                 : "border-line text-bone/55 hover:border-bone/40 hover:text-bone"
             }`}
           >
@@ -154,7 +154,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
 
       <CatalogExplorer products={products} categories={categories} lockedCategory={slug} />
 
-      <section className="border-t border-line bg-[#0A0810]">
+      <section className="border-t border-line bg-surface">
         <div className="container-nx flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
           <div>
             <h2 className="display text-3xl text-bone">¿No sabes cuál elegir?</h2>
@@ -165,7 +165,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
           </div>
           <Link
             href="/contacto"
-            className="chamfer-sm flex h-12 items-center gap-2 border border-acid/50 px-6 font-semibold uppercase tracking-[0.14em] text-acid transition hover:bg-acid hover:text-void"
+            className="chamfer-sm flex h-12 items-center gap-2 border border-acid/50 px-6 font-semibold uppercase tracking-[0.14em] text-acid transition hover:bg-acid hover:text-bone"
           >
             Hablar con el equipo
             <Icon name="arrowRight" size={15} />

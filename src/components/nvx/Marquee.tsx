@@ -23,7 +23,7 @@ export function Marquee({
             className="flex items-center gap-8 font-display text-[0.9rem] uppercase tracking-[0.18em]"
           >
             {item}
-            <span className="text-[#F2C14E]">Ø</span>
+            <span className="text-[#FFB020]">Ø</span>
           </span>
         ))}
       </div>

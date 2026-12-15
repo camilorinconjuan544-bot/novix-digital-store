@@ -38,7 +38,7 @@ export function ComboForm({
   const [state, action, pending] = useActionState<ActionState, FormData>(saveComboAction, null);
 
   return (
-    <form action={action} className="space-y-4 border border-line bg-[#0A0810] p-5">
+    <form action={action} className="space-y-4 border border-line bg-surface p-5">
       {combo?.id && <input type="hidden" name="id" value={combo.id} />}
       <div className="grid gap-4 md:grid-cols-2">
         <label className="block">
@@ -87,12 +87,12 @@ export function ComboForm({
         </label>
         <div className="flex items-end gap-4 pb-1">
           <label className="flex items-center gap-2 text-[0.72rem] text-bone/60">
-            <input type="checkbox" name="active" defaultChecked={combo?.active ?? true} className="h-4 w-4 accent-[#B7FF00]" />
+            <input type="checkbox" name="active" defaultChecked={combo?.active ?? true} className="h-4 w-4 accent-acid" />
             Activa
           </label>
           <label className="flex items-center gap-2 text-[0.72rem] text-bone/60">
             <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em]">Color</span>
-            <input name="accent" type="color" defaultValue={combo?.accent ?? "#B7FF00"} className="h-8 w-10 border border-line bg-void" />
+            <input name="accent" type="color" defaultValue={combo?.accent ?? "#F472B6"} className="h-8 w-10 border border-line bg-void" />
           </label>
           <label className="flex items-center gap-2 text-[0.72rem] text-bone/60">
             <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em]">Arte</span>
@@ -144,7 +144,7 @@ export function ComboForm({
                 name="productSlugs"
                 value={product.slug}
                 defaultChecked={combo?.productSlugs?.includes(product.slug)}
-                className="h-3.5 w-3.5 accent-[#B7FF00]"
+                className="h-3.5 w-3.5 accent-acid"
               />
               {product.name}
               {!product.active && <span className="text-[0.55rem] text-red-400/70">(oculto)</span>}
@@ -167,7 +167,7 @@ export function ComboForm({
       <button
         type="submit"
         disabled={pending}
-        className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-void disabled:opacity-60"
+        className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-bone disabled:opacity-60"
       >
         {pending ? "Guardando…" : combo?.id ? "Guardar combo" : "Crear combo"}
       </button>

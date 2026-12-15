@@ -28,7 +28,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
         <radialGradient id="nx-halo" cx="50%" cy="42%" r="55%">
           <stop offset="0" stopColor="#A020F0" stopOpacity="0.55" />
           <stop offset="0.55" stopColor="#5B0E86" stopOpacity="0.18" />
-          <stop offset="1" stopColor="#08080B" stopOpacity="0" />
+          <stop offset="1" stopColor="#06060A" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="nx-jacket" x1="0" y1="0" x2="0.4" y2="1">
           <stop offset="0" stopColor="#3C3349" />
@@ -46,7 +46,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
           <stop offset="1" stopColor="#191320" />
         </linearGradient>
         <linearGradient id="nx-visor" x1="0" y1="0" x2="1" y2="0.6">
-          <stop offset="0" stopColor="#00D9FF" />
+          <stop offset="0" stopColor="#00E5FF" />
           <stop offset="0.55" stopColor="#6BE8FF" />
           <stop offset="1" stopColor="#A020F0" />
         </linearGradient>
@@ -56,7 +56,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
           <stop offset="1" stopColor="#B9B3C6" />
         </linearGradient>
         <linearGradient id="nx-tag" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#B7FF00" />
+          <stop offset="0" stopColor="#D8FF3E" />
           <stop offset="1" stopColor="#7BC400" />
         </linearGradient>
         <filter id="nx-glow" x="-40%" y="-40%" width="180%" height="180%">
@@ -70,7 +70,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
           <feGaussianBlur stdDeviation="14" />
         </filter>
         <pattern id="nx-scan" width="6" height="6" patternUnits="userSpaceOnUse">
-          <path d="M0 6H6" stroke="#08080B" strokeWidth="1" opacity="0.25" />
+          <path d="M0 6H6" stroke="#06060A" strokeWidth="1" opacity="0.25" />
         </pattern>
       </defs>
 
@@ -84,14 +84,14 @@ export function Mascot({ variant = "main", className, label }: Props) {
         />
         <path
           d="M432 500C398 430 424 356 372 300"
-          stroke="#00D9FF"
+          stroke="#00E5FF"
           strokeWidth="12"
           opacity="0.2"
         />
-        <path d="M60 200C104 176 120 202 150 178" stroke="#B7FF00" strokeWidth="6" opacity="0.25" />
+        <path d="M60 200C104 176 120 202 150 178" stroke="#D8FF3E" strokeWidth="6" opacity="0.25" />
         <path d="M330 520C352 490 380 486 404 500" stroke="#F5F3EE" strokeWidth="4" opacity="0.18" />
-        <circle cx="392" cy="196" r="4" fill="#00D9FF" opacity="0.6" stroke="none" />
-        <circle cx="72" cy="330" r="3" fill="#B7FF00" opacity="0.6" stroke="none" />
+        <circle cx="392" cy="196" r="4" fill="#00E5FF" opacity="0.6" stroke="none" />
+        <circle cx="72" cy="330" r="3" fill="#D8FF3E" opacity="0.6" stroke="none" />
       </g>
       <ellipse cx="230" cy="240" rx="215" ry="215" fill="url(#nx-halo)" />
 
@@ -109,7 +109,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
         <path
           d="M364 366C394 402 402 470 408 560"
           fill="none"
-          stroke="#00D9FF"
+          stroke="#00E5FF"
           strokeWidth="2.5"
           opacity="0.35"
         />
@@ -135,13 +135,13 @@ export function Mascot({ variant = "main", className, label }: Props) {
         <path d="M96 470c26 10 44 34 50 62M364 470c-26 10-44 34-50 62" stroke="#8C7BA8" strokeWidth="2" opacity="0.35" fill="none" />
         {/* patches */}
         <g transform="rotate(-8 128 446)">
-          <rect x="96" y="422" width="64" height="48" fill="#120F18" stroke="#B7FF00" strokeOpacity="0.55" />
-          <text x="128" y="454" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="24" fill="#B7FF00">
+          <rect x="96" y="422" width="64" height="48" fill="#120F18" stroke="#D8FF3E" strokeOpacity="0.55" />
+          <text x="128" y="454" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="24" fill="#D8FF3E">
             NX
           </text>
         </g>
         <g transform="rotate(7 340 486)" opacity="0.8">
-          <rect x="312" y="466" width="58" height="40" fill="#120F18" stroke="#00D9FF" strokeOpacity="0.4" />
+          <rect x="312" y="466" width="58" height="40" fill="#120F18" stroke="#00E5FF" strokeOpacity="0.4" />
           <g stroke="#F5F3EE" strokeOpacity="0.5" strokeWidth="2">
             <path d="M320 476v20M326 476v20M332 476v20M338 476v20M344 476v20M350 476v20M356 476v20M362 476v20" />
           </g>
@@ -219,11 +219,11 @@ export function Mascot({ variant = "main", className, label }: Props) {
           stroke="#332C40"
           strokeWidth="1.5"
         />
-        <g stroke="#00D9FF" strokeWidth="1.5" strokeDasharray="4 5" opacity="0.55" fill="none">
+        <g stroke="#00E5FF" strokeWidth="1.5" strokeDasharray="4 5" opacity="0.55" fill="none">
           <path d="M180 220C202 230 258 230 280 220" />
           <path d="M184 246C204 256 256 256 276 246" />
         </g>
-        <g fill="#08080B" opacity="0.8">
+        <g fill="#06060A" opacity="0.8">
           <circle cx="212" cy="264" r="3" />
           <circle cx="230" cy="268" r="3" />
           <circle cx="248" cy="264" r="3" />
@@ -232,10 +232,10 @@ export function Mascot({ variant = "main", className, label }: Props) {
         {/* ear hardware */}
         <circle cx="166" cy="202" r="13" fill="#1B1722" stroke="url(#nx-metal)" strokeWidth="2" />
         <circle cx="294" cy="202" r="13" fill="#1B1722" stroke="url(#nx-metal)" strokeWidth="2" />
-        <circle cx="166" cy="202" r="4" fill="#00D9FF" opacity="0.85" />
-        <circle cx="294" cy="202" r="4" fill="#00D9FF" opacity="0.85" />
+        <circle cx="166" cy="202" r="4" fill="#00E5FF" opacity="0.85" />
+        <circle cx="294" cy="202" r="4" fill="#00E5FF" opacity="0.85" />
         <circle cx="306" cy="228" r="9" fill="none" stroke="url(#nx-metal)" strokeWidth="2.5" />
-        <path d="M172 296c14 10 34 16 58 16s44-6 58-16" fill="none" stroke="#00D9FF" strokeWidth="2" opacity="0.25" />
+        <path d="M172 296c14 10 34 16 58 16s44-6 58-16" fill="none" stroke="#00E5FF" strokeWidth="2" opacity="0.25" />
       </g>
 
       {variant === "controller" && (
@@ -246,15 +246,15 @@ export function Mascot({ variant = "main", className, label }: Props) {
             stroke="#453D58"
             strokeWidth="2"
           />
-          <circle cx="286" cy="470" r="7" fill="#B7FF00" />
-          <circle cx="272" cy="484" r="7" fill="#00D9FF" />
+          <circle cx="286" cy="470" r="7" fill="#D8FF3E" />
+          <circle cx="272" cy="484" r="7" fill="#00E5FF" />
           <circle cx="300" cy="484" r="7" fill="#A020F0" />
           <circle cx="286" cy="498" r="7" fill="#F5F3EE" opacity="0.85" />
           <g fill="#5C5470">
             <rect x="166" y="470" width="12" height="34" rx="3" />
             <rect x="155" y="481" width="34" height="12" rx="3" />
           </g>
-          <path d="M196 468h20" stroke="#00D9FF" strokeWidth="3" opacity="0.6" />
+          <path d="M196 468h20" stroke="#00E5FF" strokeWidth="3" opacity="0.6" />
         </g>
       )}
 
@@ -270,7 +270,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
           <path
             d="M156 196C156 124 188 90 230 90C272 90 304 124 304 196"
             fill="none"
-            stroke="#00D9FF"
+            stroke="#00E5FF"
             strokeWidth="2"
             strokeLinecap="round"
             opacity="0.45"
@@ -278,7 +278,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
           <rect x="132" y="172" width="38" height="72" rx="16" fill="#1B1722" stroke="url(#nx-metal)" strokeWidth="2" />
           <rect x="290" y="172" width="38" height="72" rx="16" fill="#1B1722" stroke="url(#nx-metal)" strokeWidth="2" />
           <ellipse cx="151" cy="208" rx="7" ry="18" fill="#A020F0" opacity="0.7" />
-          <ellipse cx="309" cy="208" rx="7" ry="18" fill="#00D9FF" opacity="0.7" />
+          <ellipse cx="309" cy="208" rx="7" ry="18" fill="#00E5FF" opacity="0.7" />
         </g>
       )}
 
@@ -294,15 +294,15 @@ export function Mascot({ variant = "main", className, label }: Props) {
           <path d="M404 266 420 240" stroke="#241D2E" strokeWidth="16" strokeLinecap="round" />
           <g transform="rotate(-6 96 148)">
             <rect x="26" y="106" width="146" height="76" fill="url(#nx-tag)" />
-            <path d="M26 106h146l-10 12H26Z" fill="#08080B" opacity="0.25" />
-            <text x="99" y="140" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="26" fill="#08080B">
+            <path d="M26 106h146l-10 12H26Z" fill="#06060A" opacity="0.25" />
+            <text x="99" y="140" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="26" fill="#06060A">
               PROMO
             </text>
-            <text x="99" y="164" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="2" fill="#08080B">
+            <text x="99" y="164" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="2" fill="#06060A">
               NØVIX
             </text>
           </g>
-          <path d="M60 190C96 214 128 226 160 232" stroke="#B7FF00" strokeWidth="2" strokeDasharray="6 6" fill="none" opacity="0.6" />
+          <path d="M60 190C96 214 128 226 160 232" stroke="#D8FF3E" strokeWidth="2" strokeDasharray="6 6" fill="none" opacity="0.6" />
         </g>
       )}
 
@@ -323,10 +323,10 @@ export function Mascot({ variant = "main", className, label }: Props) {
             strokeWidth="5"
             strokeLinecap="round"
           />
-          <circle cx="200" cy="274" r="8" fill="#B7FF00" />
+          <circle cx="200" cy="274" r="8" fill="#D8FF3E" />
           <g transform="translate(296 76)">
-            <path d="M0 0h124a12 12 0 0 1 12 12v58a12 12 0 0 1-12 12H44l-20 20v-20H12A12 12 0 0 1 0 70Z" fill="#0D0B12" stroke="#00D9FF" strokeWidth="2" />
-            <g fill="#00D9FF">
+            <path d="M0 0h124a12 12 0 0 1 12 12v58a12 12 0 0 1-12 12H44l-20 20v-20H12A12 12 0 0 1 0 70Z" fill="#0D0B12" stroke="#00E5FF" strokeWidth="2" />
+            <g fill="#00E5FF">
               <circle cx="38" cy="41" r="5" />
               <circle cx="62" cy="41" r="5" />
               <circle cx="86" cy="41" r="5" />
@@ -339,16 +339,16 @@ export function Mascot({ variant = "main", className, label }: Props) {
         <g>
           <g transform="rotate(18 316 430)">
             <rect x="296" y="392" width="44" height="96" rx="8" fill="#1B1722" stroke="#4A4258" strokeWidth="2" />
-            <rect x="302" y="410" width="32" height="40" fill="#B7FF00" opacity="0.85" />
+            <rect x="302" y="410" width="32" height="40" fill="#D8FF3E" opacity="0.85" />
             <rect x="306" y="374" width="24" height="22" rx="4" fill="url(#nx-metal)" />
           </g>
-          <g fill="#00D9FF">
+          <g fill="#00E5FF">
             <circle cx="358" cy="372" r="3" opacity="0.9" />
             <circle cx="376" cy="352" r="2.5" opacity="0.8" />
             <circle cx="390" cy="378" r="2" opacity="0.7" />
             <circle cx="366" cy="336" r="2" opacity="0.6" />
           </g>
-          <g fill="#B7FF00">
+          <g fill="#D8FF3E">
             <circle cx="344" cy="344" r="2" opacity="0.8" />
             <circle cx="386" cy="330" r="2.5" opacity="0.7" />
           </g>
@@ -369,7 +369,7 @@ export function Mascot({ variant = "main", className, label }: Props) {
             className="spin-slow"
             style={{ transformOrigin: "230px 230px" }}
           />
-          <circle cx="230" cy="34" r="5" fill="#B7FF00" />
+          <circle cx="230" cy="34" r="5" fill="#D8FF3E" />
         </g>
       )}
 

@@ -34,7 +34,7 @@ export default async function AdminPromosPage({
       <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr]">
         <section className="space-y-3">
           {combos.map((combo) => (
-            <article key={combo.id} className="border border-line bg-[#0A0810] p-4">
+            <article key={combo.id} className="border border-line bg-surface p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">

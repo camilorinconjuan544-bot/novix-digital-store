@@ -33,7 +33,7 @@ export default async function AdminOrdersPage({
               key={item.value}
               href={`/admin/pedidos?status=${item.value}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
               className={`chamfer-sm border px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] transition ${
-                active ? "border-acid bg-acid text-void" : "border-line text-bone/50 hover:border-bone/30 hover:text-bone"
+                active ? "border-acid bg-acid text-bone" : "border-line text-bone/50 hover:border-bone/30 hover:text-bone"
               }`}
             >
               {item.label}
@@ -58,7 +58,7 @@ export default async function AdminOrdersPage({
         </button>
       </form>
 
-      <div className="overflow-x-auto border border-line bg-[#0A0810]">
+      <div className="overflow-x-auto border border-line bg-surface">
         <table className="w-full min-w-[820px] text-left">
           <thead>
             <tr className="border-b border-line font-mono text-[0.52rem] uppercase tracking-[0.14em] text-bone/30">

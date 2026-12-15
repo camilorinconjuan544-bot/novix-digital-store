@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqAccordion, type FaqGroup } from "@/components/shop/FaqAccordion";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Icon } from "@/components/ui/Icon";
 import { SITE_URL } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -155,7 +155,7 @@ export default function FaqPage() {
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-[280px]">
-            <Mascot variant="support" className="w-full" label="Personaje de soporte NØVIX" />
+            <MascotSignal className="w-full" label="NØVA, mascota de NØVIX" />
           </div>
         </div>
       </section>
@@ -163,7 +163,7 @@ export default function FaqPage() {
       <div className="container-nx grid gap-10 py-12 lg:grid-cols-[1fr_320px] lg:py-16">
         <FaqAccordion groups={GROUPS} />
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="border border-line bg-[#0A0810] p-5">
+          <div className="border border-line bg-surface p-5">
             <h2 className="font-display text-xl uppercase text-bone">¿Otra duda?</h2>
             <p className="mt-2 text-[0.8rem] leading-relaxed text-bone/45">
               Escríbenos y te respondemos por orden de llegada. Incluye el servicio que te interesa
@@ -173,7 +173,7 @@ export default function FaqPage() {
               href={whatsappLink("support")}
               target="_blank"
               rel="noopener noreferrer"
-              className="chamfer-sm mt-4 flex h-11 items-center justify-center gap-2 bg-acid font-mono text-[0.6rem] uppercase tracking-[0.14em] text-void"
+              className="chamfer-sm mt-4 flex h-11 items-center justify-center gap-2 bg-acid font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone"
             >
               <Icon name="whatsapp" size={15} />
               WhatsApp

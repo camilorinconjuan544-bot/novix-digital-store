@@ -1,9 +1,7 @@
 import type { Viewport } from "next";
-import "../preview/editorial/editorial.css";
-import "../preview/nvx/nvx.css";
 
 export const viewport: Viewport = {
-  themeColor: "#F3EAD8",
+  themeColor: "#E6E8EE",
   colorScheme: "light",
 };
 

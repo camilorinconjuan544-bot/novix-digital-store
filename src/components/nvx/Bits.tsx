@@ -14,16 +14,25 @@ export function Barcode({ className = "" }: { className?: string }) {
   );
 }
 
-export function RotatingBadge({ id, className = "" }: { id: string; className?: string }) {
+export function RotatingBadge({
+  id,
+  className = "",
+  tone = "blue",
+}: {
+  id: string;
+  className?: string;
+  tone?: "blue" | "ink";
+}) {
+  const palette = tone === "ink" ? "bg-[#0B0B0B] text-[#EFEDE8]" : "bg-[#1F3BE8] text-[#EFEDE8]";
   return (
     <div
-      className={`relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-[#2440D8] text-[#F3EAD8] shadow-[0_14px_30px_rgba(23,19,16,0.18)] ${className}`}
+      className={`relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full ${palette} shadow-[0_14px_30px_rgba(23,19,16,0.18)] ${className}`}
     >
       <svg viewBox="0 0 100 100" className="nvx-spin-slow absolute inset-0 h-full w-full">
         <defs>
           <path id={id} d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" fill="none" />
         </defs>
-        <text className="fill-[#F3EAD8] text-[7.5px] uppercase tracking-[0.16em]">
+        <text className="fill-current text-[7.5px] uppercase tracking-[0.16em]">
           <textPath href={`#${id}`}>SEÑAL HUMANA · NØVIX · EDICIÓN 02 · </textPath>
         </text>
       </svg>

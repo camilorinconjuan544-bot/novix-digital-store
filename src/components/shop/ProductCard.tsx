@@ -17,7 +17,7 @@ export function ProductCard({ product }: { product: ProductView }) {
 
   return (
     <article
-      className="group surface chamfer relative flex h-full flex-col transition-all duration-500 hover:-translate-y-1 hover:border-white/20"
+      className="group surface chamfer relative flex h-full flex-col transition-all duration-500 hover:-translate-y-1 hover:border-electric/40"
       style={{ ["--accent" as string]: product.accent }}
     >
       <div
@@ -32,7 +32,7 @@ export function ProductCard({ product }: { product: ProductView }) {
         aria-label={`Ver ${product.name}`}
       >
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.06]">
-          <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} />
+          <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} style="caratula" />
         </div>
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           {product.badge && <Badge tone="acid">{product.badge}</Badge>}
@@ -64,7 +64,7 @@ export function ProductCard({ product }: { product: ProductView }) {
         <h3 className="mt-2">
           <Link
             href={`/producto/${product.slug}`}
-            className="display text-2xl leading-none text-bone transition-colors group-hover:text-white md:text-[1.7rem]"
+            className="display text-2xl leading-none text-bone transition-colors group-hover:text-electric md:text-[1.7rem]"
           >
             {product.name}
           </Link>
@@ -100,7 +100,7 @@ export function ProductCard({ product }: { product: ProductView }) {
               className={clsx(
                 "flex h-10 w-10 items-center justify-center border transition",
                 lastAdded === product.slug
-                  ? "border-acid bg-acid text-void"
+                  ? "border-acid bg-acid text-bone"
                   : "border-line text-bone/60 hover:border-acid/60 hover:text-acid",
                 product.availability === "sold_out" && "cursor-not-allowed opacity-30",
               )}

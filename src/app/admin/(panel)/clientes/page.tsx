@@ -39,7 +39,7 @@ export default async function AdminCustomersPage({
         </button>
       </form>
 
-      <div className="overflow-x-auto border border-line bg-[#0A0810]">
+      <div className="overflow-x-auto border border-line bg-surface">
         <table className="w-full min-w-[760px] text-left">
           <thead>
             <tr className="border-b border-line font-mono text-[0.52rem] uppercase tracking-[0.14em] text-bone/30">

@@ -96,11 +96,11 @@ export function ComboArt({ combo, style = "caja" }: { combo: ComboView; style?: 
         </text>
 
         <g transform="translate(300 150)">
-          <circle r="30" fill="#B7FF00" />
-          <text y="-2" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="20" fill="#08080B">
+          <circle r="30" fill="#D8FF3E" />
+          <text y="-2" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="20" fill="#06060A">
             -{combo.discountPercent}%
           </text>
-          <text y="14" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="6" letterSpacing="1.2" fill="#08080B" opacity="0.7">
+          <text y="14" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="6" letterSpacing="1.2" fill="#06060A" opacity="0.7">
             AHORRO
           </text>
         </g>
@@ -231,7 +231,7 @@ export function ComboArt({ combo, style = "caja" }: { combo: ComboView; style?: 
 
         <circle cx="200" cy="150" r="38" fill="#08070C" stroke="#2A2733" />
         <circle cx="200" cy="150" r="44" fill="none" stroke={accent} strokeOpacity="0.35" />
-        <text x="200" y="145" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="26" fill="#B7FF00">
+        <text x="200" y="145" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="26" fill="#D8FF3E">
           -{combo.discountPercent}%
         </text>
         <text x="200" y="162" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="5.5" letterSpacing="1.6" fill="#F5F3EE" opacity="0.5">
@@ -265,7 +265,7 @@ export function ComboArt({ combo, style = "caja" }: { combo: ComboView; style?: 
         NØVIX
       </text>
 
-      <text x="200" y="126" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="76" fill="#B7FF00">
+      <text x="200" y="126" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="76" fill="#D8FF3E">
         -{combo.discountPercent}%
       </text>
       <text x="200" y="150" textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="8" letterSpacing="4" fill="#F5F3EE" opacity="0.5">
@@ -279,7 +279,7 @@ export function ComboArt({ combo, style = "caja" }: { combo: ComboView; style?: 
           y={172}
           width="12"
           height="14"
-          fill={index < filled ? "#B7FF00" : "#2A2733"}
+          fill={index < filled ? "#D8FF3E" : "#2A2733"}
         />
       ))}
 

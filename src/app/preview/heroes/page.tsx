@@ -33,9 +33,9 @@ function Cta({
 }) {
   const styles =
     variant === "solid"
-      ? "bg-[#2440D8] text-white hover:bg-[#1B33B8]"
+      ? "bg-[#1F3BE8] text-white hover:bg-[#1B33B8]"
       : variant === "light"
-        ? "bg-[#F2C14E] text-[#171310] hover:bg-[#E8B53F]"
+        ? "bg-[#FFB020] text-[#171310] hover:bg-[#E8B53F]"
         : "border border-[#171310]/25 text-[#171310] hover:bg-[#171310] hover:text-[#F3EAD8]";
 
   return (
@@ -127,12 +127,12 @@ function PortadaHero() {
               <span className="font-mono text-[0.52rem] uppercase tracking-[0.18em] text-[#6E6559]">
                 On air · Señal humana
               </span>
-              <Waveform className="h-4 w-16 text-[#2440D8]" />
+              <Waveform className="h-4 w-16 text-[#1F3BE8]" />
             </div>
             <h3 className="ed-serif mt-4 text-[clamp(2.8rem,5.2vw,5.4rem)] font-black leading-[0.84] tracking-[-0.055em]">
               Tu entretenimiento,
               <br />
-              <em className="text-[#2440D8]">con señal humana.</em>
+              <em className="text-[#1F3BE8]">con señal humana.</em>
             </h3>
             <p className="mt-5 max-w-xl text-[0.94rem] leading-relaxed text-[#6E6559]">
               Netflix, Disney+, Spotify y más. Elige tu plan, paga por Nequi o Bancolombia y recibe
@@ -155,7 +155,7 @@ function PortadaHero() {
             <MiniCover item={MAX} className="absolute bottom-9 right-1 w-[35%] rotate-[-4deg]" />
             <Tape className="left-[34%] top-0 rotate-[-8deg]" />
             <Stamp className="absolute right-2 top-2 rotate-[5deg] text-[#C8552F]">Plan del mes</Stamp>
-            <div className="absolute bottom-0 left-0 border border-[#171310]/25 bg-[#F2C14E] px-3 py-2 text-[0.7rem] font-semibold">
+            <div className="absolute bottom-0 left-0 border border-[#171310]/25 bg-[#FFB020] px-3 py-2 text-[0.7rem] font-semibold">
               Desde {formatMoney(NETFLIX.price)}
             </div>
             <Postmark className="absolute bottom-2 right-12 text-[#C8552F]" />
@@ -173,7 +173,7 @@ function PortadaHero() {
 
 function DialHero() {
   return (
-    <div className="relative overflow-hidden bg-[#F2C14E] p-5 sm:p-8 lg:p-10">
+    <div className="relative overflow-hidden bg-[#FFB020] p-5 sm:p-8 lg:p-10">
       <div className="nvx-halftone pointer-events-none absolute inset-0 opacity-30" />
       <div className="relative border border-[#171310]/25 bg-[#F3EAD8] p-5 sm:p-7">
         <MockTop label="FM 88.1 · On air · Colombia" />
@@ -183,7 +183,7 @@ function DialHero() {
             <h3 className="ed-serif mt-3 text-[clamp(2.8rem,5vw,5rem)] font-black leading-[0.84] tracking-[-0.055em]">
               Elige tu frecuencia.
               <br />
-              <em className="text-[#2440D8]">Nosotros ponemos la señal.</em>
+              <em className="text-[#1F3BE8]">Nosotros ponemos la señal.</em>
             </h3>
             <p className="mt-5 max-w-lg text-[0.94rem] leading-relaxed text-[#6E6559]">
               Netflix, Disney+, Spotify y más. Paga por Nequi o Bancolombia y recibe los pasos por
@@ -222,7 +222,7 @@ function DialHero() {
                   );
                 })}
                 <line x1="100" y1="100" x2="148" y2="43" stroke="#C8552F" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="100" cy="100" r="4" fill="#2440D8" />
+                <circle cx="100" cy="100" r="4" fill="#1F3BE8" />
               </svg>
               <span className="absolute left-8 top-7 font-mono text-[0.48rem] tracking-[0.12em] text-[#6E6559]">88.1</span>
               <span className="absolute right-8 top-7 font-mono text-[0.48rem] tracking-[0.12em] text-[#6E6559]">92.3</span>
@@ -271,7 +271,7 @@ function WhatsAppHero() {
           <h3 className="ed-serif mt-4 text-[clamp(2.8rem,5.2vw,5.4rem)] font-black leading-[0.84] tracking-[-0.055em]">
             Tu entretenimiento,
             <br />
-            <em className="text-[#2440D8]">sin contraseñas.</em>
+            <em className="text-[#1F3BE8]">sin contraseñas.</em>
           </h3>
           <p className="mt-5 max-w-lg text-[0.94rem] leading-relaxed text-[#6E6559]">
             Netflix, Disney+, Spotify y más. Elige tu plan, paga por Nequi o Bancolombia y recibe
@@ -295,7 +295,7 @@ function WhatsAppHero() {
         </div>
         <div className="relative mx-auto w-full max-w-[460px]">
           <div className="border border-[#171310]/25 bg-[#FBF4E4] shadow-[12px_12px_0_#C8552F]">
-            <div className="flex items-center justify-between gap-3 bg-[#2440D8] px-4 py-3 text-white">
+            <div className="flex items-center justify-between gap-3 bg-[#1F3BE8] px-4 py-3 text-white">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
                   <Icon name="whatsapp" size={16} />
@@ -308,7 +308,7 @@ function WhatsAppHero() {
               <span className="font-mono text-[0.48rem] tracking-[0.1em] text-white/70">NVX-8F2K</span>
             </div>
             <div className="space-y-3 p-4 text-[0.8rem]">
-              <div className="ml-auto max-w-[82%] rounded-lg rounded-tr-none bg-[#F2C14E] p-3 text-[#171310]">
+              <div className="ml-auto max-w-[82%] rounded-lg rounded-tr-none bg-[#FFB020] p-3 text-[#171310]">
                 Hola, quiero Netflix.
               </div>
               <div className="max-w-[88%] rounded-lg rounded-tl-none border border-[#171310]/15 bg-white p-3 text-[#171310]">
@@ -320,7 +320,7 @@ function WhatsAppHero() {
               <div className="max-w-[88%] rounded-lg rounded-tl-none border border-[#171310]/15 bg-white p-3 text-[#171310]">
                 Activado. Sin pedirte contraseña. Cualquier cosa, aquí estoy.
               </div>
-              <div className="ml-auto max-w-[82%] rounded-lg rounded-tr-none bg-[#F2C14E] p-3 text-[#171310]">
+              <div className="ml-auto max-w-[82%] rounded-lg rounded-tr-none bg-[#FFB020] p-3 text-[#171310]">
                 Gracias 🙌
               </div>
               <div className="flex items-center justify-between border-t border-[#171310]/10 pt-2 font-mono text-[0.45rem] uppercase tracking-[0.12em] text-[#6E6559]">
@@ -331,7 +331,7 @@ function WhatsAppHero() {
           </div>
           <Tape className="-top-3 left-8 rotate-[-6deg]" />
           <Stamp className="absolute -right-2 top-28 rotate-[7deg] bg-[#FBF4E4] text-[#C8552F]">Sin contraseñas</Stamp>
-          <div className="absolute -bottom-4 -left-2 border border-[#171310]/20 bg-[#FBF4E4] px-3 py-2 shadow-[4px_4px_0_#2440D8]">
+          <div className="absolute -bottom-4 -left-2 border border-[#171310]/20 bg-[#FBF4E4] px-3 py-2 shadow-[4px_4px_0_#1F3BE8]">
             <p className="font-mono text-[0.44rem] uppercase tracking-[0.14em] text-[#6E6559]">Seguimiento real</p>
             <p className="ed-serif mt-1 text-[1.05rem] font-semibold leading-tight">Tu pedido no desaparece.</p>
           </div>
@@ -350,12 +350,12 @@ function CollageHero() {
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C8552F]" />
             <span className="font-mono text-[0.5rem] uppercase tracking-[0.18em] text-[#6E6559]">On air · señal humana</span>
-            <Waveform className="h-4 w-14 text-[#2440D8]" />
+            <Waveform className="h-4 w-14 text-[#1F3BE8]" />
           </div>
           <h3 className="ed-serif mt-4 text-[clamp(2.7rem,4.7vw,4.8rem)] font-black leading-[0.85] tracking-[-0.055em]">
             Tu entretenimiento,
             <br />
-            <em className="text-[#2440D8]">con señal humana.</em>
+            <em className="text-[#1F3BE8]">con señal humana.</em>
           </h3>
           <p className="mt-5 max-w-lg text-[0.9rem] leading-relaxed text-[#6E6559]">
             Netflix, Disney+, Spotify y más. Elige tu plan, paga por Nequi o Bancolombia y recibe
@@ -374,7 +374,7 @@ function CollageHero() {
         <MiniCover item={SPOTIFY} className="relative -mt-6 w-[48%] rotate-[2deg] lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[35%]" />
         <Tape className="left-[46%] top-0 hidden rotate-[-10deg] lg:block" />
         <Stamp className="absolute right-4 top-4 hidden rotate-[6deg] text-[#C8552F] lg:inline-block">Plan del mes</Stamp>
-        <div className="absolute bottom-2 left-[40%] hidden rotate-[-3deg] border border-[#171310]/25 bg-[#F2C14E] px-4 py-3 text-[0.72rem] font-semibold shadow-[4px_4px_0_#171310] lg:block">
+        <div className="absolute bottom-2 left-[40%] hidden rotate-[-3deg] border border-[#171310]/25 bg-[#FFB020] px-4 py-3 text-[0.72rem] font-semibold shadow-[4px_4px_0_#171310] lg:block">
           Desde {formatMoney(NETFLIX.price)}
           <span className="block font-mono text-[0.42rem] uppercase tracking-[0.14em] text-[#6E6559]">al mes</span>
         </div>

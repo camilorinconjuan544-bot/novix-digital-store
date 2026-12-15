@@ -21,7 +21,7 @@ export function MobileNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-[65] border-t border-line bg-[#08080B]/95 backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 bottom-0 z-[65] border-t border-line bg-void/95 backdrop-blur-xl md:hidden"
       aria-label="Navegación rápida"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
@@ -34,7 +34,7 @@ export function MobileNav() {
               href={item.href}
               className={clsx(
                 "flex h-14 flex-col items-center justify-center gap-1 transition",
-                active ? "text-acid" : "text-bone/45",
+                active ? "text-electric" : "text-bone/45",
               )}
             >
               <Icon name={item.icon} size={18} />
@@ -46,12 +46,12 @@ export function MobileNav() {
         })}
         <button
           onClick={openCart}
-          className="relative flex h-14 flex-col items-center justify-center gap-1 text-bone/45 transition hover:text-acid"
+          className="relative flex h-14 flex-col items-center justify-center gap-1 text-bone/45 transition hover:text-electric"
         >
           <Icon name="cart" size={18} />
           <span className="font-mono text-[0.52rem] uppercase tracking-[0.14em]">Carrito</span>
           {hydrated && totals.count > 0 && (
-            <span className="absolute right-[22%] top-2 flex h-4 min-w-4 items-center justify-center bg-acid px-1 font-mono text-[0.55rem] font-bold text-void">
+            <span className="absolute right-[22%] top-2 flex h-4 min-w-4 items-center justify-center bg-acid px-1 font-mono text-[0.55rem] font-bold text-bone">
               {totals.count}
             </span>
           )}
@@ -89,7 +89,7 @@ export function WhatsAppFab() {
     >
       <span
         className={clsx(
-          "chamfer-sm hidden items-center border border-acid/30 bg-[#0B1206]/95 px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone shadow-lg transition-all duration-300 sm:flex",
+          "chamfer-sm hidden items-center border border-acid/30 bg-surface/95 px-3 py-2 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone shadow-lg transition-all duration-300 sm:flex",
           expanded ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-2 opacity-0",
         )}
       >

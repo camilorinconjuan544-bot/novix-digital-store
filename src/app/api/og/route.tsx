@@ -31,9 +31,9 @@ export async function GET(request: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#08080B",
+          backgroundColor: "#E6E8EE",
           backgroundImage:
-            "linear-gradient(135deg, #2a0f4d 0%, #12081f 38%, #08080b 62%, #04222b 100%)",
+            "linear-gradient(135deg, #2a0f4d 0%, #12081f 38%, #06060a 62%, #04222b 100%)",
           padding: "64px",
           position: "relative",
           fontFamily: "sans-serif",
@@ -54,12 +54,12 @@ export async function GET(request: Request) {
             >
               NØVIX
             </span>
-            <span style={{ color: "#B7FF00", fontSize: 14, letterSpacing: 6 }}>DIGITAL STORE</span>
+            <span style={{ color: "#F472B6", fontSize: 14, letterSpacing: 6 }}>DIGITAL STORE</span>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10, position: "relative" }}>
-          <span style={{ color: "#B7FF00", fontSize: 16, letterSpacing: 6 }}>
+          <span style={{ color: "#F472B6", fontSize: 16, letterSpacing: 6 }}>
             {subtitle.toUpperCase()}
           </span>
           {title ? (
@@ -90,7 +90,7 @@ export async function GET(request: Request) {
               <span>EL ENTRETENIMIENTO</span>
               <span>
                 NO TIENE{" "}
-                <span style={{ color: "#B7FF00", marginLeft: 16 }}>LÍMITES.</span>
+                <span style={{ color: "#F472B6", marginLeft: 16 }}>LÍMITES.</span>
               </span>
             </span>
           )}
@@ -102,8 +102,8 @@ export async function GET(request: Request) {
           </span>
           <span
             style={{
-              color: "#08080B",
-              background: "#00D9FF",
+              color: "#E6E8EE",
+              background: "#7C3AED",
               fontSize: 16,
               fontWeight: 700,
               padding: "10px 18px",

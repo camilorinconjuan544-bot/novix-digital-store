@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactComposer } from "@/components/shop/ContactComposer";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Icon } from "@/components/ui/Icon";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
@@ -81,7 +81,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[280px]">
-            <Mascot variant="support" className="w-full" label="Personaje de soporte NØVIX" />
+            <MascotSignal className="w-full" label="NØVA, mascota de NØVIX" />
           </div>
         </div>
       </section>
@@ -90,7 +90,7 @@ export default function ContactPage() {
         <div className="space-y-3">
           {CHANNELS.map((channel) =>
             channel.href === "/pedido" ? (
-              <div key={channel.title} className="border border-line bg-[#0A0810] p-5">
+              <div key={channel.title} className="border border-line bg-surface p-5">
                 <div className="flex items-start gap-4">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line text-acid">
                     <Icon name={channel.icon} size={17} />
@@ -110,7 +110,7 @@ export default function ContactPage() {
                 href={channel.href}
                 target={channel.external ? "_blank" : undefined}
                 rel={channel.external ? "noopener noreferrer" : undefined}
-                className="group flex items-start gap-4 border border-line bg-[#0A0810] p-5 transition hover:border-acid/40"
+                className="group flex items-start gap-4 border border-line bg-surface p-5 transition hover:border-acid/40"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-line text-acid transition group-hover:border-acid/40">
                   <Icon name={channel.icon} size={17} />

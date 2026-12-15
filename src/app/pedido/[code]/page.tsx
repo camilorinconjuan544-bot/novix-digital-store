@@ -94,17 +94,17 @@ export default async function OrderPage({
           </p>
         </div>
       ) : (
-        <ol className="mt-8 grid gap-3 sm:grid-cols-5">
+        <ol className="mt-8 grid grid-cols-5 gap-1.5 sm:gap-3">
           {TIMELINE.map((step, index) => {
             const done = index <= currentIndex;
             const active = index === currentIndex;
             return (
               <li key={step} className="relative">
                 <div
-                  className={`h-1 w-full ${done ? "bg-acid" : "bg-line"} ${active ? "shadow-[0_0_16px_rgba(183,255,0,0.5)]" : ""}`}
+                  className={`h-1 w-full ${done ? "bg-acid" : "bg-line"} ${active ? "shadow-[0_0_16px_rgba(244,114,182,0.5)]" : ""}`}
                 />
                 <p
-                  className={`mt-2 font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.1em] ${
+                  className={`mt-2 font-mono text-[0.45rem] uppercase leading-tight tracking-[0.08em] sm:text-[0.55rem] sm:leading-relaxed sm:tracking-[0.1em] ${
                     done ? "text-bone/80" : "text-bone/25"
                   }`}
                 >
@@ -116,8 +116,8 @@ export default async function OrderPage({
         </ol>
       )}
 
-      <div className="mt-8 grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
-        <section className="border border-line bg-[#0A0810]">
+      <div className="mt-8 grid items-start gap-6 md:grid-cols-[1.2fr_0.8fr]">
+        <section className="border border-line bg-surface">
           <div className="border-b border-line px-5 py-3">
             <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
               Servicios del pedido
@@ -157,7 +157,7 @@ export default async function OrderPage({
         </section>
 
         <aside className="space-y-4">
-          <div className="border border-line bg-[#0A0810] p-5">
+          <div className="border border-line bg-surface p-5">
             <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
               Pago
             </h2>
@@ -175,7 +175,7 @@ export default async function OrderPage({
             </p>
           </div>
 
-          <div className="border border-line bg-[#0A0810] p-5">
+          <div className="border border-line bg-surface p-5">
             <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
               Contacto
             </h2>
@@ -202,7 +202,7 @@ export default async function OrderPage({
             href={whatsappLink("payment", { orderCode: order.code, total: order.total })}
             target="_blank"
             rel="noopener noreferrer"
-            className="chamfer-sm flex h-12 w-full items-center justify-center gap-2.5 bg-acid font-semibold uppercase tracking-[0.14em] text-void transition hover:bg-[#c8ff2e]"
+            className="chamfer-sm flex h-12 w-full items-center justify-center gap-2.5 bg-electric font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6d28d9]"
           >
             <Icon name="whatsapp" size={17} />
             Confirmar pago
@@ -246,7 +246,7 @@ export default async function OrderPage({
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/catalogo"
-          className="chamfer-sm flex h-11 items-center gap-2 border border-bone/20 px-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-bone/70 transition hover:border-acid/60 hover:text-acid"
+          className="chamfer-sm flex h-11 items-center gap-2 border border-bone/20 px-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-bone/70 transition hover:border-electric/60 hover:text-electric"
         >
           Seguir explorando
           <Icon name="arrowRight" size={14} />

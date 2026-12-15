@@ -18,7 +18,7 @@ export function Marquee({
       {items.map((item, index) => (
         <span key={`${item}-${index}`} className="flex items-center gap-6 whitespace-nowrap">
           <span>{item}</span>
-          <span className={accent ? "text-void/50" : "text-acid/70"}>{separator}</span>
+          <span className={accent ? "text-bone/50" : "text-acid/70"}>{separator}</span>
         </span>
       ))}
     </div>

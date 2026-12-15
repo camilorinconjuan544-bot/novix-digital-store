@@ -45,7 +45,7 @@ export function TrustSeals({
 }) {
   return (
     <div className={className}>
-      <div className="border border-line bg-[#0A0810]">
+      <div className="border border-line bg-surface">
         {showHeader && (
           <div className="flex flex-col gap-3 border-b border-line p-5 md:flex-row md:items-center md:justify-between">
             <div>
@@ -66,7 +66,7 @@ export function TrustSeals({
             <Link
               key={seal.title}
               href={seal.href}
-              className="group flex items-center gap-3 bg-[#0A0810] p-4 transition hover:bg-[#100C18]"
+              className="group flex items-center gap-3 bg-surface p-4 transition hover:bg-surface-2"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-acid transition group-hover:border-acid/50">
                 <Icon name={seal.icon} size={16} />

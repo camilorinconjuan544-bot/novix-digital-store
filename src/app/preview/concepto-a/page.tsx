@@ -133,17 +133,17 @@ export default function ConceptoAPage() {
               <svg viewBox="0 0 120 100" className="h-24 w-28" aria-hidden="true">
                 <path d="M30 30L90 30L86 86H34Z" fill="#1E1828" stroke="#4B4059" strokeWidth="2.5" />
                 <path d="M30 30L90 30L88 50H32Z" fill="#2A2138" stroke="#4B4059" strokeWidth="2" />
-                <path d="M30 30L90 30L88 50H32Z" fill="none" stroke="#FF2E9A" strokeWidth="1.5" opacity="0.6" />
+                <path d="M30 30L90 30L88 50H32Z" fill="none" stroke="#FF2E8B" strokeWidth="1.5" opacity="0.6" />
                 <path d="M36 58H84M36 70H82" stroke="#B9B3C6" strokeWidth="1" strokeDasharray="3 3" opacity="0.4" />
-                <circle cx="60" cy="66" r="9" fill="#0D0A13" stroke="#FF2E9A" strokeWidth="2.5" />
-                <path d="M55 71L65 61" stroke="#FF2E9A" strokeWidth="2.5" strokeLinecap="round" />
+                <circle cx="60" cy="66" r="9" fill="#0D0A13" stroke="#FF2E8B" strokeWidth="2.5" />
+                <path d="M55 71L65 61" stroke="#FF2E8B" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
             </PropCard>
             <PropCard title="Control holográfico">
               <svg viewBox="0 0 120 100" className="h-24 w-28" aria-hidden="true">
                 <rect x="30" y="28" width="60" height="48" rx="12" fill="#0D0A13" stroke="#00D9FF" strokeWidth="2.5" />
-                <path d="M50 42V62L68 52Z" fill="#FF2E9A" />
-                <circle cx="60" cy="52" r="26" fill="none" stroke="#FF2E9A" strokeWidth="1.5" strokeDasharray="3 5" opacity="0.6" />
+                <path d="M50 42V62L68 52Z" fill="#FF2E8B" />
+                <circle cx="60" cy="52" r="26" fill="none" stroke="#FF2E8B" strokeWidth="1.5" strokeDasharray="3 5" opacity="0.6" />
                 <circle cx="60" cy="52" r="34" fill="none" stroke="#00D9FF" strokeWidth="1" strokeDasharray="2 6" opacity="0.4" />
               </svg>
             </PropCard>
@@ -152,15 +152,15 @@ export default function ConceptoAPage() {
                 <path d="M28 56C28 32 44 18 60 18C76 18 92 32 92 56" fill="none" stroke="#00D9FF" strokeWidth="5" strokeLinecap="round" />
                 <rect x="18" y="52" width="18" height="28" rx="8" fill="#1E1828" stroke="#4B4059" strokeWidth="2" />
                 <rect x="84" y="52" width="18" height="28" rx="8" fill="#1E1828" stroke="#4B4059" strokeWidth="2" />
-                <circle cx="27" cy="66" r="4" fill="#FF2E9A" />
-                <circle cx="93" cy="66" r="4" fill="#FF2E9A" />
+                <circle cx="27" cy="66" r="4" fill="#FF2E8B" />
+                <circle cx="93" cy="66" r="4" fill="#FF2E8B" />
               </svg>
             </PropCard>
             <PropCard title="Emblema Ø">
               <svg viewBox="0 0 120 100" className="h-24 w-28" aria-hidden="true">
-                <circle cx="60" cy="50" r="30" fill="#0D0A13" stroke="#FF2E9A" strokeWidth="4" />
+                <circle cx="60" cy="50" r="30" fill="#0D0A13" stroke="#FF2E8B" strokeWidth="4" />
                 <path d="M42 68L78 32" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" />
-                <circle cx="60" cy="50" r="38" fill="none" stroke="#FF2E9A" strokeWidth="1" strokeDasharray="3 5" opacity="0.5" />
+                <circle cx="60" cy="50" r="38" fill="none" stroke="#FF2E8B" strokeWidth="1" strokeDasharray="3 5" opacity="0.5" />
               </svg>
             </PropCard>
           </div>

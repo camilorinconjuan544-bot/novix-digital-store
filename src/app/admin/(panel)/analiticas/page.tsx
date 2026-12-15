@@ -26,7 +26,7 @@ export default async function AdminAnalyticsPage() {
           { label: "Pedidos", value: String(metrics.orderCount), icon: "cart" as const },
           { label: "Conversión", value: `${metrics.conversion.toFixed(2)}%`, icon: "chart" as const },
         ].map((item) => (
-          <div key={item.label} className="border border-line bg-[#0A0810] p-4">
+          <div key={item.label} className="border border-line bg-surface p-4">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-bone/35">{item.label}</p>
               <Icon name={item.icon} size={14} className="text-bone/20" />
@@ -36,7 +36,7 @@ export default async function AdminAnalyticsPage() {
         ))}
       </div>
 
-      <section className="border border-line bg-[#0A0810] p-5">
+      <section className="border border-line bg-surface p-5">
         <h2 className="mb-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-bone/50">
           Ingresos diarios
         </h2>
@@ -63,7 +63,7 @@ export default async function AdminAnalyticsPage() {
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="border border-line bg-[#0A0810] p-5">
+        <section className="border border-line bg-surface p-5">
           <h2 className="mb-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-bone/50">
             Productos más vendidos
           </h2>
@@ -86,7 +86,7 @@ export default async function AdminAnalyticsPage() {
           )}
         </section>
 
-        <section className="border border-line bg-[#0A0810] p-5">
+        <section className="border border-line bg-surface p-5">
           <h2 className="mb-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-bone/50">
             Productos más consultados
           </h2>
@@ -105,7 +105,7 @@ export default async function AdminAnalyticsPage() {
         </section>
       </div>
 
-      <section className="border border-line bg-[#0A0810] p-5">
+      <section className="border border-line bg-surface p-5">
         <h2 className="mb-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-bone/50">
           Pedidos por estado
         </h2>

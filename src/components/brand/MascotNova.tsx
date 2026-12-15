@@ -60,25 +60,25 @@ export function MascotNova({
         <radialGradient id="nvx-bg" cx="50%" cy="36%" r="74%">
           <stop offset="0" stopColor="#2E1049" />
           <stop offset="0.55" stopColor="#120A1E" />
-          <stop offset="1" stopColor="#08080B" />
+          <stop offset="1" stopColor="#06060A" />
         </radialGradient>
         <radialGradient id="nvx-halo" cx="50%" cy="42%" r="58%">
           <stop offset="0" stopColor="#A020F0" stopOpacity="0.4" />
           <stop offset="0.55" stopColor="#5B0E86" stopOpacity="0.15" />
-          <stop offset="1" stopColor="#08080B" stopOpacity="0" />
+          <stop offset="1" stopColor="#06060A" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="nvx-ring" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF2E9A" />
-          <stop offset="0.5" stopColor="#00D9FF" />
-          <stop offset="1" stopColor="#B7FF00" />
+          <stop offset="0" stopColor="#FF2E8B" />
+          <stop offset="0.5" stopColor="#00E5FF" />
+          <stop offset="1" stopColor="#D8FF3E" />
         </linearGradient>
         <linearGradient id="nvx-holo" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#00D9FF" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#FF2E9A" stopOpacity="0" />
+          <stop offset="0" stopColor="#00E5FF" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#FF2E8B" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="nvx-beam1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#00D9FF" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#00D9FF" stopOpacity="0" />
+          <stop offset="0" stopColor="#00E5FF" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#00E5FF" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="nvx-beam2" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#A020F0" stopOpacity="0.5" />
@@ -125,8 +125,8 @@ export function MascotNova({
         </linearGradient>
         <radialGradient id="nvx-iris" cx="42%" cy="38%" r="62%">
           <stop offset="0" stopColor="#F5FFB0" />
-          <stop offset="0.32" stopColor="#B7FF00" />
-          <stop offset="0.68" stopColor="#00D9FF" />
+          <stop offset="0.32" stopColor="#D8FF3E" />
+          <stop offset="0.68" stopColor="#00E5FF" />
           <stop offset="1" stopColor="#7A1FC0" />
         </radialGradient>
         <linearGradient id="nvx-tail" x1="0" y1="0" x2="1" y2="1">
@@ -141,7 +141,7 @@ export function MascotNova({
         </linearGradient>
         <linearGradient id="nvx-nose" x1="0" y1="0" x2="0.5" y2="1">
           <stop offset="0" stopColor="#3A3348" />
-          <stop offset="1" stopColor="#0A0810" />
+          <stop offset="1" stopColor="#0B0B12" />
         </linearGradient>
         <linearGradient id="nvx-ear-left" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#C86BFF" />
@@ -160,8 +160,8 @@ export function MascotNova({
           <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="nvx-vignette" cx="50%" cy="45%" r="70%">
-          <stop offset="0.55" stopColor="#08080B" stopOpacity="0" />
-          <stop offset="1" stopColor="#08080B" stopOpacity="0.62" />
+          <stop offset="0.55" stopColor="#06060A" stopOpacity="0" />
+          <stop offset="1" stopColor="#06060A" stopOpacity="0.62" />
         </radialGradient>
         <pattern id="nvx-fur-tex" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
           <path d="M0 10L5 5M5 10L10 5" stroke="#FFFFFF" strokeWidth="0.6" opacity="0.05" />
@@ -190,9 +190,9 @@ export function MascotNova({
           {/* fondo / escenario */}
           <rect x="0" y="0" width="460" height="600" fill="url(#nvx-bg)" />
       <circle cx="230" cy="280" r="210" fill="none" stroke="url(#nvx-ring)" strokeWidth="2" opacity="0.5" />
-      <circle cx="230" cy="280" r="180" fill="none" stroke="#00D9FF" strokeWidth="1" opacity="0.2" strokeDasharray="4 10" />
+      <circle cx="230" cy="280" r="180" fill="none" stroke="#00E5FF" strokeWidth="1" opacity="0.2" strokeDasharray="4 10" />
       <ellipse cx="230" cy="320" rx="220" ry="200" fill="url(#nvx-halo)" />
-      <g opacity="0.22" fill="#120A1E" stroke="#00D9FF" strokeWidth="0.8">
+      <g opacity="0.22" fill="#120A1E" stroke="#00E5FF" strokeWidth="0.8">
         <rect x="18" y="310" width="34" height="210" />
         <rect x="56" y="348" width="26" height="172" />
         <rect x="86" y="286" width="40" height="234" />
@@ -200,7 +200,7 @@ export function MascotNova({
         <rect x="374" y="354" width="28" height="166" />
         <rect x="406" y="296" width="36" height="224" />
       </g>
-      <g fill="#00D9FF" opacity="0.22">
+      <g fill="#00E5FF" opacity="0.22">
         <rect x="26" y="326" width="4" height="6" /><rect x="36" y="326" width="4" height="6" />
         <rect x="26" y="344" width="4" height="6" /><rect x="36" y="344" width="4" height="6" />
         <rect x="94" y="302" width="4" height="6" /><rect x="106" y="302" width="4" height="6" />
@@ -214,16 +214,16 @@ export function MascotNova({
         <path d="M110 0L170 600H120Z" fill="url(#nvx-beam1)" />
         <path d="M330 0L290 600H350Z" fill="url(#nvx-beam2)" />
       </g>
-      <g opacity="0.35" stroke="#00D9FF" strokeWidth="1">
+      <g opacity="0.35" stroke="#00E5FF" strokeWidth="1">
         <path d="M0 520H460M0 540H460M0 560H460M0 580H460M0 600H460" />
         <path d="M40 520L0 600M100 520L70 600M160 520L140 600M220 520L210 600M280 520L290 600M340 520L360 600M400 520L430 600M460 520L470 600" />
       </g>
       <text x="230" y="566" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="90" fill="#FFFFFF" opacity="0.03" letterSpacing="8">NØVIX</text>
-      <text x="430" y="300" transform="rotate(90 430 300)" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="40" fill="#FF2E9A" opacity="0.06" letterSpacing="6">NØVIX</text>
-      <ellipse cx="230" cy="574" rx="104" ry="12" fill="#00D9FF" opacity="0.12" filter="url(#nvx-soft)" />
-      <ellipse cx="230" cy="574" rx="62" ry="6" fill="#FF2E9A" opacity="0.15" filter="url(#nvx-soft)" />
-      <ellipse cx="230" cy="548" rx="92" ry="16" fill="#FF2E9A" opacity="0.1" filter="url(#nvx-soft)" />
-      <ellipse cx="230" cy="500" rx="170" ry="70" fill="#FF2E9A" opacity="0.05" filter="url(#nvx-soft)" />
+      <text x="430" y="300" transform="rotate(90 430 300)" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="40" fill="#FF2E8B" opacity="0.06" letterSpacing="6">NØVIX</text>
+      <ellipse cx="230" cy="574" rx="104" ry="12" fill="#00E5FF" opacity="0.12" filter="url(#nvx-soft)" />
+      <ellipse cx="230" cy="574" rx="62" ry="6" fill="#FF2E8B" opacity="0.15" filter="url(#nvx-soft)" />
+      <ellipse cx="230" cy="548" rx="92" ry="16" fill="#FF2E8B" opacity="0.1" filter="url(#nvx-soft)" />
+      <ellipse cx="230" cy="500" rx="170" ry="70" fill="#FF2E8B" opacity="0.05" filter="url(#nvx-soft)" />
       <g fill="#F5F3EE">
         <circle cx="60" cy="120" r="1.5" opacity="0.5" />
         <circle cx="400" cy="170" r="2" opacity="0.4" />
@@ -245,7 +245,7 @@ export function MascotNova({
           animate={reduced ? undefined : { rotate: [-3.5, 3.5, -3.5] }}
           transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <path d="M190 452C110 440 60 370 70 300C78 245 108 220 134 218" fill="none" stroke="#08080B" strokeWidth="70" strokeLinecap="round" opacity="0.7" />
+          <path d="M190 452C110 440 60 370 70 300C78 245 108 220 134 218" fill="none" stroke="#06060A" strokeWidth="70" strokeLinecap="round" opacity="0.7" />
           <path d="M190 452C110 440 60 370 70 300C78 245 108 220 134 218" fill="none" stroke="url(#nvx-tail)" strokeWidth="64" strokeLinecap="round" />
           <path d="M190 452C110 440 60 370 70 300C78 245 108 220 134 218" fill="none" stroke="#0B0810" strokeWidth="30" strokeLinecap="round" opacity="0.25" />
           <path d="M184 446C116 434 70 366 80 302C88 254 112 228 132 224" fill="none" stroke="#A98CC8" strokeWidth="10" strokeLinecap="round" opacity="0.22" />
@@ -256,9 +256,9 @@ export function MascotNova({
           <path d="M134 218C120 190 92 188 80 204C90 232 116 240 134 218Z" fill="url(#nvx-cream)" stroke="#4B4059" strokeWidth="2" />
           <path d="M134 218C120 190 92 188 80 204C90 232 116 240 134 218Z" fill="none" stroke="#A020F0" strokeWidth="2" opacity="0.15" />
           <path d="M122 212C110 198 96 196 88 206" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.35" />
-          <circle cx="134" cy="218" r="18" fill="#FF2E9A" opacity="0.18" filter="url(#nvx-soft)" />
-          <path d="M146 206C156 200 166 202 172 210" fill="none" stroke="#00D9FF" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
-          <path d="M150 198C162 190 176 192 184 202" fill="none" stroke="#FF2E9A" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+          <circle cx="134" cy="218" r="18" fill="#FF2E8B" opacity="0.18" filter="url(#nvx-soft)" />
+          <path d="M146 206C156 200 166 202 172 210" fill="none" stroke="#00E5FF" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+          <path d="M150 198C162 190 176 192 184 202" fill="none" stroke="#FF2E8B" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
           <path d="M90 414C84 384 86 354 98 330" fill="none" stroke="#A98CC8" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
           <path d="M74 352C72 330 78 310 88 296" fill="none" stroke="#A98CC8" strokeWidth="2" strokeLinecap="round" opacity="0.3" />
           <path d="M120 430C112 404 110 378 118 354" fill="none" stroke="#A98CC8" strokeWidth="2" strokeLinecap="round" opacity="0.3" />
@@ -270,13 +270,13 @@ export function MascotNova({
         {/* piernas / cargo pants */}
         <path d="M188 436C184 468 180 500 178 530L176 558H210L212 530C214 500 216 468 220 436Z" fill="url(#nvx-pants)" stroke="#4B4059" strokeWidth="2.5" />
         <path d="M188 436C184 468 180 500 178 530L176 558H210L212 530C214 500 216 468 220 436Z" fill="url(#nvx-fur-tex)" opacity="0.4" />
-        <path d="M184 470H218M182 500H214" stroke="#B7FF00" strokeWidth="1.5" opacity="0.4" />
+        <path d="M184 470H218M182 500H214" stroke="#D8FF3E" strokeWidth="1.5" opacity="0.4" />
         <path d="M186 500H202V522H186Z" fill="#0D0A13" stroke="#4B4059" strokeWidth="1.5" />
         <path d="M198 470L204 500" stroke="#B9B3C6" strokeWidth="1.5" strokeDasharray="2 3" opacity="0.5" />
 
         <path d="M240 436C244 468 250 500 256 530L262 558H296L290 530C284 500 276 468 272 436Z" fill="url(#nvx-pants)" stroke="#4B4059" strokeWidth="2.5" />
         <path d="M240 436C244 468 250 500 256 530L262 558H296L290 530C284 500 276 468 272 436Z" fill="url(#nvx-fur-tex)" opacity="0.4" />
-        <path d="M242 470H276M246 500H280" stroke="#B7FF00" strokeWidth="1.5" opacity="0.4" />
+        <path d="M242 470H276M246 500H280" stroke="#D8FF3E" strokeWidth="1.5" opacity="0.4" />
         <path d="M258 500H274V522H258Z" fill="#0D0A13" stroke="#4B4059" strokeWidth="1.5" />
         <path d="M262 470L256 500" stroke="#B9B3C6" strokeWidth="1.5" strokeDasharray="2 3" opacity="0.5" />
 
@@ -286,12 +286,12 @@ export function MascotNova({
 
         {/* tenis */}
         <path d="M168 552C168 544 178 540 190 544L216 554C222 557 222 566 214 568H174C168 568 166 560 168 552Z" fill="url(#nvx-sneaker)" stroke="#4B4059" strokeWidth="2.5" />
-        <path d="M170 560H218" stroke="#B7FF00" strokeWidth="3" opacity="0.8" />
+        <path d="M170 560H218" stroke="#D8FF3E" strokeWidth="3" opacity="0.8" />
         <path d="M180 548L184 558M190 546L194 558M200 548L204 558" stroke="#4B4059" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M168 552C168 544 178 540 190 544" fill="none" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.4" />
 
         <path d="M246 552C246 544 256 540 268 544L294 554C300 557 300 566 292 568H252C246 568 244 560 246 552Z" fill="url(#nvx-sneaker)" stroke="#4B4059" strokeWidth="2.5" />
-        <path d="M248 560H296" stroke="#B7FF00" strokeWidth="3" opacity="0.8" />
+        <path d="M248 560H296" stroke="#D8FF3E" strokeWidth="3" opacity="0.8" />
         <path d="M258 548L262 558M268 546L272 558M278 548L282 558" stroke="#4B4059" strokeWidth="1.5" strokeLinecap="round" />
         <path d="M246 552C246 544 256 540 268 544" fill="none" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.4" />
         <path d="M190 544L216 554" stroke="#4B4059" strokeWidth="2" />
@@ -302,8 +302,8 @@ export function MascotNova({
         {/* chaqueta varsity */}
         <path d="M150 280C150 260 175 250 230 250C285 250 310 260 310 280L295 430C288 445 265 452 230 452C195 452 172 445 165 430Z" fill="url(#nvx-jacket)" stroke="#4B4059" strokeWidth="2.5" />
         <path d="M150 280C150 260 175 250 230 250C285 250 310 260 310 280L295 430C288 445 265 452 230 452C195 452 172 445 165 430Z" fill="url(#nvx-fur-tex)" opacity="0.5" />
-        <path d="M150 280C150 260 175 250 230 250L216 276C196 282 180 292 174 308L165 430C158 410 154 350 150 280Z" fill="#08080B" opacity="0.3" />
-        <path d="M310 280C310 260 285 250 230 250L244 276C264 282 280 292 286 308L295 430C302 410 306 350 310 280Z" fill="#08080B" opacity="0.22" />
+        <path d="M150 280C150 260 175 250 230 250L216 276C196 282 180 292 174 308L165 430C158 410 154 350 150 280Z" fill="#06060A" opacity="0.3" />
+        <path d="M310 280C310 260 285 250 230 250L244 276C264 282 280 292 286 308L295 430C302 410 306 350 310 280Z" fill="#06060A" opacity="0.22" />
         <ellipse cx="230" cy="330" rx="62" ry="80" fill="url(#nvx-chest-light)" opacity="0.3" />
 
         <NovaJacketFolds />
@@ -322,15 +322,15 @@ export function MascotNova({
 
         {/* bolso cruzado */}
         <g>
-          <path d="M300 272L186 424" stroke="#08080B" strokeWidth="16" strokeLinecap="round" opacity="0.6" />
+          <path d="M300 272L186 424" stroke="#06060A" strokeWidth="16" strokeLinecap="round" opacity="0.6" />
           <path d="M300 272L186 424" stroke="#2A2138" strokeWidth="12" strokeLinecap="round" />
-          <path d="M300 272L186 424" stroke="#FF2E9A" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
+          <path d="M300 272L186 424" stroke="#FF2E8B" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
           <path d="M296 268L190 420" stroke="#B9B3C6" strokeWidth="1" strokeDasharray="3 4" opacity="0.35" />
           <path d="M188 420L184 430" stroke="#B9B3C6" strokeWidth="2" opacity="0.6" />
           <path d="M300 272L306 282" stroke="#B9B3C6" strokeWidth="2" opacity="0.6" />
           <path d="M158 414H222L216 468C215 474 210 478 204 478H174C168 478 163 474 162 468Z" fill="#1E1828" stroke="#4B4059" strokeWidth="2.5" />
           <path d="M158 414H222L218 444H162Z" fill="#2A2138" stroke="#4B4059" strokeWidth="2" />
-          <path d="M158 414H222L218 444H162Z" fill="none" stroke="#FF2E9A" strokeWidth="1.5" opacity="0.5" />
+          <path d="M158 414H222L218 444H162Z" fill="none" stroke="#FF2E8B" strokeWidth="1.5" opacity="0.5" />
           <path d="M162 418H218" stroke="#FFFFFF" strokeWidth="2" opacity="0.1" />
           <path d="M162 448H218M162 460H216" stroke="#B9B3C6" strokeWidth="1" strokeDasharray="3 3" opacity="0.35" />
           <path d="M160 452H178V472H160Z" fill="#0D0A13" stroke="#4B4059" strokeWidth="1.5" />
@@ -338,11 +338,11 @@ export function MascotNova({
           <rect x="184" y="440" width="14" height="10" rx="2" fill="url(#nvx-metal)" />
           <path d="M188 445H194" stroke="#0D0A13" strokeWidth="1.5" />
           <g transform="translate(200 458)">
-            <circle r="9" fill="#0D0A13" stroke="#FF2E9A" strokeWidth="2.5" />
-            <path d="M-5 5L5 -5" stroke="#FF2E9A" strokeWidth="2.5" strokeLinecap="round" />
+            <circle r="9" fill="#0D0A13" stroke="#FF2E8B" strokeWidth="2.5" />
+            <path d="M-5 5L5 -5" stroke="#FF2E8B" strokeWidth="2.5" strokeLinecap="round" />
           </g>
-          <path d="M222 414L216 468" stroke="#FF2E9A" strokeWidth="1.5" opacity="0.4" />
-          <ellipse cx="190" cy="480" rx="34" ry="8" fill="#08080B" opacity="0.35" filter="url(#nvx-soft)" />
+          <path d="M222 414L216 468" stroke="#FF2E8B" strokeWidth="1.5" opacity="0.4" />
+          <ellipse cx="190" cy="480" rx="34" ry="8" fill="#06060A" opacity="0.35" filter="url(#nvx-soft)" />
         </g>
 
         {/* bajo acanalado */}
@@ -364,23 +364,23 @@ export function MascotNova({
         {/* cadena */}
         <path d="M200 272C210 292 220 300 230 300C240 300 250 292 260 272" fill="none" stroke="#B9B3C6" strokeWidth="2" strokeDasharray="2 3" opacity="0.7" />
         <g transform="translate(230 310)">
-          <circle r="8" fill="#0D0A13" stroke="#B7FF00" strokeWidth="2" />
-          <path d="M-4 4L4 -4" stroke="#B7FF00" strokeWidth="2" strokeLinecap="round" />
+          <circle r="8" fill="#0D0A13" stroke="#D8FF3E" strokeWidth="2" />
+          <path d="M-4 4L4 -4" stroke="#D8FF3E" strokeWidth="2" strokeLinecap="round" />
         </g>
 
         {back && (
           <g>
             <path d="M150 280C150 260 175 250 230 250C285 250 310 260 310 280L295 430C288 445 265 452 230 452C195 452 172 445 165 430Z" fill="url(#nvx-jacket)" stroke="#4B4059" strokeWidth="2.5" />
             <path d="M150 280C150 260 175 250 230 250C285 250 310 260 310 280L295 430C288 445 265 452 230 452C195 452 172 445 165 430Z" fill="url(#nvx-fur-tex)" opacity="0.5" />
-            <path d="M150 280C150 260 175 250 230 250L216 276C196 282 180 292 174 308L165 430C158 410 154 350 150 280Z" fill="#08080B" opacity="0.3" />
-            <path d="M310 280C310 260 285 250 230 250L244 276C264 282 280 292 286 308L295 430C302 410 306 350 310 280Z" fill="#08080B" opacity="0.22" />
+            <path d="M150 280C150 260 175 250 230 250L216 276C196 282 180 292 174 308L165 430C158 410 154 350 150 280Z" fill="#06060A" opacity="0.3" />
+            <path d="M310 280C310 260 285 250 230 250L244 276C264 282 280 292 286 308L295 430C302 410 306 350 310 280Z" fill="#06060A" opacity="0.22" />
             <path d="M172 270C192 254 210 248 230 248C250 248 268 254 288 270L276 298C260 284 246 278 230 278C214 278 200 284 184 298Z" fill="#1E1A28" stroke="#332C40" strokeWidth="1.5" />
             <g transform="translate(230 350)">
-              <circle r="34" fill="none" stroke="#FF2E9A" strokeWidth="4" opacity="0.85" />
-              <path d="M-24 24L24 -24" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" />
-              <circle r="42" fill="none" stroke="#FF2E9A" strokeWidth="1" strokeDasharray="3 6" opacity="0.5" />
+              <circle r="34" fill="none" stroke="#FF2E8B" strokeWidth="4" opacity="0.85" />
+              <path d="M-24 24L24 -24" stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" />
+              <circle r="42" fill="none" stroke="#FF2E8B" strokeWidth="1" strokeDasharray="3 6" opacity="0.5" />
             </g>
-            <text x="230" y="414" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="16" fill="#B7FF00" opacity="0.7" letterSpacing="4">NØVIX</text>
+            <text x="230" y="414" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="16" fill="#D8FF3E" opacity="0.7" letterSpacing="4">NØVIX</text>
           </g>
         )}
 
@@ -407,17 +407,17 @@ export function MascotNova({
           <path d="M158 288C130 280 108 258 100 232C96 218 108 208 120 214C136 222 148 246 162 274L174 296Z" fill="url(#nvx-sleeve)" stroke="#4B4059" strokeWidth="2.5" />
           <path d="M154 280C132 268 116 248 110 228" fill="none" stroke="#4B4059" strokeWidth="1.5" opacity="0.4" />
           <rect x="94" y="238" width="32" height="20" rx="8" fill="#F5F3EE" stroke="#4B4059" strokeWidth="2" transform="rotate(-35 110 248)" />
-          <path d="M98 246L126 236M100 252L128 242" stroke="#B7FF00" strokeWidth="2" opacity="0.7" />
+          <path d="M98 246L126 236M100 252L128 242" stroke="#D8FF3E" strokeWidth="2" opacity="0.7" />
           <ellipse cx="104" cy="218" rx="16" ry="14" fill="url(#nvx-cream)" stroke="#4B4059" strokeWidth="2" transform="rotate(-15 104 218)" />
           <path d="M84 196L104 156L124 196Z" fill="url(#nvx-holo)" opacity="0.3" />
-          <path d="M104 156L104 192" stroke="#00D9FF" strokeWidth="1" strokeDasharray="2 3" opacity="0.5" />
-          <circle cx="104" cy="156" r="9" fill="none" stroke="#FF2E9A" strokeWidth="2" opacity="0.8" filter="url(#nvx-glow)" />
-          <path d="M100 151L110 156L100 161Z" fill="#FF2E9A" />
-          <rect x="82" y="188" width="44" height="36" rx="9" fill="#0D0A13" stroke="#00D9FF" strokeWidth="2" filter="url(#nvx-glow)" />
-          {pose !== "404" && <path d="M96 198V214L112 206Z" fill="#FF2E9A" />}
-          <rect x="86" y="192" width="36" height="28" rx="6" fill="none" stroke="#00D9FF" strokeWidth="1" opacity="0.4" />
-          <circle cx="104" cy="206" r="18" fill="none" stroke="#FF2E9A" strokeWidth="1.5" opacity="0.45" />
-          <circle cx="104" cy="206" r="24" fill="none" stroke="#00D9FF" strokeWidth="1" strokeDasharray="2 4" opacity="0.35" />
+          <path d="M104 156L104 192" stroke="#00E5FF" strokeWidth="1" strokeDasharray="2 3" opacity="0.5" />
+          <circle cx="104" cy="156" r="9" fill="none" stroke="#FF2E8B" strokeWidth="2" opacity="0.8" filter="url(#nvx-glow)" />
+          <path d="M100 151L110 156L100 161Z" fill="#FF2E8B" />
+          <rect x="82" y="188" width="44" height="36" rx="9" fill="#0D0A13" stroke="#00E5FF" strokeWidth="2" filter="url(#nvx-glow)" />
+          {pose !== "404" && <path d="M96 198V214L112 206Z" fill="#FF2E8B" />}
+          <rect x="86" y="192" width="36" height="28" rx="6" fill="none" stroke="#00E5FF" strokeWidth="1" opacity="0.4" />
+          <circle cx="104" cy="206" r="18" fill="none" stroke="#FF2E8B" strokeWidth="1.5" opacity="0.45" />
+          <circle cx="104" cy="206" r="24" fill="none" stroke="#00E5FF" strokeWidth="1" strokeDasharray="2 4" opacity="0.35" />
           <path d="M88 220C92 224 96 224 100 220M106 222C110 224 114 222 116 218" fill="none" stroke="#4B4059" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
         </motion.g>
 
@@ -427,8 +427,8 @@ export function MascotNova({
             animate={reduced ? undefined : { rotate: 360 }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
           >
-            <circle cx="104" cy="206" r="30" fill="none" stroke="#B7FF00" strokeWidth="2.5" strokeDasharray="10 14" opacity="0.8" />
-            <circle cx="104" cy="206" r="36" fill="none" stroke="#FF2E9A" strokeWidth="1.5" strokeDasharray="3 8" opacity="0.5" />
+            <circle cx="104" cy="206" r="30" fill="none" stroke="#D8FF3E" strokeWidth="2.5" strokeDasharray="10 14" opacity="0.8" />
+            <circle cx="104" cy="206" r="36" fill="none" stroke="#FF2E8B" strokeWidth="1.5" strokeDasharray="3 8" opacity="0.5" />
           </motion.g>
         )}
 
@@ -451,24 +451,24 @@ export function MascotNova({
           <path d="M302 288C320 312 326 350 318 384C314 402 300 410 290 402C280 394 280 376 286 354L294 296Z" fill="url(#nvx-sleeve)" stroke="#4B4059" strokeWidth="2.5" />
           <path d="M306 302C318 330 322 358 316 382" fill="none" stroke="#4B4059" strokeWidth="1.5" opacity="0.4" />
           <rect x="282" y="392" width="28" height="20" rx="8" fill="#F5F3EE" stroke="#4B4059" strokeWidth="2" />
-          <path d="M286 400L306 396" stroke="#B7FF00" strokeWidth="2" opacity="0.7" />
+          <path d="M286 400L306 396" stroke="#D8FF3E" strokeWidth="2" opacity="0.7" />
         </motion.g>
 
         {pose === "support" && (
           <g>
-            <path d="M230 296L274 312V356C274 384 252 400 230 408C208 400 186 384 186 356V312Z" fill="#0D0A13" stroke="#00D9FF" strokeWidth="2.5" opacity="0.92" />
-            <path d="M230 296L274 312V356C274 384 252 400 230 408C208 400 186 384 186 356V312Z" fill="none" stroke="#FF2E9A" strokeWidth="1" opacity="0.5" />
-            <circle cx="230" cy="348" r="18" fill="none" stroke="#FF2E9A" strokeWidth="2.5" />
-            <path d="M218 360L242 336" stroke="#00D9FF" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M200 320H214M246 320H260" stroke="#B7FF00" strokeWidth="2" opacity="0.6" />
+            <path d="M230 296L274 312V356C274 384 252 400 230 408C208 400 186 384 186 356V312Z" fill="#0D0A13" stroke="#00E5FF" strokeWidth="2.5" opacity="0.92" />
+            <path d="M230 296L274 312V356C274 384 252 400 230 408C208 400 186 384 186 356V312Z" fill="none" stroke="#FF2E8B" strokeWidth="1" opacity="0.5" />
+            <circle cx="230" cy="348" r="18" fill="none" stroke="#FF2E8B" strokeWidth="2.5" />
+            <path d="M218 360L242 336" stroke="#00E5FF" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M200 320H214M246 320H260" stroke="#D8FF3E" strokeWidth="2" opacity="0.6" />
           </g>
         )}
 
         {pose === "point" && (
           <g>
-            <path d="M318 258L344 240" stroke="#B7FF00" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
-            <path d="M338 238L346 236L342 244Z" fill="#B7FF00" opacity="0.9" />
-            <circle cx="350" cy="232" r="10" fill="none" stroke="#FF2E9A" strokeWidth="2" opacity="0.6" />
+            <path d="M318 258L344 240" stroke="#D8FF3E" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
+            <path d="M338 238L346 236L342 244Z" fill="#D8FF3E" opacity="0.9" />
+            <circle cx="350" cy="232" r="10" fill="none" stroke="#FF2E8B" strokeWidth="2" opacity="0.6" />
           </g>
         )}
 
@@ -478,41 +478,41 @@ export function MascotNova({
               animate={reduced ? undefined : { y: [-4, 4, -4] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <text x="330" y="160" fontFamily="Anton, sans-serif" fontSize="46" fill="#B7FF00" opacity="0.9">?</text>
-              <text x="330" y="160" fontFamily="Anton, sans-serif" fontSize="46" fill="none" stroke="#00D9FF" strokeWidth="1" opacity="0.5">?</text>
+              <text x="330" y="160" fontFamily="Anton, sans-serif" fontSize="46" fill="#D8FF3E" opacity="0.9">?</text>
+              <text x="330" y="160" fontFamily="Anton, sans-serif" fontSize="46" fill="none" stroke="#00E5FF" strokeWidth="1" opacity="0.5">?</text>
             </motion.g>
-            <text x="104" y="212" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="16" fill="#B7FF00">?</text>
-            <path d="M86 232H126" stroke="#FF2E9A" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
-            <path d="M90 238H122" stroke="#B7FF00" strokeWidth="1.5" strokeDasharray="2 4" opacity="0.5" />
+            <text x="104" y="212" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="16" fill="#D8FF3E">?</text>
+            <path d="M86 232H126" stroke="#FF2E8B" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
+            <path d="M90 238H122" stroke="#D8FF3E" strokeWidth="1.5" strokeDasharray="2 4" opacity="0.5" />
           </g>
         )}
 
         {pose === "promo" && (
           <g>
-            <text x="336" y="300" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="12" fill="#FF2E9A" letterSpacing="3">PROMO</text>
+            <text x="336" y="300" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="12" fill="#FF2E8B" letterSpacing="3">PROMO</text>
             <g transform="translate(336 330)">
-              <path d="M-26 -10H26L20 54H-20Z" fill="#0D0A13" stroke="#FF2E9A" strokeWidth="2.5" />
-              <path d="M-14 -10C-14 -26 14 -26 14 -10" fill="none" stroke="#B7FF00" strokeWidth="2.5" />
-              <text x="0" y="26" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="20" fill="#B7FF00">-20%</text>
-              <path d="M-18 40H18" stroke="#00D9FF" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.6" />
+              <path d="M-26 -10H26L20 54H-20Z" fill="#0D0A13" stroke="#FF2E8B" strokeWidth="2.5" />
+              <path d="M-14 -10C-14 -26 14 -26 14 -10" fill="none" stroke="#D8FF3E" strokeWidth="2.5" />
+              <text x="0" y="26" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="20" fill="#D8FF3E">-20%</text>
+              <path d="M-18 40H18" stroke="#00E5FF" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.6" />
             </g>
             <motion.g
               animate={reduced ? undefined : { scale: [0.9, 1.1, 0.9], opacity: [0.6, 1, 0.6] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
               style={{ transformBox: "fill-box", transformOrigin: "center" }}
             >
-              <path d="M300 250L306 264L320 266L310 276L312 290L300 283L288 290L290 276L280 266L294 264Z" fill="#B7FF00" opacity="0.9" />
+              <path d="M300 250L306 264L320 266L310 276L312 290L300 283L288 290L290 276L280 266L294 264Z" fill="#D8FF3E" opacity="0.9" />
             </motion.g>
           </g>
         )}
 
         {/* luces de borde */}
-        <path d="M310 280C310 260 285 250 230 250" fill="none" stroke="#00D9FF" strokeWidth="2.5" opacity="0.5" />
-        <path d="M150 280C150 260 175 250 230 250" fill="none" stroke="#FF2E9A" strokeWidth="2.5" opacity="0.45" />
-        <path d="M295 430C302 410 306 350 310 280" fill="none" stroke="#00D9FF" strokeWidth="2" opacity="0.4" />
-        <path d="M272 436C276 468 284 500 290 530" fill="none" stroke="#00D9FF" strokeWidth="2" opacity="0.35" />
+        <path d="M310 280C310 260 285 250 230 250" fill="none" stroke="#00E5FF" strokeWidth="2.5" opacity="0.5" />
+        <path d="M150 280C150 260 175 250 230 250" fill="none" stroke="#FF2E8B" strokeWidth="2.5" opacity="0.45" />
+        <path d="M295 430C302 410 306 350 310 280" fill="none" stroke="#00E5FF" strokeWidth="2" opacity="0.4" />
+        <path d="M272 436C276 468 284 500 290 530" fill="none" stroke="#00E5FF" strokeWidth="2" opacity="0.35" />
         <path d="M176 558L178 530C180 500 184 468 188 436" fill="none" stroke="#A020F0" strokeWidth="2" opacity="0.35" />
-        <path d="M290 440C296 480 298 520 296 552" fill="none" stroke="#00D9FF" strokeWidth="2.5" opacity="0.4" />
+        <path d="M290 440C296 480 298 520 296 552" fill="none" stroke="#00E5FF" strokeWidth="2.5" opacity="0.4" />
         <path d="M168 278C180 264 200 256 220 254" fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity="0.08" />
         <path d="M158 292C168 272 188 258 214 252" fill="none" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" opacity="0.07" />
         <path d="M190 450C186 480 182 510 180 540" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity="0.06" />
@@ -533,24 +533,24 @@ export function MascotNova({
 
         {/* audífonos al cuello */}
         <path d="M162 260C162 240 190 230 230 230C270 230 298 240 298 260" fill="none" stroke="#221D2C" strokeWidth="11" strokeLinecap="round" />
-        <path d="M162 260C162 240 190 230 230 230C270 230 298 240 298 260" fill="none" stroke="#00D9FF" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+        <path d="M162 260C162 240 190 230 230 230C270 230 298 240 298 260" fill="none" stroke="#00E5FF" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
         <rect x="148" y="262" width="28" height="48" rx="13" fill="#1B1722" stroke="url(#nvx-metal)" strokeWidth="2.5" />
         <rect x="284" y="262" width="28" height="48" rx="13" fill="#1B1722" stroke="url(#nvx-metal)" strokeWidth="2.5" />
         <ellipse cx="162" cy="286" rx="5" ry="13" fill="#A020F0" opacity="0.7" />
-        <ellipse cx="298" cy="286" rx="5" ry="13" fill="#00D9FF" opacity="0.7" />
+        <ellipse cx="298" cy="286" rx="5" ry="13" fill="#00E5FF" opacity="0.7" />
         <g transform="translate(298 298)">
-          <circle r="7" fill="#0D0A13" stroke="#B7FF00" strokeWidth="2" />
-          <path d="M-4 4L4 -4" stroke="#B7FF00" strokeWidth="2" strokeLinecap="round" />
+          <circle r="7" fill="#0D0A13" stroke="#D8FF3E" strokeWidth="2" />
+          <path d="M-4 4L4 -4" stroke="#D8FF3E" strokeWidth="2" strokeLinecap="round" />
         </g>
 
         {/* sombras suaves */}
-        <ellipse cx="230" cy="262" rx="64" ry="18" fill="#08080B" opacity="0.55" filter="url(#nvx-soft)" />
-        <ellipse cx="158" cy="330" rx="30" ry="50" fill="#08080B" opacity="0.3" filter="url(#nvx-soft)" />
-        <ellipse cx="302" cy="330" rx="30" ry="50" fill="#08080B" opacity="0.3" filter="url(#nvx-soft)" />
-        <ellipse cx="230" cy="450" rx="60" ry="14" fill="#08080B" opacity="0.4" filter="url(#nvx-soft)" />
-        <path d="M150 280C150 330 158 400 170 440L190 436C178 390 172 330 172 282Z" fill="#08080B" opacity="0.28" filter="url(#nvx-soft)" />
-        <path d="M310 280C310 330 302 400 290 440L270 436C282 390 288 330 288 282Z" fill="#08080B" opacity="0.24" filter="url(#nvx-soft)" />
-        <path d="M180 450C178 490 176 520 176 548L210 548C210 520 212 490 214 450Z" fill="#08080B" opacity="0.2" filter="url(#nvx-soft)" />
+        <ellipse cx="230" cy="262" rx="64" ry="18" fill="#06060A" opacity="0.55" filter="url(#nvx-soft)" />
+        <ellipse cx="158" cy="330" rx="30" ry="50" fill="#06060A" opacity="0.3" filter="url(#nvx-soft)" />
+        <ellipse cx="302" cy="330" rx="30" ry="50" fill="#06060A" opacity="0.3" filter="url(#nvx-soft)" />
+        <ellipse cx="230" cy="450" rx="60" ry="14" fill="#06060A" opacity="0.4" filter="url(#nvx-soft)" />
+        <path d="M150 280C150 330 158 400 170 440L190 436C178 390 172 330 172 282Z" fill="#06060A" opacity="0.28" filter="url(#nvx-soft)" />
+        <path d="M310 280C310 330 302 400 290 440L270 436C282 390 288 330 288 282Z" fill="#06060A" opacity="0.24" filter="url(#nvx-soft)" />
+        <path d="M180 450C178 490 176 520 176 548L210 548C210 520 212 490 214 450Z" fill="#06060A" opacity="0.2" filter="url(#nvx-soft)" />
 
         {/* cabeza */}
         <motion.g
@@ -570,11 +570,11 @@ export function MascotNova({
           <path d="M160 120L152 138L172 132Z" fill="url(#nvx-fur)" stroke="#4B4059" strokeWidth="1.5" />
           <path d="M300 120L308 138L288 132Z" fill="url(#nvx-fur)" stroke="#4B4059" strokeWidth="1.5" />
           <path d="M160 120L130 20L210 70" fill="none" stroke="#A020F0" strokeWidth="2" opacity="0.55" />
-          <path d="M300 120L330 20L250 70" fill="none" stroke="#00D9FF" strokeWidth="2" opacity="0.55" />
+          <path d="M300 120L330 20L250 70" fill="none" stroke="#00E5FF" strokeWidth="2" opacity="0.55" />
           <path d="M162 96C158 84 156 72 156 62" fill="none" stroke="#C86BFF" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
           <path d="M298 96C302 84 304 72 304 62" fill="none" stroke="#6BEAFF" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
-          <circle cx="154" cy="132" r="4" fill="none" stroke="#FF2E9A" strokeWidth="2" opacity="0.85" />
-          <path d="M136 74L144 80L134 88Z" fill="#08080B" />
+          <circle cx="154" cy="132" r="4" fill="none" stroke="#FF2E8B" strokeWidth="2" opacity="0.85" />
+          <path d="M136 74L144 80L134 88Z" fill="#06060A" />
 
           {/* mejillas */}
           <path d="M150 172L112 186L130 198L118 208L148 204Z" fill="url(#nvx-fur2)" stroke="#4B4059" strokeWidth="2" />
@@ -586,10 +586,10 @@ export function MascotNova({
           <path d="M150 150C150 90 185 60 230 60C275 60 310 90 310 150C310 190 292 220 262 238L230 254L198 238C168 220 150 190 150 150Z" fill="url(#nvx-fur)" stroke="#4B4059" strokeWidth="2.5" />
           <path d="M150 150C150 90 185 60 230 60C275 60 310 90 310 150C310 190 292 220 262 238L230 254L198 238C168 220 150 190 150 150Z" fill="url(#nvx-forehead)" />
           <path d="M150 150C150 90 185 60 230 60C275 60 310 90 310 150C310 190 292 220 262 238L230 254L198 238C168 220 150 190 150 150Z" fill="url(#nvx-fur-tex)" opacity="0.7" />
-          <path d="M150 150C150 90 185 60 230 60L216 84C192 92 174 112 168 138C162 166 168 194 184 216L198 238C168 220 150 190 150 150Z" fill="#08080B" opacity="0.28" />
-          <path d="M292 90C304 112 310 130 310 150C310 190 292 220 262 238" fill="none" stroke="#00D9FF" strokeWidth="2.5" opacity="0.45" />
+          <path d="M150 150C150 90 185 60 230 60L216 84C192 92 174 112 168 138C162 166 168 194 184 216L198 238C168 220 150 190 150 150Z" fill="#06060A" opacity="0.28" />
+          <path d="M292 90C304 112 310 130 310 150C310 190 292 220 262 238" fill="none" stroke="#00E5FF" strokeWidth="2.5" opacity="0.45" />
           <path d="M156 140C148 170 158 200 178 222" fill="none" stroke="#A020F0" strokeWidth="2.5" opacity="0.4" />
-          <path d="M150 150C150 90 185 60 230 60" fill="none" stroke="#FF2E9A" strokeWidth="2.5" opacity="0.45" />
+          <path d="M150 150C150 90 185 60 230 60" fill="none" stroke="#FF2E8B" strokeWidth="2.5" opacity="0.45" />
           <path d="M180 96C198 74 262 74 280 96C262 84 198 84 180 96Z" fill="#FFFFFF" opacity="0.1" />
 
           {/* mechón */}
@@ -625,7 +625,7 @@ export function MascotNova({
           <path d="M180 180C195 165 265 165 280 180C280 210 258 230 230 240C202 230 180 210 180 180Z" fill="url(#nvx-fur-tex)" opacity="0.3" />
           <path d="M224 168C226 184 226 194 228 202" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.35" />
           <path d="M234 172C236 184 237 194 237 202" stroke="#C9B8D8" strokeWidth="2" strokeLinecap="round" opacity="0.3" />
-          <path d="M200 226C214 238 246 238 260 226C252 242 242 250 230 252C218 250 208 242 200 226Z" fill="#08080B" opacity="0.2" />
+          <path d="M200 226C214 238 246 238 260 226C252 242 242 250 230 252C218 250 208 242 200 226Z" fill="#06060A" opacity="0.2" />
           <path d="M164 194C156 200 150 206 146 214" fill="none" stroke="#8A6FB0" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
           <path d="M296 194C304 200 310 206 314 214" fill="none" stroke="#8A6FB0" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
           <g fill="#8A6FB0" opacity="0.5">
@@ -638,25 +638,25 @@ export function MascotNova({
           </g>
 
           {/* nariz */}
-          <path d="M222 202C222 198 238 198 238 202C238 208 231 213 230 213C229 213 222 208 222 202Z" fill="url(#nvx-nose)" stroke="#08080B" strokeWidth="1" />
+          <path d="M222 202C222 198 238 198 238 202C238 208 231 213 230 213C229 213 222 208 222 202Z" fill="url(#nvx-nose)" stroke="#06060A" strokeWidth="1" />
           <ellipse cx="226" cy="201" rx="3.2" ry="1.8" fill="#FFFFFF" opacity="0.55" />
-          <ellipse cx="225" cy="205" rx="1.4" ry="0.9" fill="#08080B" opacity="0.7" />
-          <ellipse cx="235" cy="205" rx="1.4" ry="0.9" fill="#08080B" opacity="0.7" />
+          <ellipse cx="225" cy="205" rx="1.4" ry="0.9" fill="#06060A" opacity="0.7" />
+          <ellipse cx="235" cy="205" rx="1.4" ry="0.9" fill="#06060A" opacity="0.7" />
 
           {/* boca */}
           {expression === "neutral" ? (
             <path d="M214 224H246" fill="none" stroke="#4B4059" strokeWidth="2.5" strokeLinecap="round" />
           ) : expression === "surprised" ? (
-            <ellipse cx="230" cy="225" rx="8" ry="10" fill="#08080B" stroke="#4B4059" strokeWidth="2" />
+            <ellipse cx="230" cy="225" rx="8" ry="10" fill="#06060A" stroke="#4B4059" strokeWidth="2" />
           ) : expression === "thinking" ? (
             <path d="M214 226C222 230 238 230 246 226" fill="none" stroke="#4B4059" strokeWidth="2.5" strokeLinecap="round" />
           ) : expression === "celebrate" ? (
             <>
-              <path d="M212 220C218 238 242 238 248 220C240 229 220 229 212 220Z" fill="#08080B" stroke="#4B4059" strokeWidth="2" />
+              <path d="M212 220C218 238 242 238 248 220C240 229 220 229 212 220Z" fill="#06060A" stroke="#4B4059" strokeWidth="2" />
               <path d="M220 231C226 237 234 237 240 231" fill="none" stroke="#E86A8A" strokeWidth="2" strokeLinecap="round" />
             </>
           ) : expression === "tired" ? (
-            <path d="M218 224C222 232 238 232 242 224C238 230 222 230 218 224Z" fill="#08080B" stroke="#4B4059" strokeWidth="2" />
+            <path d="M218 224C222 232 238 232 242 224C238 230 222 230 218 224Z" fill="#06060A" stroke="#4B4059" strokeWidth="2" />
           ) : expression === "smirk" ? (
             <>
               <path d="M230 213C226 222 217 226 210 224M230 213C238 220 247 218 253 210" fill="none" stroke="#4B4059" strokeWidth="2.5" strokeLinecap="round" />
@@ -677,23 +677,23 @@ export function MascotNova({
               <path d="M184 160C192 168 208 168 216 158" fill="none" stroke="#4B4059" strokeWidth="3" strokeLinecap="round" />
             ) : (
               <g transform={expression === "surprised" ? "translate(202 159) scale(1.12) translate(-202 -159)" : undefined}>
-                <path d="M182 160C188 147 205 143 218 152C210 169 193 173 182 160Z" fill="#08080B" />
+                <path d="M182 160C188 147 205 143 218 152C210 169 193 173 182 160Z" fill="#06060A" />
                 <ellipse cx="202" cy="159" rx="14" ry="17" fill="url(#nvx-iris)" filter="url(#nvx-glow)" />
-                <g stroke="#08080B" strokeWidth="1" opacity="0.25">
+                <g stroke="#06060A" strokeWidth="1" opacity="0.25">
                   <path d="M202 147V155M194 151L198 157M210 151L206 157M192 160H200M212 160H220" />
                 </g>
-                <ellipse cx="202" cy="161" rx="6" ry="9" fill="#08080B" />
+                <ellipse cx="202" cy="161" rx="6" ry="9" fill="#06060A" />
                 <circle cx="196" cy="152" r="4.5" fill="#FFFFFF" />
                 <circle cx="207" cy="168" r="2.3" fill="#FFFFFF" opacity="0.85" />
                 <path d="M184 149C190 143 197 141 204 143" fill="none" stroke="#F5F3EE" strokeWidth="1.5" strokeLinecap="round" opacity="0.35" />
               </g>
             )}
             {/* ojo derecho: señal Ø */}
-            <path d="M242 152C255 143 272 147 278 160C267 173 250 169 242 152Z" fill="#08080B" />
-            <circle cx="260" cy="159" r="14" fill="#FF2E9A" opacity="0.15" filter="url(#nvx-soft)" />
-            <circle cx="260" cy="159" r="9" fill="none" stroke="#FF2E9A" strokeWidth="2.5" filter="url(#nvx-glow)" />
-            <path d="M254 165L266 153" stroke="#00D9FF" strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="260" cy="159" r="13" fill="none" stroke="#FF2E9A" strokeWidth="1" opacity="0.3" />
+            <path d="M242 152C255 143 272 147 278 160C267 173 250 169 242 152Z" fill="#06060A" />
+            <circle cx="260" cy="159" r="14" fill="#FF2E8B" opacity="0.15" filter="url(#nvx-soft)" />
+            <circle cx="260" cy="159" r="9" fill="none" stroke="#FF2E8B" strokeWidth="2.5" filter="url(#nvx-glow)" />
+            <path d="M254 165L266 153" stroke="#00E5FF" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="260" cy="159" r="13" fill="none" stroke="#FF2E8B" strokeWidth="1" opacity="0.3" />
             <circle cx="255" cy="153" r="2" fill="#FFFFFF" opacity="0.85" />
           </g>
 
@@ -711,32 +711,32 @@ export function MascotNova({
           {/* cejas */}
           {expression === "neutral" ? (
             <>
-              <path d="M182 140H208" fill="none" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+              <path d="M182 140H208" fill="none" stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
               <path d="M252 140H278" fill="none" stroke="#A020F0" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
             </>
           ) : expression === "tired" ? (
             <>
-              <path d="M180 146C189 142 200 144 208 150" fill="none" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+              <path d="M180 146C189 142 200 144 208 150" fill="none" stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
               <path d="M252 146C260 144 270 146 278 152" fill="none" stroke="#A020F0" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
             </>
           ) : expression === "smirk" ? (
             <>
-              <path d="M180 132C189 124 200 124 208 131" fill="none" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+              <path d="M180 132C189 124 200 124 208 131" fill="none" stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
               <path d="M252 141C260 137 270 139 278 145" fill="none" stroke="#A020F0" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
             </>
           ) : expression === "surprised" || expression === "celebrate" ? (
             <>
-              <path d="M180 132C189 124 200 124 208 131" fill="none" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+              <path d="M180 132C189 124 200 124 208 131" fill="none" stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
               <path d="M252 132C260 124 270 126 278 133" fill="none" stroke="#A020F0" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
             </>
           ) : expression === "thinking" ? (
             <>
-              <path d="M180 134C189 126 200 126 208 132" fill="none" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+              <path d="M180 134C189 126 200 126 208 132" fill="none" stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
               <path d="M252 146C260 143 270 145 278 149" fill="none" stroke="#A020F0" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
             </>
           ) : (
             <>
-              <path d="M180 138C189 129 200 129 208 136" fill="none" stroke="#00D9FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+              <path d="M180 138C189 129 200 129 208 136" fill="none" stroke="#00E5FF" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
               <path d="M252 141C260 137 270 139 278 145" fill="none" stroke="#A020F0" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
             </>
           )}
@@ -744,10 +744,10 @@ export function MascotNova({
           {/* Ø de la frente */}
           <g transform="translate(230 108)">
             <circle r="13" fill="#0D0A13" stroke="#4B4059" strokeWidth="1.5" />
-            <circle r="11" fill="none" stroke="#B7FF00" strokeWidth="3" />
-            <path d="M-7 7L7 -7" stroke="#B7FF00" strokeWidth="3" strokeLinecap="round" />
+            <circle r="11" fill="none" stroke="#D8FF3E" strokeWidth="3" />
+            <path d="M-7 7L7 -7" stroke="#D8FF3E" strokeWidth="3" strokeLinecap="round" />
             <path d="M-5 5L5 -5" stroke="#F5FFB0" strokeWidth="1" strokeLinecap="round" opacity="0.8" />
-            <circle r="11" fill="none" stroke="#B7FF00" strokeWidth="3" opacity="0.35" filter="url(#nvx-glow)" />
+            <circle r="11" fill="none" stroke="#D8FF3E" strokeWidth="3" opacity="0.35" filter="url(#nvx-glow)" />
           </g>
 
           {back && (
@@ -765,7 +765,7 @@ export function MascotNova({
               <path d="M204 62C212 42 228 34 246 40C234 48 224 56 218 70Z" fill="url(#nvx-fur2)" stroke="#4B4059" strokeWidth="1.5" />
               <path d="M230 200C238 212 238 224 230 234C222 224 222 212 230 200Z" fill="#2A2138" stroke="#4B4059" strokeWidth="1.2" />
               <path d="M156 140C148 170 158 200 178 222" fill="none" stroke="#A020F0" strokeWidth="2.5" opacity="0.3" />
-              <path d="M292 90C304 112 310 130 310 150" fill="none" stroke="#00D9FF" strokeWidth="2.5" opacity="0.3" />
+              <path d="M292 90C304 112 310 130 310 150" fill="none" stroke="#00E5FF" strokeWidth="2.5" opacity="0.3" />
             </g>
           )}
         </motion.g>
@@ -777,13 +777,13 @@ export function MascotNova({
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         opacity="0.4"
       >
-        <circle cx="70" cy="86" r="30" fill="none" stroke="#FF2E9A" strokeWidth="1.5" strokeDasharray="3 5" />
-        <circle cx="70" cy="86" r="22" fill="none" stroke="#00D9FF" strokeWidth="1" opacity="0.6" />
+        <circle cx="70" cy="86" r="30" fill="none" stroke="#FF2E8B" strokeWidth="1.5" strokeDasharray="3 5" />
+        <circle cx="70" cy="86" r="22" fill="none" stroke="#00E5FF" strokeWidth="1" opacity="0.6" />
         <g transform="translate(70 86)">
-          <circle r="10" fill="none" stroke="#FF2E9A" strokeWidth="2" />
-          <path d="M-6 6L6 -6" stroke="#FF2E9A" strokeWidth="2" strokeLinecap="round" />
+          <circle r="10" fill="none" stroke="#FF2E8B" strokeWidth="2" />
+          <path d="M-6 6L6 -6" stroke="#FF2E8B" strokeWidth="2" strokeLinecap="round" />
         </g>
-        <text x="70" y="128" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="6" letterSpacing="2" fill="#00D9FF">SIGNAL</text>
+        <text x="70" y="128" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="6" letterSpacing="2" fill="#00E5FF">SIGNAL</text>
       </motion.g>
 
       {!bare && (

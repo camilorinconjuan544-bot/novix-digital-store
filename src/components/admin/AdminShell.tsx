@@ -55,7 +55,7 @@ export function AdminShell({
 
   return (
     <div className="min-h-screen bg-void">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line bg-[#0A0810] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line bg-surface lg:flex">
         <div className="border-b border-line px-5 py-5">
           <Link href="/admin">
             <Logo variant="horizontal" />
@@ -121,7 +121,7 @@ export function AdminShell({
         </header>
 
         {open && (
-          <div className="border-b border-line bg-[#0A0810] p-3 lg:hidden">{nav}</div>
+          <div className="border-b border-line bg-surface p-3 lg:hidden">{nav}</div>
         )}
 
         <main className="px-4 py-6 lg:px-8 lg:py-8">{children}</main>

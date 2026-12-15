@@ -1,0 +1,144 @@
+@keyframes r2-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes r2-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes r2-wave {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+.cine-grain {
+  background-image: radial-gradient(rgba(245, 239, 230, 0.055) 0.6px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+.cine-beam {
+  background: linear-gradient(115deg, transparent 0 38%, rgba(212, 162, 76, 0.09) 46%, transparent 55%);
+}
+
+.cine-film {
+  background-image: repeating-linear-gradient(90deg, #080812 0 8px, #d4a24c 8px 16px);
+  opacity: 0.55;
+}
+
+.museo-grain {
+  background-image:
+    radial-gradient(rgba(237, 231, 218, 0.045) 0.6px, transparent 0.7px),
+    linear-gradient(to right, rgba(198, 161, 91, 0.045) 1px, transparent 1px);
+  background-size: 5px 5px, 96px 96px;
+}
+
+.pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.pixel-dots {
+  background-image: radial-gradient(rgba(79, 70, 229, 0.16) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.vinilo-grooves {
+  background-image: repeating-radial-gradient(circle at 50% 50%, rgba(248, 250, 252, 0.055) 0 1px, transparent 1px 7px);
+}
+
+.vinilo-spin {
+  animation: r2-spin 26s linear infinite;
+}
+
+.vinilo-float {
+  animation: r2-float 6s ease-in-out infinite;
+}
+
+.vinilo-bar {
+  transform-origin: bottom;
+  animation: r2-wave 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinilo-spin,
+  .vinilo-float,
+  .vinilo-bar {
+    animation: none;
+  }
+}
+
+@keyframes r2-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -12px, 0) scale(1.04); }
+}
+
+.aurora-grid {
+  background-image:
+    linear-gradient(to right, rgba(94, 234, 212, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.aurora-orb {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(94, 234, 212, 0.65), transparent 38%),
+    radial-gradient(circle at 70% 35%, rgba(139, 92, 246, 0.6), transparent 42%),
+    radial-gradient(circle at 50% 80%, rgba(251, 191, 36, 0.28), transparent 45%);
+  filter: blur(28px);
+  animation: r2-drift 9s ease-in-out infinite;
+}
+
+.aurora-glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(18px);
+}
+
+.solar-rays {
+  background: repeating-conic-gradient(from 0deg, rgba(255, 77, 0, 0.18) 0deg 7deg, transparent 7deg 20deg);
+}
+
+.solar-dots {
+  background-image: radial-gradient(rgba(20, 17, 13, 0.12) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.tropico-waves {
+  background-image:
+    radial-gradient(120% 70% at 50% 120%, rgba(0, 87, 255, 0.12), transparent 62%),
+    radial-gradient(80% 50% at 85% 10%, rgba(255, 183, 3, 0.18), transparent 60%);
+}
+
+.tropico-dots {
+  background-image: radial-gradient(rgba(0, 87, 255, 0.14) 1.2px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+.cromo-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.cromo-orb {
+  background:
+    radial-gradient(circle at 32% 26%, #ffffff 0 8%, transparent 9%),
+    radial-gradient(circle at 38% 32%, #f8fafc 0 14%, #cbd5e1 15% 38%, #64748b 39% 52%, #e2e8f0 53% 68%, #94a3b8 69% 100%);
+  box-shadow:
+    inset -18px -24px 40px rgba(15, 23, 42, 0.22),
+    inset 14px 18px 30px rgba(255, 255, 255, 0.65),
+    0 24px 60px rgba(124, 58, 237, 0.22);
+}
+
+.cromo-shine {
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.72) 38%, transparent 56%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb {
+    animation: none;
+  }
+}

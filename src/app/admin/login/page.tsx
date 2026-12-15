@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LoginForm } from "@/components/admin/LoginForm";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Logo } from "@/components/brand/Logo";
 import { getSession } from "@/lib/auth";
 
@@ -17,12 +17,12 @@ export default async function AdminLoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden border-r border-line bg-[#0A0810] lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_30%,rgba(160,32,240,0.28),transparent_65%)]" />
+      <div className="relative hidden overflow-hidden border-r border-line bg-surface lg:block">
+        <div className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_30%,rgba(124,58,237,0.28),transparent_65%)]" />
         <div className="relative flex h-full flex-col justify-between p-10">
           <Logo variant="full" className="w-48" />
           <div className="relative mx-auto max-w-sm">
-            <Mascot variant="support" className="w-full" />
+            <MascotSignal className="w-full" label="NØVA, mascota de NØVIX" />
           </div>
           <div>
             <p className="font-display text-3xl uppercase leading-tight text-bone">

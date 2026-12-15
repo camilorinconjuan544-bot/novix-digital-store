@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Catálogo de entretenimiento digital: streaming, música, anime y herramientas digitales.",
     start_url: "/",
     display: "standalone",
-    background_color: "#08080B",
-    theme_color: "#08080B",
+    background_color: "#E6E8EE",
+    theme_color: "#E6E8EE",
     lang: "es-CO",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { clsx } from "clsx";
 import { ProductCard } from "./ProductCard";
 import { Icon } from "@/components/ui/Icon";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { AVAILABILITY_LABEL } from "@/lib/constants";
 import type { CategoryView, ProductView } from "@/lib/types";
 
@@ -66,7 +66,7 @@ export function CatalogExplorer({
 
   return (
     <div>
-      <div className="border-y border-line bg-[#0A0810]">
+      <div className="border-y border-line bg-surface">
         <div className="container-nx flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
           <label className="relative flex w-full items-center lg:max-w-sm">
             <Icon name="search" size={16} className="absolute left-3 text-bone/35" />
@@ -130,7 +130,7 @@ export function CatalogExplorer({
                 className={clsx(
                   "chamfer-sm shrink-0 border px-4 py-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] transition",
                   active
-                    ? "border-acid bg-acid text-void"
+                    ? "border-electric bg-electric text-white"
                     : "border-line text-bone/55 hover:border-bone/40 hover:text-bone",
                 )}
                 aria-pressed={active}
@@ -155,8 +155,8 @@ export function CatalogExplorer({
         </div>
 
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center gap-5 border border-line bg-[#0A0810] px-6 py-16 text-center">
-            <Mascot variant="loading" className="h-44 opacity-80" />
+          <div className="flex flex-col items-center gap-5 border border-line bg-surface px-6 py-16 text-center">
+            <MascotSignal className="h-44 w-auto opacity-90" label="NØVA, mascota de NØVIX" />
             <div>
               <p className="font-display text-2xl uppercase text-bone">Sin resultados</p>
               <p className="mt-2 max-w-md text-sm text-bone/45">
@@ -166,7 +166,7 @@ export function CatalogExplorer({
             </div>
             <button
               onClick={reset}
-              className="chamfer-sm border border-acid/50 px-5 py-2.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-acid transition hover:bg-acid hover:text-void"
+              className="chamfer-sm border border-electric/50 px-5 py-2.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-electric transition hover:bg-electric hover:text-white"
             >
               Limpiar filtros
             </button>

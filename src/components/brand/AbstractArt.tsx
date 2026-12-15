@@ -242,7 +242,7 @@ export function AbstractArt({
           <path d="M22 0H0v22" fill="none" stroke="#F5F3EE" strokeOpacity="0.06" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="280" height="220" fill="#0A0810" />
+      <rect width="280" height="220" fill="#F8F9FB" />
       <rect width="280" height="220" fill={`url(#${id}-grid)`} />
       <rect width="280" height="220" fill={`url(#${id}-glow)`} />
       <g opacity={dense ? 0.9 : 1}>

@@ -28,7 +28,7 @@ function Stat({
     neon: "text-neon",
   };
   return (
-    <div className="border border-line bg-[#0A0810] p-4">
+    <div className="border border-line bg-surface p-4">
       <div className="flex items-start justify-between">
         <p className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-bone/35">{label}</p>
         <Icon name={icon} size={15} className="text-bone/20" />
@@ -61,7 +61,7 @@ export default async function AdminDashboardPage() {
         <div className="flex gap-2">
           <Link
             href="/admin/productos/nuevo"
-            className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-void"
+            className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone"
           >
             <Icon name="plus" size={14} />
             Nuevo producto
@@ -100,7 +100,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-        <section className="border border-line bg-[#0A0810] p-5">
+        <section className="border border-line bg-surface p-5">
           <div className="mb-5 flex items-center justify-between">
             <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
               Ingresos por día
@@ -130,7 +130,7 @@ export default async function AdminDashboardPage() {
           </div>
         </section>
 
-        <section className="border border-line bg-[#0A0810] p-5">
+        <section className="border border-line bg-surface p-5">
           <h2 className="mb-4 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
             Embudo
           </h2>
@@ -163,7 +163,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <section className="border border-line bg-[#0A0810]">
+        <section className="border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
               Más vendidos
@@ -188,7 +188,7 @@ export default async function AdminDashboardPage() {
           </ul>
         </section>
 
-        <section className="border border-line bg-[#0A0810]">
+        <section className="border border-line bg-surface">
           <div className="border-b border-line px-4 py-3">
             <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
               Más consultados
@@ -210,7 +210,7 @@ export default async function AdminDashboardPage() {
           </ul>
         </section>
 
-        <section className="border border-line bg-[#0A0810]">
+        <section className="border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/60">
               Pedidos recientes

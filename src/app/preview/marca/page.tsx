@@ -148,7 +148,7 @@ export default function MarcaPage() {
             </ul>
           </div>
           <div className="border border-line bg-surface p-5">
-            <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-[#FF2E9A]">Don’t</p>
+            <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-[#FF2E8B]">Don’t</p>
             <ul className="mt-2 space-y-1.5 text-[0.78rem] leading-relaxed text-bone/55">
               <li>No deformes ni recortes la mascota.</li>
               <li>No cambies el orden de la Ø y el slash.</li>

@@ -16,14 +16,22 @@ export default function MascotShowcasePage() {
         <Link href="/" className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[#F3EAD8]/55 transition hover:text-[#F3EAD8]">
           ← Volver a la tienda
         </Link>
-        <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-[#D9A441]">
-          NØVIX · Edición 02 · NØVA / Calavera
-        </span>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/preview/mascota/senal"
+            className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-[#35E0F0] underline decoration-[#35E0F0]/40 underline-offset-4"
+          >
+            Ver la mascota final: zorro de señal →
+          </Link>
+          <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-[#D9A441]">
+            NØVIX · Edición 02 · NØVA / Calavera
+          </span>
+        </div>
       </header>
 
       <section className="mt-12 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
         <div>
-          <p className="font-mono text-[0.58rem] uppercase tracking-[0.26em] text-[#4DD8E8]">La mascota, otra vez</p>
+          <p className="font-mono text-[0.58rem] uppercase tracking-[0.26em] text-[#35E0F0]">La mascota, otra vez</p>
           <h1 className="ed-serif mt-4 max-w-4xl text-[clamp(3.4rem,8vw,7.5rem)] font-black leading-[0.82] tracking-[-0.06em]">
             NØVA dejó de ser<br />
             <span className="bg-gradient-to-r from-[#E8C27A] via-[#F6E3B4] to-[#C08A2E] bg-clip-text text-transparent">
@@ -46,7 +54,7 @@ export default function MascotShowcasePage() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(36,64,216,0.35),transparent_55%)]" />
           <div className="relative z-10">
             <DialLogo markClassName="h-9 w-9" wordmarkClassName="text-[1.2rem] text-[#F3EAD8]" />
-            <p className="mt-8 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-[#4DD8E8]">
+            <p className="mt-8 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-[#35E0F0]">
               NØVA / Calavera · Edición 02
             </p>
             <h2 className="ed-serif mt-3 text-[clamp(2.4rem,4.6vw,4.6rem)] font-black leading-[0.86] tracking-[-0.05em] text-[#F3EAD8]">
@@ -92,7 +100,7 @@ export default function MascotShowcasePage() {
         <div className="border border-[#D9A441]/20 bg-[#12100E] p-5">
           <p className="font-mono text-[0.5rem] uppercase tracking-[0.18em] text-[#D9A441]">Sticker</p>
           <div className="mt-5 flex justify-center">
-            <div className="relative h-48 w-48 overflow-hidden rounded-full border-2 border-[#F2C14E] bg-[#070707] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <div className="relative h-48 w-48 overflow-hidden rounded-full border-2 border-[#FFB020] bg-[#070707] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
               <MascotNovaPremium viewBox="150 70 340 340" className="h-full w-full" label="Sticker de NØVA" />
             </div>
           </div>

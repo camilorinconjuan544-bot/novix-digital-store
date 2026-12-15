@@ -22,12 +22,12 @@ export function MascotNovaPremium({
           <stop offset="1" stopColor="#070707" />
         </radialGradient>
         <radialGradient id="mnp-cyan" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#4DD8E8" stopOpacity="0.38" />
-          <stop offset="1" stopColor="#4DD8E8" stopOpacity="0" />
+          <stop offset="0" stopColor="#35E0F0" stopOpacity="0.38" />
+          <stop offset="1" stopColor="#35E0F0" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="mnp-cobalt" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#2440D8" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#2440D8" stopOpacity="0" />
+          <stop offset="0" stopColor="#1F3BE8" stopOpacity="0.4" />
+          <stop offset="1" stopColor="#1F3BE8" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="mnp-bone" x1="0" y1="0" x2="0.7" y2="1">
           <stop offset="0" stopColor="#FBF4E4" />
@@ -55,7 +55,7 @@ export function MascotNovaPremium({
         </linearGradient>
         <linearGradient id="mnp-cyan-grad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#A8F7FF" />
-          <stop offset="0.45" stopColor="#4DD8E8" />
+          <stop offset="0.45" stopColor="#35E0F0" />
           <stop offset="1" stopColor="#0A6E8A" />
         </linearGradient>
         <linearGradient id="mnp-lens" x1="0" y1="0" x2="1" y2="1">
@@ -74,7 +74,7 @@ export function MascotNovaPremium({
           <path d="M0 8L8 0" stroke="#0B0A09" strokeWidth="1.2" opacity="0.35" />
         </pattern>
         <pattern id="mnp-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M32 0H0V32" fill="none" stroke="#4DD8E8" strokeWidth="0.6" opacity="0.12" />
+          <path d="M32 0H0V32" fill="none" stroke="#35E0F0" strokeWidth="0.6" opacity="0.12" />
         </pattern>
         <filter id="mnp-glow" x="-60%" y="-60%" width="220%" height="220%">
           <feGaussianBlur stdDeviation="10" result="b" />
@@ -104,16 +104,16 @@ export function MascotNovaPremium({
         <rect x="0" y="0" width="640" height="800" fill="url(#mnp-grid)" />
         <circle cx="360" cy="330" r="270" fill="url(#mnp-cobalt)" filter="url(#mnp-soft)" />
         <circle cx="470" cy="300" r="210" fill="url(#mnp-cyan)" filter="url(#mnp-soft)" />
-        <circle cx="360" cy="330" r="262" fill="none" stroke="#4DD8E8" strokeOpacity="0.16" strokeWidth="1.5" />
+        <circle cx="360" cy="330" r="262" fill="none" stroke="#35E0F0" strokeOpacity="0.16" strokeWidth="1.5" />
         <circle cx="360" cy="330" r="226" fill="none" stroke="#D9A441" strokeOpacity="0.18" strokeWidth="1" strokeDasharray="2 8" />
         <rect x="0" y="0" width="640" height="800" fill="url(#mnp-halftone)" opacity="0.7" />
 
-        <g opacity="0.5" stroke="#4DD8E8" strokeWidth="1">
+        <g opacity="0.5" stroke="#35E0F0" strokeWidth="1">
           <path d="M0 640H640M0 664H640M0 688H640M0 712H640" />
           <path d="M40 620L0 800M120 620L90 800M200 620L180 800M280 620L270 800M360 620L360 800M440 620L450 800M520 620L540 800M600 620L630 800" />
         </g>
 
-        <text x="46" y="58" fontFamily="var(--font-mono), monospace" fontSize="11" fill="#4DD8E8" letterSpacing="4">SEÑAL HUMANA · COLOMBIA</text>
+        <text x="46" y="58" fontFamily="var(--font-mono), monospace" fontSize="11" fill="#35E0F0" letterSpacing="4">SEÑAL HUMANA · COLOMBIA</text>
         <text x="594" y="58" textAnchor="end" fontFamily="var(--font-mono), monospace" fontSize="10" fill="#D9A441" letterSpacing="3">EDICIÓN 02 / NØVA</text>
 
         {/* MANE / FUR */}
@@ -134,7 +134,7 @@ export function MascotNovaPremium({
           <path
             d="M452 210C486 264 494 344 466 402C440 454 392 482 334 486"
             fill="none"
-            stroke="#4DD8E8"
+            stroke="#35E0F0"
             strokeWidth="3"
             opacity="0.5"
           />
@@ -190,7 +190,7 @@ export function MascotNovaPremium({
             <path
               d={`M${cx - r * 0.45} ${cy + r * 0.15}C${cx - r * 0.15} ${cy - r * 0.45} ${cx + r * 0.45} ${cy - r * 0.2} ${cx + r * 0.25} ${cy + r * 0.35}`}
               fill="none"
-              stroke="#4DD8E8"
+              stroke="#35E0F0"
               strokeWidth="1.2"
               opacity="0.22"
             />
@@ -222,14 +222,14 @@ export function MascotNovaPremium({
         {/* EYE SOCKETS */}
         <ellipse cx="282" cy="286" rx="38" ry="34" fill="#0B0A09" />
         <ellipse cx="358" cy="286" rx="38" ry="34" fill="#0B0A09" />
-        <ellipse cx="282" cy="286" rx="22" ry="20" fill="#4DD8E8" opacity="0.3" filter="url(#mnp-glow)" />
-        <ellipse cx="358" cy="286" rx="22" ry="20" fill="#4DD8E8" opacity="0.3" filter="url(#mnp-glow)" />
-        <circle cx="282" cy="286" r="5" fill="#F2C14E" />
-        <circle cx="358" cy="286" r="5" fill="#F2C14E" />
+        <ellipse cx="282" cy="286" rx="22" ry="20" fill="#35E0F0" opacity="0.3" filter="url(#mnp-glow)" />
+        <ellipse cx="358" cy="286" rx="22" ry="20" fill="#35E0F0" opacity="0.3" filter="url(#mnp-glow)" />
+        <circle cx="282" cy="286" r="5" fill="#FFB020" />
+        <circle cx="358" cy="286" r="5" fill="#FFB020" />
 
         {/* SUNGLASSES */}
-        <ellipse cx="282" cy="282" rx="42" ry="36" fill="#2440D8" stroke="#0B0A09" strokeWidth="4" />
-        <ellipse cx="358" cy="282" rx="42" ry="36" fill="#2440D8" stroke="#0B0A09" strokeWidth="4" />
+        <ellipse cx="282" cy="282" rx="42" ry="36" fill="#1F3BE8" stroke="#0B0A09" strokeWidth="4" />
+        <ellipse cx="358" cy="282" rx="42" ry="36" fill="#1F3BE8" stroke="#0B0A09" strokeWidth="4" />
         <ellipse cx="282" cy="282" rx="34" ry="28" fill="url(#mnp-lens)" />
         <ellipse cx="358" cy="282" rx="34" ry="28" fill="url(#mnp-lens)" />
         <path d="M316 274H324" stroke="#D9A441" strokeWidth="7" strokeLinecap="round" />
@@ -262,10 +262,10 @@ export function MascotNovaPremium({
 
         {/* COAT */}
         <path d="M80 548C140 508 220 492 320 492C420 492 500 508 560 548L590 800H50Z" fill="url(#mnp-coat)" stroke="#070707" strokeWidth="4" />
-        <path d="M80 548C140 508 220 492 320 492C420 492 500 508 560 548" fill="none" stroke="#4DD8E8" strokeWidth="2" opacity="0.35" />
+        <path d="M80 548C140 508 220 492 320 492C420 492 500 508 560 548" fill="none" stroke="#35E0F0" strokeWidth="2" opacity="0.35" />
         <path d="M214 510L320 620L426 510L392 492H248Z" fill="url(#mnp-shirt)" stroke="#0B0A09" strokeWidth="3" />
         {[0, 1, 2].map((index) => (
-          <path key={`stripe-${index}`} d={`M252 ${522 + index * 28}L320 ${590 + index * 20}L388 ${522 + index * 28}`} fill="none" stroke="#2440D8" strokeWidth="4" opacity="0.7" />
+          <path key={`stripe-${index}`} d={`M252 ${522 + index * 28}L320 ${590 + index * 20}L388 ${522 + index * 28}`} fill="none" stroke="#1F3BE8" strokeWidth="4" opacity="0.7" />
         ))}
         <path d="M214 510L150 560L240 660L300 600Z" fill="url(#mnp-coat-light)" stroke="#0B0A09" strokeWidth="3" />
         <path d="M426 510L490 560L400 660L340 600Z" fill="url(#mnp-coat-light)" stroke="#0B0A09" strokeWidth="3" />
@@ -273,7 +273,7 @@ export function MascotNovaPremium({
         <path d="M390 492L426 510L340 620L320 600Z" fill="#0B0C0E" stroke="#0B0A09" strokeWidth="3" />
         <path d="M320 600V760" stroke="url(#mnp-gold)" strokeWidth="4" />
         <path d="M320 600L300 620L320 760L340 620Z" fill="none" stroke="#0B0A09" strokeWidth="2" opacity="0.6" />
-        <path d="M152 570C190 620 210 690 206 780" fill="none" stroke="#4DD8E8" strokeWidth="1.5" opacity="0.2" />
+        <path d="M152 570C190 620 210 690 206 780" fill="none" stroke="#35E0F0" strokeWidth="1.5" opacity="0.2" />
         <path d="M488 570C450 620 430 690 434 780" fill="none" stroke="#C8552F" strokeWidth="1.5" opacity="0.2" />
         <path d="M100 580C120 650 120 720 110 790" fill="none" stroke="#0B0A09" strokeWidth="2" opacity="0.35" />
         <path d="M540 580C520 650 520 720 530 790" fill="none" stroke="#0B0A09" strokeWidth="2" opacity="0.35" />
@@ -289,13 +289,13 @@ export function MascotNovaPremium({
         <path d="M400 580H480V640H400Z" fill="none" stroke="#0B0A09" strokeWidth="2" opacity="0.35" />
         <text x="440" y="610" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="7" fill="#D9A441" opacity="0.7">NØVIX</text>
         {[0, 1, 2, 3, 4].map((index) => (
-          <path key={`pin-${index}`} d={`M${120 + index * 18} 600L${100 + index * 18} 800`} stroke="#4DD8E8" strokeWidth="1" opacity="0.12" />
+          <path key={`pin-${index}`} d={`M${120 + index * 18} 600L${100 + index * 18} 800`} stroke="#35E0F0" strokeWidth="1" opacity="0.12" />
         ))}
         <path d="M100 620C180 640 220 700 220 800M540 620C460 640 420 700 420 800" fill="none" stroke="#0B0A09" strokeWidth="2" opacity="0.3" />
 
         <path d="M238 492C260 480 290 476 320 476C350 476 380 480 402 492L420 520L320 560L220 520Z" fill="#0B0C0E" stroke="#D9A441" strokeWidth="2" />
         <path d="M288 500L320 540L352 500L338 492L320 510L302 492Z" fill="#F3EAD8" stroke="#0B0A09" strokeWidth="2" />
-        <path d="M320 520L308 540L320 600L332 540Z" fill="#2440D8" stroke="#0B0A09" strokeWidth="2" />
+        <path d="M320 520L308 540L320 600L332 540Z" fill="#1F3BE8" stroke="#0B0A09" strokeWidth="2" />
         <path d="M160 680H480V706H160Z" fill="#0B0A09" stroke="#D9A441" strokeWidth="2" />
         <rect x="300" y="674" width="40" height="38" fill="none" stroke="url(#mnp-gold)" strokeWidth="4" />
         <path d="M180 640H260V670H180Z" fill="none" stroke="#0B0A09" strokeWidth="2" opacity="0.45" />
@@ -303,26 +303,26 @@ export function MascotNovaPremium({
         <path d="M196 626L212 640L196 654L180 640Z" fill="#C8552F" stroke="#0B0A09" strokeWidth="1.5" />
         <rect x="380" y="580" width="70" height="24" fill="#F3EAD8" stroke="#0B0A09" strokeWidth="2" />
         <text x="415" y="596" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="8" fill="#0B0A09" letterSpacing="1">NØVIX</text>
-        <path d="M160 720C220 730 280 730 320 720C360 730 420 730 480 720" fill="none" stroke="#4DD8E8" strokeWidth="1.5" opacity="0.2" />
-        <path d="M160 760C220 770 280 770 320 760C360 770 420 770 480 760" fill="none" stroke="#4DD8E8" strokeWidth="1.5" opacity="0.15" />
+        <path d="M160 720C220 730 280 730 320 720C360 730 420 730 480 720" fill="none" stroke="#35E0F0" strokeWidth="1.5" opacity="0.2" />
+        <path d="M160 760C220 770 280 770 320 760C360 770 420 770 480 760" fill="none" stroke="#35E0F0" strokeWidth="1.5" opacity="0.15" />
         {/* CHAIN */}
         <path d="M246 500C270 570 300 610 320 620C340 610 370 570 394 500" fill="none" stroke="url(#mnp-gold)" strokeWidth="6" strokeLinecap="round" />
         <circle cx="320" cy="628" r="17" fill="#0B0A09" stroke="url(#mnp-gold)" strokeWidth="5" />
         <path d="M320 616V640" stroke="url(#mnp-gold)" strokeWidth="4" />
-        <circle cx="320" cy="628" r="7" fill="none" stroke="#F2C14E" strokeWidth="2" />
+        <circle cx="320" cy="628" r="7" fill="none" stroke="#FFB020" strokeWidth="2" />
 
         {/* HEADPHONES */}
         <path d="M190 492C190 452 250 426 320 426C390 426 450 452 450 492" fill="none" stroke="#0B0A09" strokeWidth="18" />
-        <path d="M190 492C190 452 250 426 320 426C390 426 450 452 450 492" fill="none" stroke="#2440D8" strokeWidth="10" />
-        <path d="M190 492C190 452 250 426 320 426C390 426 450 452 450 492" fill="none" stroke="#4DD8E8" strokeWidth="3" opacity="0.7" />
+        <path d="M190 492C190 452 250 426 320 426C390 426 450 452 450 492" fill="none" stroke="#1F3BE8" strokeWidth="10" />
+        <path d="M190 492C190 452 250 426 320 426C390 426 450 452 450 492" fill="none" stroke="#35E0F0" strokeWidth="3" opacity="0.7" />
         <rect x="158" y="484" width="50" height="78" rx="14" fill="#0B0A09" stroke="#D9A441" strokeWidth="3" />
         <rect x="432" y="484" width="50" height="78" rx="14" fill="#0B0A09" stroke="#D9A441" strokeWidth="3" />
-        <rect x="168" y="494" width="30" height="58" rx="8" fill="#2440D8" />
-        <rect x="442" y="494" width="30" height="58" rx="8" fill="#2440D8" />
-        <text x="183" y="530" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="7" fill="#F2C14E">NØ</text>
-        <text x="457" y="530" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="7" fill="#F2C14E">VX</text>
+        <rect x="168" y="494" width="30" height="58" rx="8" fill="#1F3BE8" />
+        <rect x="442" y="494" width="30" height="58" rx="8" fill="#1F3BE8" />
+        <text x="183" y="530" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="7" fill="#FFB020">NØ</text>
+        <text x="457" y="530" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="7" fill="#FFB020">VX</text>
         <path d="M482 560C520 590 540 630 532 680" fill="none" stroke="#0B0A09" strokeWidth="5" />
-        <path d="M482 560C520 590 540 630 532 680" fill="none" stroke="#4DD8E8" strokeWidth="1.5" opacity="0.5" />
+        <path d="M482 560C520 590 540 630 532 680" fill="none" stroke="#35E0F0" strokeWidth="1.5" opacity="0.5" />
 
         {/* HAND + CASSETTE */}
         <g>
@@ -358,10 +358,10 @@ export function MascotNovaPremium({
           <path d="M434 406L422 398L428 412Z" fill="#0B0A09" />
           <g transform="rotate(-12 490 380)">
             <rect x="440" y="346" width="100" height="64" rx="4" fill="#F3EAD8" stroke="#0B0A09" strokeWidth="3" />
-            <rect x="448" y="354" width="84" height="30" rx="2" fill="#2440D8" stroke="#0B0A09" strokeWidth="2" />
-            <circle cx="466" cy="369" r="10" fill="#0B0A09" stroke="#4DD8E8" strokeWidth="2" />
-            <circle cx="514" cy="369" r="10" fill="#0B0A09" stroke="#4DD8E8" strokeWidth="2" />
-            <path d="M466 369L514 369" stroke="#F2C14E" strokeWidth="2" />
+            <rect x="448" y="354" width="84" height="30" rx="2" fill="#1F3BE8" stroke="#0B0A09" strokeWidth="2" />
+            <circle cx="466" cy="369" r="10" fill="#0B0A09" stroke="#35E0F0" strokeWidth="2" />
+            <circle cx="514" cy="369" r="10" fill="#0B0A09" stroke="#35E0F0" strokeWidth="2" />
+            <path d="M466 369L514 369" stroke="#FFB020" strokeWidth="2" />
             <text x="490" y="401" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="8" fill="#0B0A09" letterSpacing="1">NØVIX / SIDE A</text>
             <circle cx="450" cy="356" r="2" fill="#0B0A09" />
             <circle cx="530" cy="356" r="2" fill="#0B0A09" />
@@ -376,7 +376,7 @@ export function MascotNovaPremium({
 
         <rect x="150" y="140" width="360" height="520" fill="url(#mnp-hatch)" opacity="0.22" />
         <rect x="150" y="140" width="360" height="520" fill="url(#mnp-halftone)" opacity="0.3" />
-        <path d="M470 250C500 310 500 380 470 440M440 470C450 520 440 570 420 620" stroke="#4DD8E8" strokeWidth="2" opacity="0.28" />
+        <path d="M470 250C500 310 500 380 470 440M440 470C450 520 440 570 420 620" stroke="#35E0F0" strokeWidth="2" opacity="0.28" />
         {/* FRAME / TEXT */}
         <path d="M46 690H594" stroke="url(#mnp-gold)" strokeWidth="2" />
         <text x="320" y="754" textAnchor="middle" fontFamily="var(--font-editorial), Georgia, serif" fontWeight="900" fontSize="108" fill="#F3EAD8" letterSpacing="-4">NØVIX</text>

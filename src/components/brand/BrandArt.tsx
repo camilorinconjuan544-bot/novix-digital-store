@@ -205,7 +205,7 @@ export function BrandArt({
       ) : (
         <g>
           <rect x="32" y="58" width="112" height="76" rx="6" fill={`url(#${id}-hero)`} />
-          <circle cx="88" cy="96" r="15" fill="#08080B" opacity="0.55" />
+          <circle cx="88" cy="96" r="15" fill="#06060A" opacity="0.55" />
           <path d="M84 89l12 7-12 7z" fill="#F5F3EE" />
           <rect x="154" y="58" width="114" height="35" rx="6" fill={brand.color} opacity="0.14" />
           <rect x="154" y="99" width="114" height="35" rx="6" fill={brand.color} opacity="0.1" />

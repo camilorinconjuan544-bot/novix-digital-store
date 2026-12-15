@@ -67,7 +67,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="chamfer-sm flex h-12 w-full items-center justify-center gap-2 bg-acid font-semibold uppercase tracking-[0.16em] text-void transition hover:bg-[#c8ff2e] disabled:opacity-60"
+        className="chamfer-sm flex h-12 w-full items-center justify-center gap-2 bg-acid font-semibold uppercase tracking-[0.16em] text-bone transition hover:bg-[#db2777] disabled:opacity-60"
       >
         {pending ? "Verificando…" : "Entrar al panel"}
         {!pending && <Icon name="arrowRight" size={15} />}

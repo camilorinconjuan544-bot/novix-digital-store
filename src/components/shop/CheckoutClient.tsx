@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useCart } from "@/components/shop/CartProvider";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Icon } from "@/components/ui/Icon";
 import { PAYMENT_METHODS } from "@/lib/constants";
 import { formatMoney } from "@/lib/money";
@@ -96,7 +96,7 @@ export function CheckoutClient() {
   if (items.length === 0) {
     return (
       <div className="container-nx flex flex-col items-center gap-6 py-20 text-center">
-        <Mascot variant="controller" className="h-56 opacity-90" />
+        <MascotSignal className="h-56 w-auto opacity-95" label="NØVA, mascota de NØVIX" />
         <div>
           <h1 className="display text-4xl text-bone">Tu carrito está vacío</h1>
           <p className="mt-3 max-w-md text-sm text-bone/50">
@@ -106,7 +106,7 @@ export function CheckoutClient() {
         <div className="flex flex-wrap justify-center gap-3">
           <Link
             href="/catalogo"
-            className="chamfer-sm flex h-12 items-center gap-2 bg-acid px-6 font-semibold uppercase tracking-[0.14em] text-void"
+            className="chamfer-sm flex h-12 items-center gap-2 bg-electric px-6 font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6d28d9]"
           >
             Explorar catálogo
             <Icon name="arrowRight" size={15} />
@@ -127,7 +127,7 @@ export function CheckoutClient() {
       <div className="space-y-8">
         <section>
           <div className="mb-4 flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center bg-acid font-mono text-xs font-bold text-void">
+            <span className="flex h-7 w-7 items-center justify-center bg-electric font-mono text-xs font-bold text-white">
               1
             </span>
             <h2 className="font-display text-xl uppercase tracking-wide text-bone">Tus datos</h2>
@@ -188,7 +188,7 @@ export function CheckoutClient() {
 
         <section>
           <div className="mb-4 flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center bg-acid font-mono text-xs font-bold text-void">
+            <span className="flex h-7 w-7 items-center justify-center bg-electric font-mono text-xs font-bold text-white">
               2
             </span>
             <h2 className="font-display text-xl uppercase tracking-wide text-bone">Método de pago</h2>
@@ -200,7 +200,7 @@ export function CheckoutClient() {
                 <label
                   key={method.value}
                   className={`flex cursor-pointer items-start gap-3 border p-4 transition ${
-                    active ? "border-acid bg-acid/[0.04]" : "border-line hover:border-bone/30"
+                    active ? "border-electric bg-electric/[0.06]" : "border-line hover:border-bone/30"
                   }`}
                 >
                   <input
@@ -213,10 +213,10 @@ export function CheckoutClient() {
                   />
                   <span
                     className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border ${
-                      active ? "border-acid bg-acid" : "border-bone/30"
+                      active ? "border-electric bg-electric" : "border-bone/30"
                     }`}
                   >
-                    {active && <Icon name="check" size={11} className="text-void" />}
+                    {active && <Icon name="check" size={11} className="text-white" />}
                   </span>
                   <span>
                     <span className="block text-sm font-semibold text-bone">{method.label}</span>
@@ -241,7 +241,7 @@ export function CheckoutClient() {
             type="checkbox"
             checked={accepted}
             onChange={(event) => setAccepted(event.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#B7FF00]"
+            className="mt-0.5 h-4 w-4 accent-acid"
             required
           />
           <span className="text-[0.78rem] leading-relaxed text-bone/55">
@@ -259,7 +259,7 @@ export function CheckoutClient() {
       </div>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="border border-line bg-[#0A0810]">
+        <div className="border border-line bg-surface">
           <div className="border-b border-line px-5 py-4">
             <h2 className="font-display text-lg uppercase tracking-wide text-bone">Resumen</h2>
           </div>
@@ -267,7 +267,7 @@ export function CheckoutClient() {
             {items.map((item) => (
               <li key={item.slug} className="flex items-center gap-3 px-5 py-3">
                 <div className="h-12 w-12 shrink-0 overflow-hidden border border-line">
-                  <BrandArt slug={item.slug} name={item.name} accent={item.accent} />
+                  <BrandArt slug={item.slug} name={item.name} accent={item.accent} style="caratula" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-bone">{item.name}</p>
@@ -316,7 +316,7 @@ export function CheckoutClient() {
             <button
               type="submit"
               disabled={submitting || !accepted}
-              className="chamfer-sm flex h-14 w-full items-center justify-center gap-2.5 bg-acid font-semibold uppercase tracking-[0.16em] text-void transition hover:bg-[#c8ff2e] disabled:cursor-not-allowed disabled:opacity-40"
+              className="chamfer-sm flex h-14 w-full items-center justify-center gap-2.5 bg-electric font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#6d28d9] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {submitting ? "Generando pedido…" : "Confirmar pedido"}
               {!submitting && <Icon name="arrowRight" size={16} />}

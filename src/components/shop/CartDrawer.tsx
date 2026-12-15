@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCart } from "./CartProvider";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Icon } from "@/components/ui/Icon";
 import { ButtonLink } from "@/components/ui/Button";
 import { formatMoney } from "@/lib/money";
@@ -31,7 +31,7 @@ export function CartDrawer() {
             role="dialog"
             aria-modal="true"
             aria-label="Carrito de compra"
-            className="relative flex h-full w-full flex-col border-l border-line bg-[#0A0810] sm:max-w-[460px]"
+            className="relative flex h-full w-full flex-col border-l border-line bg-surface sm:max-w-[460px]"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -56,7 +56,7 @@ export function CartDrawer() {
 
             {items.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
-                <Mascot variant="controller" className="h-52 opacity-90" />
+                <MascotSignal className="h-52 w-auto opacity-95" label="NØVA, mascota de NØVIX" />
                 <div>
                   <p className="font-display text-2xl uppercase">Carrito vacío</p>
                   <p className="mt-2 text-sm text-bone/50">
@@ -80,7 +80,7 @@ export function CartDrawer() {
                       className="surface chamfer-sm flex gap-3 p-3"
                     >
                       <div className="h-20 w-20 shrink-0 overflow-hidden">
-                        <BrandArt slug={item.slug} name={item.name} accent={item.accent} />
+                        <BrandArt slug={item.slug} name={item.name} accent={item.accent} style="caratula" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
@@ -184,7 +184,7 @@ export function CartToast() {
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            className="chamfer-sm flex items-center gap-3 border border-acid/40 bg-[#0C1108] px-4 py-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)]"
+            className="chamfer-sm flex items-center gap-3 border border-acid/40 bg-surface px-4 py-3 shadow-[0_20px_60px_-20px_rgba(10,10,10,0.35)]"
             role="status"
           >
             <Icon

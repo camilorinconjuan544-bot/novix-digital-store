@@ -9,11 +9,11 @@ const PAYMENTS = ["Bancolombia", "Nequi", "Daviplata", "WhatsApp"];
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 border-t border-line bg-[#0A0810]">
-      <div className="border-b border-line bg-neon/10">
+    <footer className="relative mt-24 border-t border-line bg-surface">
+      <div className="border-b border-line bg-electric/10">
         <Marquee
           items={["STREAMING", "MÚSICA", "ANIME", "DIGITAL", "COMBOS", "SIN LÍMITES"]}
-          className="font-display text-2xl uppercase tracking-wide text-neon md:text-3xl"
+          className="font-display text-2xl uppercase tracking-wide text-electric md:text-3xl"
           speed="slow"
         />
       </div>
@@ -25,7 +25,7 @@ export function Footer() {
             Plataforma de entretenimiento digital con atención personalizada, información
             transparente y condiciones claras.
           </p>
-          <p className="mt-5 font-mono text-[0.6rem] uppercase tracking-[0.3em] text-acid">
+          <p className="mt-5 font-mono text-[0.6rem] uppercase tracking-[0.3em] text-electric">
             {SLOGAN}
           </p>
           <div className="mt-6 flex items-center gap-2">
@@ -53,7 +53,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-bone/60 transition hover:text-acid"
+                  className="text-sm text-bone/60 transition hover:text-electric"
                 >
                   {link.label}
                 </Link>
@@ -69,7 +69,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-bone/60 transition hover:text-acid"
+                  className="text-sm text-bone/60 transition hover:text-electric"
                 >
                   {link.label}
                 </Link>
@@ -89,9 +89,9 @@ export function Footer() {
             href={whatsappLink("support")}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 border border-line px-4 py-3 transition hover:border-acid/50"
+            className="group flex items-center gap-3 border border-line px-4 py-3 transition hover:border-electric/50"
           >
-            <Icon name="whatsapp" size={18} className="text-acid" />
+            <Icon name="whatsapp" size={18} className="text-electric" />
             <span className="text-sm text-bone/80 group-hover:text-bone">WhatsApp Business</span>
             <Icon name="arrowUpRight" size={14} className="ml-auto text-bone/30" />
           </a>

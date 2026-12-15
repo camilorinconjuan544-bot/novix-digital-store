@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function CheckoutPage() {
   return (
     <>
-      <section className="border-b border-line bg-[#0A0810]">
+      <section className="border-b border-line bg-surface">
         <div className="container-nx py-10">
           <span className="eyebrow text-acid">Checkout NØVIX</span>
           <h1 className="display mt-3 text-[clamp(2.4rem,5.4vw,3.8rem)] text-bone">

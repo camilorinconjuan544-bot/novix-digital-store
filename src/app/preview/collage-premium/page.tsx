@@ -91,8 +91,8 @@ function Cta({
   external?: boolean;
 }) {
   const styles = {
-    gold: "bg-[#F2C14E] text-[#171310] hover:bg-[#E8C27A]",
-    cobalt: "bg-[#2440D8] text-white hover:bg-[#1B33B8]",
+    gold: "bg-[#FFB020] text-[#171310] hover:bg-[#E8C27A]",
+    cobalt: "bg-[#1F3BE8] text-white hover:bg-[#1B33B8]",
     paper: "border border-[#171310]/20 bg-[#F3EAD8] text-[#171310] hover:bg-white",
     ghost: "border border-[#F3EAD8]/25 text-[#F3EAD8] hover:bg-[#F3EAD8] hover:text-[#171310]",
   }[variant];
@@ -184,7 +184,7 @@ function Orbs() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <motion.div
-        className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#2440D8]/30 blur-3xl"
+        className="absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#1F3BE8]/30 blur-3xl"
         animate={reduce ? undefined : { y: [0, -20, 0], x: [0, 12, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -201,7 +201,7 @@ function Beam() {
   const reduce = useReducedMotion();
   return (
     <motion.div
-      className="pointer-events-none absolute -top-1/2 left-1/3 h-[200%] w-40 rotate-[18deg] bg-gradient-to-b from-[#F2C14E]/25 via-[#F2C14E]/5 to-transparent blur-2xl"
+      className="pointer-events-none absolute -top-1/2 left-1/3 h-[200%] w-40 rotate-[18deg] bg-gradient-to-b from-[#FFB020]/25 via-[#FFB020]/5 to-transparent blur-2xl"
       animate={reduce ? undefined : { x: ["-20%", "30%", "-20%"], opacity: [0.35, 0.75, 0.35] }}
       transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       aria-hidden="true"
@@ -367,9 +367,9 @@ function NocturnoHero() {
         <div className="mt-8 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F2C14E]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFB020]" />
               <span className="font-mono text-[0.52rem] uppercase tracking-[0.18em] text-[#D9A441]">On air · señal humana</span>
-              <Waveform className="h-4 w-16 text-[#F2C14E]" />
+              <Waveform className="h-4 w-16 text-[#FFB020]" />
             </div>
             <h3 className="ed-serif mt-4 text-[clamp(2.9rem,5.2vw,5.4rem)] font-black leading-[0.84] tracking-[-0.055em] text-[#F3EAD8]">
               Tu entretenimiento,
@@ -471,7 +471,7 @@ function CobaltoHero() {
               <h3 className="ed-serif mt-3 text-[clamp(2.5rem,4.3vw,4.5rem)] font-black leading-[0.86] tracking-[-0.055em]">
                 Tu entretenimiento,
                 <br />
-                <em className="text-[#2440D8]">con señal humana.</em>
+                <em className="text-[#1F3BE8]">con señal humana.</em>
               </h3>
               <p className="mt-4 max-w-md text-[0.88rem] leading-relaxed text-[#6E6559]">
                 Netflix, Disney+, Spotify y más. Paga por Nequi o Bancolombia y recibe los pasos por
@@ -492,7 +492,7 @@ function CobaltoHero() {
             <FloatingCover item={DISNEY} sx={sx} sy={sy} depth={22} rotate={5} delay={0.25} glow className="right-0 top-10 w-[40%]" />
             <FloatingCover item={SPOTIFY} sx={sx} sy={sy} depth={18} rotate={2} delay={0.35} className="bottom-0 left-[18%] w-[42%]" />
             <Float sx={sx} sy={sy} depth={10} rotate={-5} delay={0.3} className="right-2 top-1/2">
-              <div className="border border-[#D9A441]/60 bg-[#F2C14E] px-4 py-3 text-center font-mono text-[0.5rem] uppercase tracking-[0.14em] text-[#171310] shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+              <div className="border border-[#D9A441]/60 bg-[#FFB020] px-4 py-3 text-center font-mono text-[0.5rem] uppercase tracking-[0.14em] text-[#171310] shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
                 Plan del mes
                 <span className="mt-1 block text-[0.42rem] text-[#6E6559]">desde {formatMoney(NETFLIX.price)}</span>
               </div>
@@ -623,7 +623,7 @@ function CinemaHero() {
         <div className="mt-8 grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
           <div>
             <div className="flex items-center gap-2">
-              <Icon name="play" size={14} className="text-[#F2C14E]" />
+              <Icon name="play" size={14} className="text-[#FFB020]" />
               <span className="font-mono text-[0.52rem] uppercase tracking-[0.2em] text-[#D9A441]">Now showing</span>
             </div>
             <h3 className="ed-serif mt-4 text-[clamp(3rem,5.6vw,6rem)] font-black leading-[0.8] tracking-[-0.06em] text-[#F3EAD8]">
@@ -651,7 +651,7 @@ function CinemaHero() {
             <FloatingCover item={DISNEY} sx={sx} sy={sy} depth={24} rotate={5} delay={0.25} glow className="right-0 top-16 w-[40%]" />
             <FloatingCover item={SPOTIFY} sx={sx} sy={sy} depth={18} rotate={2} delay={0.35} glow className="bottom-0 left-[22%] w-[44%]" />
             <Float sx={sx} sy={sy} depth={10} rotate={-7} delay={0.3} className="right-2 top-0">
-              <div className="border border-[#D9A441]/50 bg-[#F2C14E] px-3 py-2 font-mono text-[0.46rem] uppercase tracking-[0.16em] text-[#171310]">
+              <div className="border border-[#D9A441]/50 bg-[#FFB020] px-3 py-2 font-mono text-[0.46rem] uppercase tracking-[0.16em] text-[#171310]">
                 En cartelera
               </div>
             </Float>
@@ -710,7 +710,7 @@ export default function PremiumCollagePage() {
               ["03", "Atelier", "#atelier"],
               ["04", "Cinema", "#cinema"],
             ].map(([number, name, href]) => (
-              <a key={name} href={href} className="border border-[#D9A441]/30 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-[#F3EAD8]/60 transition hover:bg-[#F2C14E] hover:text-[#171310]">
+              <a key={name} href={href} className="border border-[#D9A441]/30 px-2.5 py-1.5 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-[#F3EAD8]/60 transition hover:bg-[#FFB020] hover:text-[#171310]">
                 {number} · {name}
               </a>
             ))}

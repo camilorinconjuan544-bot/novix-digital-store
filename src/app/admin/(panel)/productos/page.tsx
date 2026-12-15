@@ -33,7 +33,7 @@ export default async function AdminProductsPage({
         </div>
         <Link
           href="/admin/productos/nuevo"
-          className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-void"
+          className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone"
         >
           <Icon name="plus" size={14} />
           Nuevo producto
@@ -46,7 +46,7 @@ export default async function AdminProductsPage({
         </p>
       )}
 
-      <div className="overflow-x-auto border border-line bg-[#0A0810]">
+      <div className="overflow-x-auto border border-line bg-surface">
         <table className="w-full min-w-[880px] text-left">
           <thead>
             <tr className="border-b border-line font-mono text-[0.52rem] uppercase tracking-[0.14em] text-bone/30">
@@ -64,7 +64,7 @@ export default async function AdminProductsPage({
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-14 shrink-0 overflow-hidden border border-line">
-                      <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} />
+                      <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} style="caratula" />
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm text-bone">{product.name}</p>

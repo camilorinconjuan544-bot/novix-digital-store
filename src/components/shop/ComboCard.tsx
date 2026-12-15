@@ -33,7 +33,7 @@ export function ComboCard({ combo }: { combo: ComboView }) {
 
   return (
     <article
-      className="group flex min-h-0 flex-1 flex-col border border-line bg-[#0C0A12] p-3 transition-colors duration-500 hover:border-acid/40"
+      className="group flex min-h-0 flex-1 flex-col border border-line bg-surface p-3 transition-colors duration-500 hover:border-acid/40"
       style={{ ["--accent" as string]: combo.accent }}
     >
       <h3 className="sr-only">{combo.name}</h3>
@@ -45,7 +45,7 @@ export function ComboCard({ combo }: { combo: ComboView }) {
         <button
           onClick={handleAdd}
           disabled={!combo.available}
-          className="chamfer-sm flex h-11 flex-1 items-center justify-center gap-2 bg-acid font-mono text-[0.62rem] font-bold uppercase tracking-[0.14em] text-void transition hover:bg-[#c8ff2e] disabled:cursor-not-allowed disabled:opacity-40"
+          className="chamfer-sm flex h-11 flex-1 items-center justify-center gap-2 bg-acid font-mono text-[0.62rem] font-bold uppercase tracking-[0.14em] text-bone transition hover:bg-[#db2777] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Icon name="plus" size={14} />
           {combo.available ? "Agregar combo" : "No disponible"}

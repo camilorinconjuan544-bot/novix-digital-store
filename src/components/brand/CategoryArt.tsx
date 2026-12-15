@@ -28,7 +28,7 @@ export function CategoryArt({ slug, accent }: { slug: string; accent: string }) 
         </linearGradient>
       </defs>
 
-      <rect width="260" height="190" fill="#0A0810" />
+      <rect width="260" height="190" fill="#F8F9FB" />
 
       <g transform="translate(130 95) scale(0.93) translate(-130 -95)">
         <rect x="26" y="24" width="208" height="132" rx="12" fill="#0E0C13" stroke={accent} strokeWidth="2.5" />

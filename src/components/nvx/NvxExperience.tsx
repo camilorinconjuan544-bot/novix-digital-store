@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Cover } from "@/components/editorial/Cover";
 import { DialMark } from "@/components/brand/DialLogo";
-import { MascotNovaPremium } from "@/components/brand/MascotNovaPremium";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MOCK_PRODUCTS, type MockProduct } from "@/components/preview-a/data";
 import { formatMoney } from "@/lib/money";
@@ -82,7 +82,7 @@ const FREQUENCIES: Record<string, string> = {
 function Sticker({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <span
-      className={`inline-block bg-[#F2C14E] px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-[#171310] ${className}`}
+      className={`inline-block bg-[#FFB020] px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-[#171310] ${className}`}
     >
       {children}
     </span>
@@ -92,11 +92,11 @@ function Sticker({ children, className = "" }: { children: React.ReactNode; clas
 function SignalRings() {
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-      <div className="nvx-spin-slow absolute h-[92%] w-[92%] rounded-full border border-dashed border-[#2440D8]/25" />
-      <div className="absolute h-[72%] w-[72%] rounded-full border border-[#2440D8]/20" />
-      <div className="absolute h-[52%] w-[52%] rounded-full border border-[#F2C14E]/45" />
-      <span className="absolute right-[7%] top-[16%] h-3 w-3 rounded-full bg-[#F2C14E]" />
-      <span className="absolute bottom-[16%] left-[8%] h-2 w-2 rounded-full bg-[#2440D8]" />
+      <div className="nvx-spin-slow absolute h-[92%] w-[92%] rounded-full border border-dashed border-[#1F3BE8]/25" />
+      <div className="absolute h-[72%] w-[72%] rounded-full border border-[#1F3BE8]/20" />
+      <div className="absolute h-[52%] w-[52%] rounded-full border border-[#FFB020]/45" />
+      <span className="absolute right-[7%] top-[16%] h-3 w-3 rounded-full bg-[#FFB020]" />
+      <span className="absolute bottom-[16%] left-[8%] h-2 w-2 rounded-full bg-[#1F3BE8]" />
     </div>
   );
 }
@@ -138,10 +138,10 @@ export function NvxExperience() {
               <span className="font-mono text-[0.58rem] tracking-[0.16em] text-[#C8552F]">ON AIR</span>
               <span className="h-3 w-px bg-[#171310]/20" />
               NØVIX · Señal humana · Colombia
-              <Waveform className="h-4 w-14 text-[#2440D8]" />
+              <Waveform className="h-4 w-14 text-[#1F3BE8]" />
             </div>
             <h1 className="ed-serif mt-5 max-w-2xl text-[clamp(3rem,6.2vw,5.6rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-[#171310]">
-              Tu entretenimiento, <em className="text-[#2440D8]">con señal humana.</em>
+              Tu entretenimiento, <em className="text-[#1F3BE8]">con señal humana.</em>
             </h1>
             <p className="mt-6 max-w-xl text-[1.02rem] leading-relaxed text-[#6E6559]">
               Netflix, Disney+, Spotify y más. Elige tu plan, paga por Nequi o Bancolombia y recibe
@@ -150,7 +150,7 @@ export function NvxExperience() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <a
                 href="#planes"
-                className="group inline-flex h-12 items-center gap-3 bg-[#2440D8] px-6 text-[0.88rem] font-semibold text-white transition hover:bg-[#1B33B8]"
+                className="group inline-flex h-12 items-center gap-3 bg-[#1F3BE8] px-6 text-[0.88rem] font-semibold text-white transition hover:bg-[#1B33B8]"
               >
                 Sintoniza tu plan
                 <Icon name="arrowRight" size={16} className="transition group-hover:translate-x-1" />
@@ -164,10 +164,10 @@ export function NvxExperience() {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4 text-[0.72rem] text-[#8A7F6E]">
               <span className="flex items-center gap-1.5">
-                <Icon name="check" size={13} className="text-[#2440D8]" /> Pago validado por una persona
+                <Icon name="check" size={13} className="text-[#1F3BE8]" /> Pago validado por una persona
               </span>
               <span className="flex items-center gap-1.5">
-                <Icon name="lock" size={13} className="text-[#2440D8]" /> Nunca pedimos contraseñas
+                <Icon name="lock" size={13} className="text-[#1F3BE8]" /> Nunca pedimos contraseñas
               </span>
             </div>
             <div className="mt-9 flex items-center gap-5">
@@ -198,7 +198,7 @@ export function NvxExperience() {
                   <Tape className="-top-3 left-10 z-30 w-20 -rotate-3" />
                   <Cover product={netflix} ratio="aspect-[4/3]" className="shadow-[0_28px_70px_rgba(23,20,18,0.22)]" />
                   <div className="mt-2 inline-flex items-center gap-2 bg-[#F3EAD8] px-2 py-1 text-[0.58rem] uppercase tracking-[0.14em] text-[#6E6559]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2440D8]" /> Portadas de referencia
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#1F3BE8]" /> Portadas de referencia
                   </div>
                 </motion.div>
               </motion.div>
@@ -238,7 +238,7 @@ export function NvxExperience() {
                   <Cover product={hbo} ratio="aspect-[4/3]" className="shadow-[0_16px_36px_rgba(23,20,18,0.16)]" />
                 </motion.div>
               </motion.div>
-              <div className="nvx-float absolute right-0 top-[42%] z-40 max-w-[170px] rotate-[8deg] bg-[#F2C14E] px-3 py-2 text-center text-[0.56rem] font-bold uppercase leading-tight tracking-[0.12em] text-[#171310] shadow-lg">
+              <div className="nvx-float absolute right-0 top-[42%] z-40 max-w-[170px] rotate-[8deg] bg-[#FFB020] px-3 py-2 text-center text-[0.56rem] font-bold uppercase leading-tight tracking-[0.12em] text-[#171310] shadow-lg">
                 Pago validado
                 <br />
                 por una persona
@@ -248,13 +248,10 @@ export function NvxExperience() {
                   animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <div className="h-24 w-24 overflow-hidden rounded-full border border-[#D9A441]/50 bg-[#070707] shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
-                    <MascotNovaPremium
-                      viewBox="150 70 340 340"
-                      className="h-full w-full"
-                      label="NØVA, mascota de NØVIX"
-                    />
-                  </div>
+                  <MascotSignal
+                    className="h-28 w-auto drop-shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
+                    label="NØVA, mascota de NØVIX"
+                  />
                 </motion.div>
                 <div className="mb-3 max-w-[150px] border border-[#171310]/15 bg-[#FBF4E4] px-3 py-2 text-[0.66rem] leading-snug text-[#171310] shadow-sm">
                   ¿Te ayudo a elegir?
@@ -283,12 +280,10 @@ export function NvxExperience() {
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between gap-3">
-                <div className="rotate-[-2deg] bg-[#F2C14E] px-3 py-2 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#171310]">
+                <div className="rotate-[-2deg] bg-[#FFB020] px-3 py-2 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#171310]">
                   Pago validado por una persona
                 </div>
-                <div className="h-16 w-16 overflow-hidden rounded-full border border-[#171310]/20 bg-[#070707]">
-                  <MascotNovaPremium viewBox="150 70 340 340" className="h-full w-full" label="NØVA" />
-                </div>
+                <MascotSignal className="h-24 w-auto" label="NØVA" />
               </div>
             </div>
           </div>
@@ -301,7 +296,7 @@ export function NvxExperience() {
         <div className="mx-auto grid max-w-[1200px] gap-6 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map((item) => (
             <div key={item.title} className="flex gap-3">
-              <Icon name={item.icon} size={17} className="mt-0.5 shrink-0 text-[#2440D8]" />
+              <Icon name={item.icon} size={17} className="mt-0.5 shrink-0 text-[#1F3BE8]" />
               <div>
                 <p className="text-[0.8rem] font-semibold text-[#171310]">{item.title}</p>
                 <p className="mt-0.5 text-[0.72rem] leading-relaxed text-[#6E6559]">{item.text}</p>
@@ -346,12 +341,12 @@ export function NvxExperience() {
                 {FREQUENCIES[selected.slug]} FM · {selected.duration} · {formatMoney(selected.price)}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-4">
-                <Waveform className="h-6 w-28 text-[#2440D8]" />
+                <Waveform className="h-6 w-28 text-[#1F3BE8]" />
                 <span className="nvx-hand rotate-[-2deg] text-[1.15rem] text-[#C8552F]">la señal está abierta</span>
               </div>
               <a
                 href="#ficha"
-                className="mt-4 inline-flex h-10 items-center gap-2 bg-[#2440D8] px-4 text-[0.76rem] font-semibold text-white"
+                className="mt-4 inline-flex h-10 items-center gap-2 bg-[#1F3BE8] px-4 text-[0.76rem] font-semibold text-white"
               >
                 Ver ficha <Icon name="arrowRight" size={14} />
               </a>
@@ -382,7 +377,7 @@ export function NvxExperience() {
                 />
                 <div
                   className={`relative overflow-hidden border bg-[#FBF4E4] transition ${
-                    active ? "border-[#2440D8] shadow-[0_0_0_2px_#2440D8]" : "border-[#171310]/15"
+                    active ? "border-[#1F3BE8] shadow-[0_0_0_2px_#1F3BE8]" : "border-[#171310]/15"
                   }`}
                 >
                   <Cover product={product} ratio={featured ? "aspect-[16/9]" : "aspect-[4/3]"} />
@@ -390,7 +385,7 @@ export function NvxExperience() {
                     {product.category}
                   </span>
                   {featured && (
-                    <span className="absolute right-3 top-3 rotate-3 bg-[#F2C14E] px-2 py-1 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#171310]">
+                    <span className="absolute right-3 top-3 rotate-3 bg-[#FFB020] px-2 py-1 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#171310]">
                       Destacado
                     </span>
                   )}
@@ -408,7 +403,7 @@ export function NvxExperience() {
                     <p className="text-[0.55rem] uppercase tracking-[0.12em] text-[#8A7F6E]">{product.duration}</p>
                   </div>
                 </div>
-                <span className="mt-2 inline-flex items-center gap-1 text-[0.72rem] font-semibold text-[#2440D8]">
+                <span className="mt-2 inline-flex items-center gap-1 text-[0.72rem] font-semibold text-[#1F3BE8]">
                   Ver en ficha <Icon name="arrowRight" size={12} className="transition group-hover:translate-x-1" />
                 </span>
               </motion.a>
@@ -419,7 +414,7 @@ export function NvxExperience() {
             href={whatsappLink("support")}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-[#F2C14E] p-6 text-[#171310] sm:col-span-2"
+            className="relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-[#FFB020] p-6 text-[#171310] sm:col-span-2"
           >
             <DialMark className="pointer-events-none absolute -bottom-10 -right-6 h-56 w-56 opacity-10" />
             <p className="relative font-display text-[0.68rem] uppercase tracking-[0.16em]">¿No ves tu plataforma?</p>
@@ -438,10 +433,10 @@ export function NvxExperience() {
       </section>
 
       {/* FICHA */}
-      <section id="ficha" className="scroll-mt-28 relative overflow-hidden bg-[#2440D8] text-white">
+      <section id="ficha" className="scroll-mt-28 relative overflow-hidden bg-[#1F3BE8] text-white">
         <div className="nvx-dots pointer-events-none absolute inset-0 opacity-30" />
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-white/15" />
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border border-[#F2C14E]/25" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border border-[#FFB020]/25" />
         <div className="relative mx-auto grid max-w-[1200px] gap-12 px-5 py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-24">
           <div className="relative">
             <motion.div
@@ -454,12 +449,12 @@ export function NvxExperience() {
               <Cover product={selected} ratio="aspect-[4/3]" className="shadow-[0_30px_80px_rgba(0,0,0,0.35)]" />
             </motion.div>
             <Sticker className="absolute -bottom-3 -right-2 rotate-3">Precio estimado</Sticker>
-            <Stamp className="absolute -bottom-6 left-4 rotate-[-6deg] text-[#F2C14E]">Señal verificada</Stamp>
+            <Stamp className="absolute -bottom-6 left-4 rotate-[-6deg] text-[#FFB020]">Señal verificada</Stamp>
           </div>
 
           <div>
             <div className="flex items-center gap-3 text-[0.62rem] uppercase tracking-[0.2em] text-white/50">
-              <span className="h-2 w-2 rounded-full bg-[#F2C14E]" />
+              <span className="h-2 w-2 rounded-full bg-[#FFB020]" />
               Estás viendo · {selected.category} · {FREQUENCIES[selected.slug]} FM
             </div>
             <h2 className="ed-serif mt-3 text-[clamp(2.8rem,5.4vw,4.6rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-white">
@@ -484,7 +479,7 @@ export function NvxExperience() {
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 bg-[#F2C14E] px-6 text-[0.86rem] font-semibold text-[#171310] transition hover:bg-[#D9A93A]"
+                className="inline-flex h-12 items-center gap-2 bg-[#FFB020] px-6 text-[0.86rem] font-semibold text-[#171310] transition hover:bg-[#D9A93A]"
               >
                 <Icon name="whatsapp" size={16} /> Consultar disponibilidad
               </a>
@@ -503,7 +498,7 @@ export function NvxExperience() {
                   {["Activación en tu cuenta", `${selected.duration} de servicio`, "Acompañamiento por WhatsApp"].map(
                     (item) => (
                       <li key={item} className="flex gap-2">
-                        <Icon name="check" size={14} className="mt-0.5 shrink-0 text-[#F2C14E]" /> {item}
+                        <Icon name="check" size={14} className="mt-0.5 shrink-0 text-[#FFB020]" /> {item}
                       </li>
                     ),
                   )}
@@ -515,7 +510,7 @@ export function NvxExperience() {
                   {["Confirmas el plan y el monto", "Validamos el pago y la disponibilidad", "Recibes los pasos para activar"].map(
                     (item, index) => (
                       <li key={item} className="flex gap-2">
-                        <span className="font-display shrink-0 text-[#F2C14E]">
+                        <span className="font-display shrink-0 text-[#FFB020]">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         {item}
@@ -530,7 +525,7 @@ export function NvxExperience() {
               NØVIX no está afiliado a {selected.name}. No pedimos contraseñas ni ofrecemos cuentas
               compartidas no autorizadas.
             </p>
-            <p className="nvx-hand mt-2 rotate-[-2deg] text-[1.2rem] text-[#F2C14E]">sin letra pequeña</p>
+            <p className="nvx-hand mt-2 rotate-[-2deg] text-[1.2rem] text-[#FFB020]">sin letra pequeña</p>
           </div>
         </div>
       </section>
@@ -545,7 +540,7 @@ export function NvxExperience() {
                 Tres pasos. Cero contraseñas.
               </h2>
             </div>
-            <span className="rotate-[-3deg] border border-[#2440D8]/40 px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-[#2440D8]">
+            <span className="rotate-[-3deg] border border-[#1F3BE8]/40 px-3 py-2 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-[#1F3BE8]">
               Sin letra pequeña
             </span>
           </div>
@@ -555,11 +550,11 @@ export function NvxExperience() {
           {STEPS.map((step, index) => (
             <Reveal key={step.n} delay={index * 0.08}>
               <div className="relative border-t border-[#171310]/20 pt-5">
-                <span className="absolute -top-2 left-0 h-3 w-3 rounded-full bg-[#F2C14E]" />
-                <span className="font-display text-[2.6rem] leading-none text-[#2440D8]">{step.n}</span>
+                <span className="absolute -top-2 left-0 h-3 w-3 rounded-full bg-[#FFB020]" />
+                <span className="font-display text-[2.6rem] leading-none text-[#1F3BE8]">{step.n}</span>
                 <h3 className="ed-serif mt-4 text-[1.5rem] font-semibold text-[#171310]">{step.title}</h3>
                 <p className="mt-2 text-[0.88rem] leading-relaxed text-[#6E6559]">{step.text}</p>
-                <Icon name={step.icon} size={18} className="mt-4 text-[#2440D8]" />
+                <Icon name={step.icon} size={18} className="mt-4 text-[#1F3BE8]" />
               </div>
             </Reveal>
           ))}
@@ -567,36 +562,36 @@ export function NvxExperience() {
       </section>
 
       {/* MARCA */}
-      <section id="marca" className="scroll-mt-28 relative overflow-hidden bg-[#171310] text-[#F3EAD8]">
+      <section id="marca" className="scroll-mt-28 relative overflow-hidden bg-[#1F3BE8] text-[#EFEDE8]">
         <div className="nvx-dots pointer-events-none absolute inset-0 opacity-20" />
         <div className="relative mx-auto grid max-w-[1200px] gap-12 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:py-24">
           <div className="relative">
             <div className="flex items-center gap-3">
-              <span className="nvx-blink h-2 w-2 rounded-full bg-[#F2C14E]" />
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#F2C14E]">On air</span>
-              <Waveform className="h-4 w-16 text-[#F2C14E]" />
+              <span className="nvx-blink h-2 w-2 rounded-full bg-[#FFB020]" />
+              <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#FFB020]">On air</span>
+              <Waveform className="h-4 w-16 text-[#FFB020]" />
             </div>
-            <DialMark className="mt-6 h-32 w-32" />
-            <p className="mt-4 font-display text-[0.68rem] uppercase tracking-[0.2em] text-white/35">
+            <MascotSignal
+              className="mt-6 h-[300px] w-auto sm:h-[360px]"
+              label="NØVA, mascota de NØVIX"
+            />
+            <p className="mt-4 font-display text-[0.68rem] uppercase tracking-[0.2em] text-[#EFEDE8]/50">
               La señal NØVIX
             </p>
-            <div className="mt-6 w-full max-w-[340px] border border-[#D9A441]/40 bg-[#070707] shadow-[0_30px_70px_rgba(0,0,0,0.55)]">
-              <MascotNovaPremium className="h-auto w-full" label="NØVA, mascota de NØVIX" />
-            </div>
-            <Stamp className="absolute right-0 top-8 rotate-[6deg] text-[#F2C14E]">Sin contraseñas</Stamp>
-            <span className="nvx-hand absolute bottom-16 right-2 rotate-[-6deg] text-[1.2rem] text-[#F2C14E]">
+            <Stamp className="absolute right-0 top-8 rotate-[6deg] text-[#FFB020]">Sin contraseñas</Stamp>
+            <span className="nvx-hand absolute bottom-16 right-2 rotate-[-6deg] text-[1.2rem] text-[#FFB020]">
               la mensajera
             </span>
-            <span className="absolute bottom-4 right-0 rotate-[-6deg] border border-[#F2C14E]/40 px-3 py-2 text-[0.54rem] uppercase tracking-[0.16em] text-[#F2C14E]">
+            <span className="absolute bottom-4 right-0 rotate-[-6deg] border border-[#FFB020]/40 px-3 py-2 text-[0.54rem] uppercase tracking-[0.16em] text-[#FFB020]">
               Hecho en Colombia
             </span>
           </div>
           <div>
-            <p className="text-[0.62rem] uppercase tracking-[0.2em] text-white/35">04 · Marca</p>
-            <h2 className="ed-serif mt-3 text-[clamp(2.6rem,5vw,4.2rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-white">
+            <p className="text-[0.62rem] uppercase tracking-[0.2em] text-[#EFEDE8]/50">04 · Marca</p>
+            <h2 className="ed-serif mt-3 text-[clamp(2.6rem,5vw,4.2rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-[#EFEDE8]">
               No somos un marketplace. Somos la señal.
             </h2>
-            <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-white/60">
+            <p className="mt-5 max-w-xl text-[1rem] leading-relaxed text-[#EFEDE8]/70">
               NØVIX nació para quitarle ruido a las suscripciones: un equipo pequeño, un proceso claro
               y una persona que responde. NØVA es nuestra mensajera; tú solo eliges qué ver.
             </p>
@@ -605,18 +600,18 @@ export function NvxExperience() {
                 { n: "01", title: "Sin cuentas compartidas", text: "Activamos sobre tu cuenta, con tu permiso." },
                 { n: "02", title: "Sin letra pequeña", text: "Precio, duración y condiciones antes de pagar." },
               ].map((item) => (
-                <div key={item.n} className="border-t border-white/15 pt-4">
-                  <p className="font-display text-[2rem] leading-none text-[#F2C14E]">{item.n}</p>
-                  <p className="mt-2 text-[0.9rem] font-semibold text-white">{item.title}</p>
-                  <p className="mt-1 text-[0.8rem] leading-relaxed text-white/50">{item.text}</p>
+                <div key={item.n} className="border-t border-[#EFEDE8]/25 pt-4">
+                  <p className="font-display text-[2rem] leading-none text-[#FFB020]">{item.n}</p>
+                  <p className="mt-2 text-[0.9rem] font-semibold text-[#EFEDE8]">{item.title}</p>
+                  <p className="mt-1 text-[0.8rem] leading-relaxed text-[#EFEDE8]/60">{item.text}</p>
                 </div>
               ))}
             </div>
-            <p className="ed-serif mt-8 text-[1.25rem] italic text-white/80">“La señal llega. Tú eliges qué ver.”</p>
-            <p className="mt-2 text-[0.68rem] uppercase tracking-[0.16em] text-white/30">Equipo NØVIX</p>
+            <p className="ed-serif mt-8 text-[1.25rem] italic text-[#EFEDE8]/85">“La señal llega. Tú eliges qué ver.”</p>
+            <p className="mt-2 text-[0.68rem] uppercase tracking-[0.16em] text-[#EFEDE8]/45">Equipo NØVIX</p>
             <div className="mt-8 flex items-center gap-4">
-              <RotatingBadge id="brand-badge" />
-              <p className="max-w-[160px] text-[0.62rem] uppercase leading-relaxed tracking-[0.14em] text-white/35">
+              <RotatingBadge id="brand-badge" tone="ink" />
+              <p className="max-w-[160px] text-[0.62rem] uppercase leading-relaxed tracking-[0.14em] text-[#EFEDE8]/50">
                 Edición 02 · Hecho por personas, no por una plantilla.
               </p>
             </div>
@@ -645,7 +640,7 @@ export function NvxExperience() {
                 <p className="text-[0.6rem] uppercase tracking-[0.14em] text-[#8A7F6E]">WhatsApp · NØVIX</p>
               </div>
               <div className="mt-3 space-y-2">
-                <p className="ml-auto max-w-[88%] bg-[#2440D8] px-3 py-2 text-[0.78rem] leading-snug text-white">
+                <p className="ml-auto max-w-[88%] bg-[#1F3BE8] px-3 py-2 text-[0.78rem] leading-snug text-white">
                   Hola, ya validamos tu pago. Te envío los pasos para activar Netflix.
                 </p>
                 <p className="mr-auto max-w-[88%] bg-[#EADFC9] px-3 py-2 text-[0.78rem] leading-snug text-[#171310]">
@@ -656,9 +651,9 @@ export function NvxExperience() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-4 text-[0.72rem] text-[#6E6559]">
-              <span className="flex items-center gap-1.5"><Icon name="bank" size={14} className="text-[#2440D8]" /> Bancolombia</span>
-              <span className="flex items-center gap-1.5"><Icon name="phone" size={14} className="text-[#2440D8]" /> Nequi / Daviplata</span>
-              <span className="flex items-center gap-1.5"><Icon name="whatsapp" size={14} className="text-[#2440D8]" /> WhatsApp</span>
+              <span className="flex items-center gap-1.5"><Icon name="bank" size={14} className="text-[#1F3BE8]" /> Bancolombia</span>
+              <span className="flex items-center gap-1.5"><Icon name="phone" size={14} className="text-[#1F3BE8]" /> Nequi / Daviplata</span>
+              <span className="flex items-center gap-1.5"><Icon name="whatsapp" size={14} className="text-[#1F3BE8]" /> WhatsApp</span>
             </div>
           </Reveal>
 
@@ -674,7 +669,7 @@ export function NvxExperience() {
                     <p className="text-[0.6rem] uppercase tracking-[0.16em] text-[#8A7F6E]">Pedido</p>
                     <p className="ed-mono mt-1 text-[1.2rem] font-bold text-[#171310]">NVX-8F2K</p>
                   </div>
-                  <span className="border border-[#2440D8]/30 bg-[#2440D8]/5 px-2 py-1 text-[0.56rem] uppercase tracking-[0.12em] text-[#2440D8]">
+                  <span className="border border-[#1F3BE8]/30 bg-[#1F3BE8]/5 px-2 py-1 text-[0.56rem] uppercase tracking-[0.12em] text-[#1F3BE8]">
                     Pago validado
                   </span>
                 </div>
@@ -684,9 +679,9 @@ export function NvxExperience() {
                       <span
                         className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
                           step.done
-                            ? "bg-[#2440D8]"
+                            ? "bg-[#1F3BE8]"
                             : step.current
-                              ? "bg-[#F2C14E] ring-4 ring-[#F2C14E]/20"
+                              ? "bg-[#FFB020] ring-4 ring-[#FFB020]/20"
                               : "bg-[#D8CCB8]"
                         }`}
                       />
@@ -717,7 +712,7 @@ export function NvxExperience() {
             </div>
             <div className="mt-4 flex items-center justify-between gap-4">
               <p className="text-[0.7rem] text-[#8A7F6E]">Ejemplo de seguimiento real.</p>
-              <Link href="/pedido" className="text-[0.78rem] font-semibold text-[#2440D8] underline underline-offset-4">
+              <Link href="/pedido" className="text-[0.78rem] font-semibold text-[#1F3BE8] underline underline-offset-4">
                 Consultar un pedido
               </Link>
             </div>
@@ -727,7 +722,7 @@ export function NvxExperience() {
 
       {/* FAQ */}
       <section id="faq" className="scroll-mt-28 relative overflow-hidden border-t border-[#171310]/15">
-        <div className="ed-serif pointer-events-none absolute right-0 top-10 text-[18rem] leading-none text-[#2440D8]/5">
+        <div className="ed-serif pointer-events-none absolute right-0 top-10 text-[18rem] leading-none text-[#1F3BE8]/5">
           ?
         </div>
         <div className="relative mx-auto grid max-w-[1200px] gap-8 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
@@ -740,7 +735,7 @@ export function NvxExperience() {
               href={whatsappLink("support")}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-block text-[0.8rem] font-semibold text-[#2440D8] underline underline-offset-4"
+              className="mt-4 inline-block text-[0.8rem] font-semibold text-[#1F3BE8] underline underline-offset-4"
             >
               ¿Otra duda? Escríbenos
             </a>
@@ -772,7 +767,7 @@ export function NvxExperience() {
       </section>
 
       {/* CIERRE */}
-      <section id="contacto" className="scroll-mt-28 relative overflow-hidden bg-[#F2C14E] text-[#171310]">
+      <section id="contacto" className="scroll-mt-28 relative overflow-hidden bg-[#FFB020] text-[#171310]">
         <div className="ed-serif pointer-events-none absolute -right-10 -top-20 text-[20rem] leading-none text-[#171310]/5">
           Ø
         </div>
@@ -789,7 +784,7 @@ export function NvxExperience() {
           </Reveal>
           <Reveal delay={0.08}>
             <div className="relative border-2 border-dashed border-[#171310]/40 bg-[#F3EAD8] p-5">
-              <Stamp className="absolute -top-3 right-4 rotate-[4deg] bg-[#F2C14E] text-[#171310]">Cupón de señal</Stamp>
+              <Stamp className="absolute -top-3 right-4 rotate-[4deg] bg-[#FFB020] text-[#171310]">Cupón de señal</Stamp>
               <p className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-[#6E6559]">Canjeable por</p>
               <p className="ed-serif mt-1 text-[1.6rem] leading-tight">una activación asistida.</p>
               <p className="mt-2 text-[0.75rem] leading-relaxed text-[#6E6559]">

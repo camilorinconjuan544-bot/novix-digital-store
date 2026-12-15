@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ComboCard } from "@/components/shop/ComboCard";
-import { Mascot } from "@/components/brand/Mascot";
+import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Icon } from "@/components/ui/Icon";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
 import { getCombos } from "@/lib/services/combos";
@@ -29,7 +29,7 @@ export default async function CombosPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_90%_at_25%_0%,rgba(183,255,0,0.14),transparent_55%),radial-gradient(70%_70%_at_80%_20%,rgba(160,32,240,0.25),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_90%_at_25%_0%,rgba(244,114,182,0.14),transparent_55%),radial-gradient(70%_70%_at_80%_20%,rgba(124,58,237,0.25),transparent_60%)]" />
         <div className="container-nx relative grid gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-16">
           <div>
             <nav
@@ -66,14 +66,14 @@ export default async function CombosPage() {
             </ul>
           </div>
           <div className="relative mx-auto w-full max-w-[340px]">
-            <Mascot variant="promo" className="w-full" label="Personaje NØVIX señalando promociones" />
+            <MascotSignal className="w-full" label="NØVA, mascota de NØVIX" />
           </div>
         </div>
       </section>
 
       <section className="container-nx py-12 md:py-16">
         {combos.length === 0 ? (
-          <div className="border border-line bg-[#0A0810] p-10 text-center">
+          <div className="border border-line bg-surface p-10 text-center">
             <p className="font-display text-2xl uppercase text-bone">Sin promociones activas</p>
             <p className="mt-2 text-sm text-bone/45">
               Vuelve pronto o consulta el catálogo completo.
@@ -84,7 +84,7 @@ export default async function CombosPage() {
             {combos.map((combo) => (
               <div key={combo.slug} id={combo.slug} className="flex h-full scroll-mt-28 flex-col">
                 <ComboCard combo={combo} />
-                <div className="mt-3 space-y-1.5 border border-line/60 bg-[#0A0810] p-4">
+                <div className="mt-3 space-y-1.5 border border-line/60 bg-surface p-4">
                   <p className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-bone/30">
                     Condiciones
                   </p>
@@ -108,7 +108,7 @@ export default async function CombosPage() {
         )}
       </section>
 
-      <section className="border-y border-line bg-[#0A0810]">
+      <section className="border-y border-line bg-surface">
         <div className="container-nx grid gap-6 py-12 md:grid-cols-3">
           {[
             {

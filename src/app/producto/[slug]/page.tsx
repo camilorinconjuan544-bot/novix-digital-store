@@ -99,7 +99,7 @@ export default async function ProductPage({ params }: Params) {
         <div>
           <div className="relative overflow-hidden border border-line">
             <div className="aspect-[4/3]">
-              <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} />
+              <BrandArt slug={product.slug} name={product.name} accent={product.accent} categorySlug={product.category.slug} style="caratula" />
             </div>
             <div className="absolute left-4 top-4 flex flex-wrap gap-2">
               {product.badge && <Badge tone="acid">{product.badge}</Badge>}
@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: Params) {
               { label: "Duración", value: product.duration },
               { label: "Moneda", value: product.currency },
             ].map((item) => (
-              <div key={item.label} className="bg-[#0A0810] px-3 py-3">
+              <div key={item.label} className="bg-surface px-3 py-3">
                 <p className="font-mono text-[0.52rem] uppercase tracking-[0.16em] text-bone/30">
                   {item.label}
                 </p>
@@ -139,7 +139,7 @@ export default async function ProductPage({ params }: Params) {
             ))}
           </div>
 
-          <div className="mt-4 border border-line bg-[#0A0810] p-5">
+          <div className="mt-4 border border-line bg-surface p-5">
             <div className="flex items-center gap-2">
               <Icon name="shield" size={16} className="text-electric" />
               <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bone/70">
@@ -192,7 +192,7 @@ export default async function ProductPage({ params }: Params) {
       </section>
 
       {related.length > 0 && (
-        <section className="border-t border-line bg-[#0A0810]">
+        <section className="border-t border-line bg-surface">
           <div className="container-nx py-14">
             <div className="mb-6 flex items-end justify-between">
               <div>

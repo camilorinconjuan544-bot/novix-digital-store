@@ -46,7 +46,7 @@ function Header() {
             href={whatsappLink("support")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 bg-[#2440D8] px-4 text-[0.78rem] font-semibold text-white transition hover:bg-[#1B33B8]"
+            className="inline-flex h-10 items-center gap-2 bg-[#1F3BE8] px-4 text-[0.78rem] font-semibold text-white transition hover:bg-[#1B33B8]"
           >
             <Icon name="whatsapp" size={14} /> WhatsApp
           </a>
@@ -104,7 +104,7 @@ function Footer() {
 
         <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6">
           <div>
-            <p className="nvx-hand text-[1.4rem] text-[#F2C14E]">gracias por sintonizar</p>
+            <p className="nvx-hand text-[1.4rem] text-[#FFB020]">gracias por sintonizar</p>
             <p className="mt-1 text-[0.6rem] uppercase tracking-[0.16em] text-white/30">
               NØVIX · Edición 02 · Impreso en Colombia
             </p>
@@ -116,7 +116,7 @@ function Footer() {
           <p className="font-display text-[clamp(3rem,12vw,10rem)] leading-[0.75] tracking-[-0.04em] text-white">
             NØVIX
           </p>
-          <span className="mb-3 hidden h-4 w-4 rounded-full bg-[#F2C14E] sm:block" />
+          <span className="mb-3 hidden h-4 w-4 rounded-full bg-[#FFB020] sm:block" />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 py-4 text-[0.6rem] uppercase tracking-[0.14em] text-white/30">

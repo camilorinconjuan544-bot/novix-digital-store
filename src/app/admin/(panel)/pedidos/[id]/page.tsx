@@ -59,7 +59,7 @@ export default async function AdminOrderDetailPage({
 
       <div className="grid gap-4 xl:grid-cols-[1.35fr_0.65fr]">
         <div className="space-y-4">
-          <section className="border border-line bg-[#0A0810]">
+          <section className="border border-line bg-surface">
             <div className="border-b border-line px-4 py-3">
               <h2 className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">Servicios</h2>
             </div>
@@ -95,7 +95,7 @@ export default async function AdminOrderDetailPage({
           </section>
 
           {order.notes && (
-            <section className="border border-line bg-[#0A0810] p-4">
+            <section className="border border-line bg-surface p-4">
               <h2 className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">
                 Notas del cliente
               </h2>
@@ -103,7 +103,7 @@ export default async function AdminOrderDetailPage({
             </section>
           )}
 
-          <section className="border border-line bg-[#0A0810] p-4">
+          <section className="border border-line bg-surface p-4">
             <h2 className="mb-3 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">
               Cambiar estado
             </h2>
@@ -125,7 +125,7 @@ export default async function AdminOrderDetailPage({
                         name="status"
                         value={next}
                         defaultChecked={next === nextStatuses[0]}
-                        className="mt-0.5 h-3.5 w-3.5 accent-[#B7FF00]"
+                        className="mt-0.5 h-3.5 w-3.5 accent-acid"
                       />
                       <span>
                         <span className="block text-[0.78rem] text-bone/85">
@@ -144,7 +144,7 @@ export default async function AdminOrderDetailPage({
                   placeholder="Nota interna (opcional, visible en el historial)"
                   className="chamfer-sm h-10 w-full border border-line bg-void px-3 text-sm outline-none focus:border-acid/60"
                 />
-                <button className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-void">
+                <button className="chamfer-sm flex h-10 items-center gap-2 bg-acid px-5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-bone">
                   <Icon name="check" size={13} />
                   Actualizar estado
                 </button>
@@ -152,7 +152,7 @@ export default async function AdminOrderDetailPage({
             )}
           </section>
 
-          <section className="border border-line bg-[#0A0810] p-4">
+          <section className="border border-line bg-surface p-4">
             <h2 className="mb-2 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">
               Historial
             </h2>
@@ -177,7 +177,7 @@ export default async function AdminOrderDetailPage({
         </div>
 
         <div className="space-y-4">
-          <section className="border border-line bg-[#0A0810] p-4">
+          <section className="border border-line bg-surface p-4">
             <h2 className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">Cliente</h2>
             <dl className="mt-3 space-y-2 text-[0.78rem]">
               <div>
@@ -217,7 +217,7 @@ export default async function AdminOrderDetailPage({
             </div>
           </section>
 
-          <section className="border border-line bg-[#0A0810] p-4">
+          <section className="border border-line bg-surface p-4">
             <h2 className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-bone/50">
               Notas internas
             </h2>

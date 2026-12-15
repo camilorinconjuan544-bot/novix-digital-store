@@ -25,7 +25,7 @@ export function Hero({
   return (
     <section className="relative overflow-hidden border-b border-line">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_10%,rgba(160,32,240,0.28),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_10%,rgba(124,58,237,0.28),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_10%_80%,rgba(0,217,255,0.12),transparent_60%)]" />
         <div className="hairline-grid absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_70%_at_50%_40%,black,transparent)]" />
         <div className="absolute -right-40 top-1/4 h-[520px] w-[520px] rotate-45 border border-neon/20" />

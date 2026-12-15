@@ -62,9 +62,9 @@ function Cta({
 }) {
   const styles =
     variant === "solid"
-      ? "bg-[#2440D8] text-white hover:bg-[#1B33B8]"
+      ? "bg-[#1F3BE8] text-white hover:bg-[#1B33B8]"
       : variant === "light"
-        ? "bg-[#F2C14E] text-[#171310] hover:bg-[#E8B53F]"
+        ? "bg-[#FFB020] text-[#171310] hover:bg-[#E8B53F]"
         : "border border-[#171310]/25 text-[#171310] hover:bg-[#171310] hover:text-[#F3EAD8]";
 
   return (
@@ -224,7 +224,7 @@ function Record({ className = "" }: { className?: string }) {
       <div className="absolute inset-4 rounded-full border border-white/15" />
       <div className="absolute inset-8 rounded-full border border-white/10" />
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-[#F2C14E] text-[#171310]">
+        <div className="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-[#FFB020] text-[#171310]">
           <span className="font-mono text-[0.4rem] uppercase tracking-[0.16em]">NØVIX</span>
           <span className="ed-serif text-2xl font-black leading-none">88.1</span>
           <span className="font-mono text-[0.34rem] uppercase tracking-[0.2em]">FM</span>
@@ -263,12 +263,12 @@ function ChatCard() {
 
   return (
     <div className="relative border border-[#171310]/25 bg-[#FBF4E4] shadow-[12px_12px_0_#C8552F]">
-      <div className="flex items-center justify-between gap-3 bg-[#2440D8] px-4 py-3 text-white">
+      <div className="flex items-center justify-between gap-3 bg-[#1F3BE8] px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
             <Icon name="whatsapp" size={16} />
             <motion.span
-              className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#F2C14E]"
+              className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#FFB020]"
               animate={reduce ? undefined : { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
               transition={{ duration: 1.8, repeat: Infinity }}
             />
@@ -286,7 +286,7 @@ function ChatCard() {
             key={message.text}
             className={
               message.from === "out"
-                ? "ml-auto max-w-[82%] rounded-lg rounded-tr-none bg-[#F2C14E] p-3 text-[#171310]"
+                ? "ml-auto max-w-[82%] rounded-lg rounded-tr-none bg-[#FFB020] p-3 text-[#171310]"
                 : message.from === "system"
                   ? "mx-auto w-fit border border-[#C8552F]/40 bg-[#C8552F]/5 px-3 py-2 text-center font-mono text-[0.52rem] uppercase tracking-[0.14em] text-[#C8552F]"
                   : "max-w-[88%] rounded-lg rounded-tl-none border border-[#171310]/15 bg-white p-3 text-[#171310]"
@@ -386,11 +386,11 @@ function FloatingCollage() {
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C8552F]" />
             <span className="font-mono text-[0.5rem] uppercase tracking-[0.18em] text-[#6E6559]">On air · señal humana</span>
-            <Waveform className="h-4 w-14 text-[#2440D8]" />
+            <Waveform className="h-4 w-14 text-[#1F3BE8]" />
           </div>
           <h3 className="ed-serif mt-4 text-[clamp(2.7rem,4.7vw,4.8rem)] font-black leading-[0.85] tracking-[-0.055em]">
             <Line>Tu entretenimiento,</Line>
-            <Line delay={0.12} className="text-[#2440D8]"><em>con señal humana.</em></Line>
+            <Line delay={0.12} className="text-[#1F3BE8]"><em>con señal humana.</em></Line>
           </h3>
           <p className="mt-5 max-w-lg text-[0.9rem] leading-relaxed text-[#6E6559]">
             Netflix, Disney+, Spotify y más. Elige tu plan, paga por Nequi o Bancolombia y recibe
@@ -416,7 +416,7 @@ function FloatingCollage() {
           <Stamp className="text-[#C8552F]">Plan del mes</Stamp>
         </FloatingScrap>
         <FloatingScrap sx={sx} sy={sy} depth={14} rotate={-3} delay={0.4} className="bottom-2 left-[40%] hidden lg:block">
-          <div className="border border-[#171310]/25 bg-[#F2C14E] px-4 py-3 text-[0.72rem] font-semibold shadow-[4px_4px_0_#171310]">
+          <div className="border border-[#171310]/25 bg-[#FFB020] px-4 py-3 text-[0.72rem] font-semibold shadow-[4px_4px_0_#171310]">
             Desde {formatMoney(NETFLIX.price)}
             <span className="block font-mono text-[0.42rem] uppercase tracking-[0.14em] text-[#6E6559]">al mes</span>
           </div>
@@ -463,7 +463,7 @@ function RadioCollage() {
   const { sx, sy, onMove, onLeave, reduce } = useHeroParallax();
 
   return (
-    <div className="relative overflow-hidden bg-[#F2C14E] p-5 sm:p-8 lg:p-10" onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div className="relative overflow-hidden bg-[#FFB020] p-5 sm:p-8 lg:p-10" onPointerMove={onMove} onPointerLeave={onLeave}>
       <div className="nvx-halftone pointer-events-none absolute inset-0 opacity-30" />
       <div className="relative border border-[#171310]/25 bg-[#F3EAD8] p-5 sm:p-7">
         <MockTop label="FM 88.1 · On air · Colombia" />
@@ -472,7 +472,7 @@ function RadioCollage() {
             <p className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-[#C8552F]">Sintoniza tu entretenimiento</p>
             <h3 className="ed-serif mt-3 text-[clamp(2.8rem,5vw,5rem)] font-black leading-[0.84] tracking-[-0.055em]">
               <Line>Elige tu frecuencia.</Line>
-              <Line delay={0.12} className="text-[#2440D8]"><em>Nosotros ponemos la señal.</em></Line>
+              <Line delay={0.12} className="text-[#1F3BE8]"><em>Nosotros ponemos la señal.</em></Line>
             </h3>
             <p className="mt-5 max-w-lg text-[0.94rem] leading-relaxed text-[#6E6559]">
               Netflix, Disney+, Spotify y más. Paga por Nequi o Bancolombia y recibe los pasos por
@@ -512,7 +512,7 @@ function RadioCollage() {
           </div>
         </div>
         <div className="mt-6 flex items-center gap-4 border-t border-[#171310]/15 pt-3">
-          <Waveform className="h-5 w-24 text-[#2440D8]" />
+          <Waveform className="h-5 w-24 text-[#1F3BE8]" />
           <Ticker
             items={["NETFLIX · 88.1", "DISNEY+ · 92.3", "MAX · 96.7", "SPOTIFY · 104.7", "PRIME VIDEO · 106.1"]}
             className="flex-1 font-mono text-[0.5rem] uppercase tracking-[0.16em] text-[#6E6559]"
@@ -537,7 +537,7 @@ function ConversationCollage() {
           </div>
           <h3 className="ed-serif mt-4 text-[clamp(2.8rem,5.2vw,5.4rem)] font-black leading-[0.84] tracking-[-0.055em]">
             <Line>Tu entretenimiento,</Line>
-            <Line delay={0.12} className="text-[#2440D8]"><em>sin contraseñas.</em></Line>
+            <Line delay={0.12} className="text-[#1F3BE8]"><em>sin contraseñas.</em></Line>
           </h3>
           <p className="mt-5 max-w-lg text-[0.94rem] leading-relaxed text-[#6E6559]">
             Netflix, Disney+, Spotify y más. Elige tu plan, paga por Nequi o Bancolombia y recibe
@@ -591,7 +591,7 @@ function KineticCollage() {
     <div className="relative overflow-hidden bg-[#F3EAD8] p-5 sm:p-8 lg:p-10" onPointerMove={onMove} onPointerLeave={onLeave}>
       <div className="nvx-dots pointer-events-none absolute inset-0 opacity-25" />
       <motion.div
-        className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full border border-[#2440D8]/20"
+        className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full border border-[#1F3BE8]/20"
         animate={reduce ? undefined : { rotate: -360 }}
         transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
       />
@@ -613,7 +613,7 @@ function KineticCollage() {
           >
             <p className="font-mono text-[0.52rem] uppercase tracking-[0.18em] text-[#C8552F]">La señal llega. Tú eliges qué ver.</p>
             <h3 className="ed-serif mt-3 text-[clamp(2rem,3.4vw,3.2rem)] font-black leading-[0.9] tracking-[-0.04em]">
-              Entretenimiento con <em className="text-[#2440D8]">señal humana.</em>
+              Entretenimiento con <em className="text-[#1F3BE8]">señal humana.</em>
             </h3>
             <p className="mt-4 max-w-md text-[0.86rem] leading-relaxed text-[#6E6559]">
               Netflix, Disney+, Spotify y más. Paga por Nequi o Bancolombia y recibe los pasos por
@@ -640,7 +640,7 @@ function KineticCollage() {
           </div>
         </div>
         <div className="mt-8 flex items-center gap-4 border-t border-[#171310]/15 pt-3">
-          <Waveform className="h-5 w-24 text-[#2440D8]" />
+          <Waveform className="h-5 w-24 text-[#1F3BE8]" />
           <Ticker
             items={["SEÑAL HUMANA", "NØVIX", "EDICIÓN 02", "COLOMBIA", "SIN CONTRASEÑAS", "PAGO VALIDADO"]}
             className="flex-1 font-mono text-[0.5rem] uppercase tracking-[0.18em] text-[#6E6559]"
@@ -668,7 +668,7 @@ export default function AnimatedCollagePage() {
         <div>
           <p className="font-mono text-[0.58rem] uppercase tracking-[0.26em] text-[#C8552F]">04 collages / con vida</p>
           <h1 className="ed-serif mt-4 max-w-4xl text-[clamp(3.4rem,8vw,7.5rem)] font-black leading-[0.82] tracking-[-0.06em]">
-            El collage, pero<br /><em className="text-[#2440D8]">en movimiento.</em>
+            El collage, pero<br /><em className="text-[#1F3BE8]">en movimiento.</em>
           </h1>
         </div>
         <div className="border-l border-[#171310]/15 pl-5 lg:pl-8">

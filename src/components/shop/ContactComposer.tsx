@@ -40,7 +40,7 @@ export function ContactComposer() {
 
   return (
     <div className="space-y-6">
-      <div className="border border-line bg-[#0A0810] p-5">
+      <div className="border border-line bg-surface p-5">
         <h2 className="font-display text-xl uppercase text-bone">Arma tu mensaje</h2>
         <p className="mt-1 text-[0.75rem] text-bone/40">
           El mensaje se abre en tu WhatsApp. No se envía nada sin que tú lo confirmes.
@@ -91,7 +91,7 @@ export function ContactComposer() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("whatsapp_click", { source: `contact_${topic}` })}
-            className="chamfer-sm flex h-11 w-full items-center justify-center gap-2 bg-acid font-mono text-[0.6rem] uppercase tracking-[0.14em] text-void transition hover:bg-[#c8ff2e]"
+            className="chamfer-sm flex h-11 w-full items-center justify-center gap-2 bg-acid font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone transition hover:bg-[#db2777]"
           >
             <Icon name="whatsapp" size={15} />
             Abrir WhatsApp

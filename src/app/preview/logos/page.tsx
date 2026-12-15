@@ -6,7 +6,7 @@ type Tone = "paper" | "ink" | "butter";
 const TONE_CLASS: Record<Tone, string> = {
   paper: "bg-[#F3EAD8]",
   ink: "bg-[#171310] text-[#F3EAD8]",
-  butter: "bg-[#F2C14E]",
+  butter: "bg-[#FFB020]",
 };
 
 function Palette({ colors }: { colors: string[] }) {
@@ -27,11 +27,11 @@ function Palette({ colors }: { colors: string[] }) {
 function SignalMark() {
   return (
     <div className="flex flex-col items-center gap-7 text-center sm:flex-row sm:text-left">
-      <div className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-full bg-[#2440D8] text-[#F3EAD8] shadow-[0_18px_36px_rgba(23,19,16,0.22)]">
+      <div className="relative flex h-40 w-40 shrink-0 items-center justify-center rounded-full bg-[#1F3BE8] text-[#F3EAD8] shadow-[0_18px_36px_rgba(23,19,16,0.22)]">
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
           <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeOpacity="0.22" />
           <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" strokeOpacity="0.34" strokeDasharray="2 3" />
-          <path d="M50 4 A46 46 0 0 1 96 50" fill="none" stroke="#F2C14E" strokeWidth="2" />
+          <path d="M50 4 A46 46 0 0 1 96 50" fill="none" stroke="#FFB020" strokeWidth="2" />
           <path d="M50 12 A38 38 0 0 1 88 50" fill="none" stroke="#C8552F" strokeWidth="1.5" />
         </svg>
         <span className="ed-serif relative text-[4.6rem] font-black leading-none">N</span>
@@ -73,7 +73,7 @@ function SealMark() {
 function DialMark() {
   return (
     <div className="flex flex-col items-center gap-7 sm:flex-row">
-      <div className="h-44 w-44 shrink-0 rounded-[2rem] border-2 border-[#2440D8] bg-[#FBF4E4] p-3 shadow-[8px_8px_0_#2440D8]">
+      <div className="h-44 w-44 shrink-0 rounded-[2rem] border-2 border-[#1F3BE8] bg-[#FBF4E4] p-3 shadow-[8px_8px_0_#1F3BE8]">
         <div className="flex h-full w-full flex-col rounded-[1.4rem] border border-[#171310]/25 p-3">
           <div className="flex justify-between font-mono text-[0.45rem] uppercase tracking-[0.2em] text-[#6E6559]">
             <span>FM</span>
@@ -95,7 +95,7 @@ function DialMark() {
                 />
               ))}
               <line x1="50" y1="70" x2="73" y2="34" stroke="#C8552F" strokeWidth="3" strokeLinecap="round" />
-              <circle cx="50" cy="70" r="4" fill="#2440D8" />
+              <circle cx="50" cy="70" r="4" fill="#1F3BE8" />
             </svg>
             <span className="ed-serif absolute inset-x-0 bottom-0 text-center text-[2.6rem] font-black leading-none">NØ</span>
           </div>
@@ -105,7 +105,7 @@ function DialMark() {
       <div>
         <p className="ed text-[clamp(3.2rem,6vw,4.5rem)] font-extrabold leading-[0.82] tracking-[-0.06em]">NØVIX</p>
         <p className="mt-3 font-mono text-[0.55rem] uppercase tracking-[0.26em] text-[#6E6559]">Sintoniza tu señal</p>
-        <p className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.22em] text-[#2440D8]">FM 02 · Colombia</p>
+        <p className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.22em] text-[#1F3BE8]">FM 02 · Colombia</p>
       </div>
     </div>
   );
@@ -114,7 +114,7 @@ function DialMark() {
 function FileMark() {
   return (
     <div className="w-full max-w-[380px]">
-      <div className="relative ml-5 w-28 rounded-t-md border border-b-0 border-[#171310]/30 bg-[#F2C14E] px-2 py-1 font-mono text-[0.45rem] uppercase tracking-[0.16em]">
+      <div className="relative ml-5 w-28 rounded-t-md border border-b-0 border-[#171310]/30 bg-[#FFB020] px-2 py-1 font-mono text-[0.45rem] uppercase tracking-[0.16em]">
         NØVIX / 02
       </div>
       <div className="border border-[#171310]/30 bg-[#FBF4E4] p-5 shadow-[7px_7px_0_#C8552F]">
@@ -212,7 +212,7 @@ export default function LogoReferencesPage() {
         <div>
           <p className="font-mono text-[0.58rem] uppercase tracking-[0.26em] text-[#C8552F]">04 rutas / una marca</p>
           <h1 className="ed-serif mt-4 max-w-4xl text-[clamp(3.4rem,8vw,7.5rem)] font-black leading-[0.82] tracking-[-0.06em]">
-            Cuatro formas de decir <span className="italic text-[#2440D8]">NØVIX</span>.
+            Cuatro formas de decir <span className="italic text-[#1F3BE8]">NØVIX</span>.
           </h1>
         </div>
         <div className="border-l border-[#171310]/15 pl-5 lg:pl-8">
@@ -222,7 +222,7 @@ export default function LogoReferencesPage() {
             logos finales.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            {["#F3EAD8", "#171310", "#2440D8", "#C8552F", "#F2C14E"].map((hex) => (
+            {["#F3EAD8", "#171310", "#1F3BE8", "#C8552F", "#FFB020"].map((hex) => (
               <span key={hex} className="flex items-center gap-2 border border-[#171310]/15 px-2 py-1 font-mono text-[0.48rem] uppercase tracking-[0.12em] text-[#6E6559]">
                 <span className="h-2.5 w-2.5 border border-[#171310]/20" style={{ backgroundColor: hex }} />
                 {hex}
@@ -246,7 +246,7 @@ export default function LogoReferencesPage() {
             "Funciona en header, redes, bolsas y sello de agua.",
           ]}
           usage={["Header", "Redes", "Empaques"]}
-          palette={["#2440D8", "#F3EAD8", "#C8552F", "#F2C14E"]}
+          palette={["#1F3BE8", "#F3EAD8", "#C8552F", "#FFB020"]}
           tone="paper"
         />
         <ConceptCard
@@ -261,7 +261,7 @@ export default function LogoReferencesPage() {
             "El círculo permite versión en un solo color para sellos reales.",
           ]}
           usage={["Recibos", "Stickers", "Historias"]}
-          palette={["#171310", "#C8552F", "#F3EAD8", "#F2C14E"]}
+          palette={["#171310", "#C8552F", "#F3EAD8", "#FFB020"]}
           tone="ink"
         />
         <ConceptCard
@@ -276,7 +276,7 @@ export default function LogoReferencesPage() {
             "Puede tener versión animada: la aguja busca la frecuencia.",
           ]}
           usage={["Favicon", "App icon", "Avatar"]}
-          palette={["#F2C14E", "#2440D8", "#FBF4E4", "#C8552F"]}
+          palette={["#FFB020", "#1F3BE8", "#FBF4E4", "#C8552F"]}
           tone="butter"
         />
         <ConceptCard
@@ -291,7 +291,7 @@ export default function LogoReferencesPage() {
             "Puede convivir con la Señal como marca principal.",
           ]}
           usage={["Etiquetas", "Pedidos", "Empaques"]}
-          palette={["#FBF4E4", "#171310", "#C8552F", "#F2C14E"]}
+          palette={["#FBF4E4", "#171310", "#C8552F", "#FFB020"]}
           tone="paper"
         />
       </div>

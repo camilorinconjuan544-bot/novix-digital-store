@@ -54,7 +54,7 @@ function AddButton({ product, wide = false }: { product: ProductView; wide?: boo
       className={clsx(
         "flex h-9 items-center justify-center gap-1.5 border font-mono text-[0.55rem] uppercase tracking-[0.14em] transition",
         wide ? "px-3" : "w-9",
-        added ? "border-acid bg-acid text-void" : "border-line text-bone/60 hover:border-acid/60 hover:text-acid",
+        added ? "border-acid bg-acid text-bone" : "border-line text-bone/60 hover:border-acid/60 hover:text-acid",
         soldOut && "cursor-not-allowed opacity-30",
       )}
     >
@@ -95,7 +95,7 @@ export function FichaCard({ product }: { product: ProductView }) {
       </div>
 
       <h3 className="display mt-3 text-2xl leading-none text-bone">
-        <Link href={`/producto/${product.slug}`} className="transition-colors hover:text-white">
+        <Link href={`/producto/${product.slug}`} className="transition-colors hover:text-bone">
           {product.name}
         </Link>
       </h3>
@@ -149,7 +149,7 @@ export function TicketCard({ product }: { product: ProductView }) {
           {product.badge && <Badge tone="acid">{product.badge}</Badge>}
         </div>
         <h3 className="display mt-3 text-[1.7rem] leading-none text-bone">
-          <Link href={`/producto/${product.slug}`} className="transition-colors hover:text-white">
+          <Link href={`/producto/${product.slug}`} className="transition-colors hover:text-bone">
             {product.name}
           </Link>
         </h3>
@@ -198,7 +198,7 @@ export function EscaparateCard({ product }: { product: ProductView }) {
       <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]">
         <AbstractArt motif={product.art} accent={product.accent} />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#08080B] via-[#08080B]/55 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-void via-void/55 to-transparent" />
 
       <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
         <div className="flex flex-wrap gap-2">
@@ -216,7 +216,7 @@ export function EscaparateCard({ product }: { product: ProductView }) {
       <div className="relative z-10 p-5">
         <span className="eyebrow text-bone/50">{product.category.name}</span>
         <h3 className="display mt-1 text-[2rem] leading-[0.95] text-bone">
-          <Link href={`/producto/${product.slug}`} className="transition-colors hover:text-white">
+          <Link href={`/producto/${product.slug}`} className="transition-colors hover:text-bone">
             {product.name}
           </Link>
         </h3>
@@ -258,7 +258,7 @@ export function ComparadorRow({ product }: { product: ProductView }) {
       <div className="min-w-0">
         <Link
           href={`/producto/${product.slug}`}
-          className="display block truncate text-lg leading-tight text-bone transition-colors group-hover:text-white"
+          className="display block truncate text-lg leading-tight text-bone transition-colors group-hover:text-bone"
         >
           {product.name}
         </Link>

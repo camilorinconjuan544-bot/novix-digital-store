@@ -78,7 +78,7 @@ export function HeroPreview({ variant }: { variant: HeroVariant }) {
               className={clsx(
                 "chamfer-sm flex items-center gap-2 border px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.14em] transition",
                 option.id === variant
-                  ? "border-acid bg-acid text-void"
+                  ? "border-acid bg-acid text-bone"
                   : "border-line text-bone/60 hover:border-acid/60 hover:text-acid",
               )}
             >
@@ -256,7 +256,7 @@ function RingText() {
 function Backdrop({ variant }: { variant: "a" | "b" | "c" }) {
   return (
     <div className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_10%,rgba(160,32,240,0.28),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_10%,rgba(124,58,237,0.28),transparent_55%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_10%_80%,rgba(0,217,255,0.12),transparent_60%)]" />
       <div className="hairline-grid absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_70%_at_50%_40%,black,transparent)]" />
       <div className="absolute -right-40 top-1/4 h-[520px] w-[520px] rotate-45 border border-neon/20" />
@@ -265,7 +265,7 @@ function Backdrop({ variant }: { variant: "a" | "b" | "c" }) {
         <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_30%_20%,rgba(0,217,255,0.10),transparent_60%)]" />
       )}
       {variant === "c" && (
-        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_20%_30%,rgba(183,255,0,0.08),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_20%_30%,rgba(244,114,182,0.08),transparent_60%)]" />
       )}
     </div>
   );
@@ -440,9 +440,9 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
     >
       <defs>
         <radialGradient id="nv-halo" cx="50%" cy="45%" r="55%">
-          <stop offset="0" stopColor="#00D9FF" stopOpacity="0.32" />
+          <stop offset="0" stopColor="#7C3AED" stopOpacity="0.32" />
           <stop offset="0.5" stopColor="#A020F0" stopOpacity="0.18" />
-          <stop offset="1" stopColor="#08080B" stopOpacity="0" />
+          <stop offset="1" stopColor="#E6E8EE" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="nv-head" x1="0" y1="0" x2="0.6" y2="1">
           <stop offset="0" stopColor="#3B3350" />
@@ -454,8 +454,8 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           <stop offset="1" stopColor="#120F18" />
         </linearGradient>
         <linearGradient id="nv-eye" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#B7FF00" />
-          <stop offset="1" stopColor="#00D9FF" />
+          <stop offset="0" stopColor="#F472B6" />
+          <stop offset="1" stopColor="#7C3AED" />
         </linearGradient>
         <filter id="nv-glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="6" result="b" />
@@ -476,15 +476,15 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
         transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
       >
         <ellipse cx="230" cy="512" rx="96" ry="16" fill="#A020F0" opacity="0.22" filter="url(#nv-soft)" />
-        <ellipse cx="230" cy="508" rx="70" ry="10" fill="none" stroke="#00D9FF" strokeOpacity="0.35" strokeWidth="2" />
+        <ellipse cx="230" cy="508" rx="70" ry="10" fill="none" stroke="#7C3AED" strokeOpacity="0.35" strokeWidth="2" />
 
         <rect x="166" y="350" width="128" height="126" rx="46" fill="url(#nv-body)" stroke="#4B3F60" strokeWidth="2.5" />
-        <circle cx="230" cy="404" r="22" fill="#0A0D12" stroke="#00D9FF" strokeOpacity="0.7" strokeWidth="2" />
+        <circle cx="230" cy="404" r="22" fill="#0A0D12" stroke="#7C3AED" strokeOpacity="0.7" strokeWidth="2" />
         <motion.circle
           cx="230"
           cy="404"
           r="9"
-          fill="#B7FF00"
+          fill="#F472B6"
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
           animate={reduced ? undefined : { scale: [0.8, 1.15, 0.8], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
@@ -497,11 +497,11 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 3.8, ease: "easeInOut" }}
         >
           <rect x="306" y="356" width="58" height="52" rx="24" fill="url(#nv-body)" stroke="#4B3F60" strokeWidth="2.5" />
-          <path d="M318 372v24M330 370v28M342 372v24" stroke="#00D9FF" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M318 372v24M330 370v28M342 372v24" stroke="#7C3AED" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
         </motion.g>
 
         <rect x="124" y="128" width="212" height="196" rx="66" fill="url(#nv-head)" stroke="#5B4B72" strokeWidth="2.5" />
-        <rect x="148" y="154" width="164" height="136" rx="46" fill="#090D12" stroke="#00D9FF" strokeOpacity="0.55" strokeWidth="2" />
+        <rect x="148" y="154" width="164" height="136" rx="46" fill="#090D12" stroke="#7C3AED" strokeOpacity="0.55" strokeWidth="2" />
 
         <motion.g
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
@@ -512,7 +512,7 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           <rect x="242" y="190" width="34" height="48" rx="17" fill="url(#nv-eye)" filter="url(#nv-glow)" />
         </motion.g>
 
-        <path d="M198 248 Q230 270 262 248" fill="none" stroke="#B7FF00" strokeWidth="4" strokeLinecap="round" />
+        <path d="M198 248 Q230 270 262 248" fill="none" stroke="#F472B6" strokeWidth="4" strokeLinecap="round" />
         <circle cx="176" cy="252" r="5" fill="#A020F0" opacity="0.55" />
         <circle cx="284" cy="252" r="5" fill="#A020F0" opacity="0.55" />
 
@@ -521,7 +521,7 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           cx="230"
           cy="86"
           r="10"
-          fill="#B7FF00"
+          fill="#F472B6"
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
           animate={reduced ? undefined : { scale: [0.85, 1.15, 0.85], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -532,7 +532,7 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
         <rect x="98" y="196" width="34" height="70" rx="16" fill="#1B1722" stroke="#4B3F60" strokeWidth="2.5" />
         <rect x="328" y="196" width="34" height="70" rx="16" fill="#1B1722" stroke="#4B3F60" strokeWidth="2.5" />
         <ellipse cx="115" cy="231" rx="7" ry="18" fill="#A020F0" opacity="0.7" />
-        <ellipse cx="345" cy="231" rx="7" ry="18" fill="#00D9FF" opacity="0.7" />
+        <ellipse cx="345" cy="231" rx="7" ry="18" fill="#7C3AED" opacity="0.7" />
       </motion.g>
     </svg>
   );
@@ -926,7 +926,7 @@ function VariantE() {
               <p className="mt-1 text-[0.8rem] leading-snug text-bone/85">¿Qué activamos hoy?</p>
             </motion.div>
 
-            <div className="chamfer-sm absolute bottom-[8%] left-0 z-30 border border-acid/40 bg-void/95 px-3 py-2 shadow-[0_0_30px_-12px_rgba(183,255,0,0.55)]">
+            <div className="chamfer-sm absolute bottom-[8%] left-0 z-30 border border-acid/40 bg-void/95 px-3 py-2 shadow-[0_0_30px_-12px_rgba(244,114,182,0.55)]">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full border border-acid/60 font-display text-sm text-acid">
                   Ø

@@ -34,7 +34,7 @@ export default function GlobalError({
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <button
           onClick={reset}
-          className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-6 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-void"
+          className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-6 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-bone"
         >
           <Icon name="refresh" size={14} />
           Reintentar

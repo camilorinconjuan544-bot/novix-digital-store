@@ -39,10 +39,10 @@ export function Header() {
 
   return (
     <>
-      <div className="relative z-40 border-b border-line/70 bg-[#0A0810]">
+      <div className="relative z-40 border-b border-line/70 bg-surface">
         <div className="container-nx flex h-9 items-center justify-between gap-4">
           <p className="flex min-w-0 items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-bone/45">
-            <span className="pulse-dot h-1.5 w-1.5 shrink-0 bg-acid" />
+            <span className="pulse-dot h-1.5 w-1.5 shrink-0 bg-electric" />
             <span className="truncate whitespace-nowrap">Atención personalizada</span>
             <span className="hidden whitespace-nowrap sm:inline">· Condiciones claras</span>
           </p>
@@ -51,7 +51,7 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("whatsapp_click", { source: "topbar" })}
-            className="hidden items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-bone/55 transition hover:text-acid sm:flex"
+            className="hidden items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-bone/55 transition hover:text-electric sm:flex"
           >
             <Icon name="whatsapp" size={12} />
             Escríbenos por WhatsApp
@@ -79,14 +79,14 @@ export function Header() {
                   href={link.href}
                   className={clsx(
                     "relative px-3 py-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] transition",
-                    active ? "text-acid" : "text-bone/60 hover:text-bone",
+                    active ? "text-electric" : "text-bone/60 hover:text-electric",
                   )}
                 >
                   {link.label}
                   {active && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-2 -bottom-0.5 h-px bg-acid"
+                      className="absolute inset-x-2 -bottom-0.5 h-px bg-electric"
                     />
                   )}
                 </Link>
@@ -100,14 +100,14 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { source: "header" })}
-              className="hidden h-10 w-10 items-center justify-center border border-line text-bone/60 transition hover:border-acid/50 hover:text-acid md:flex"
+              className="hidden h-10 w-10 items-center justify-center border border-line text-bone/60 transition hover:border-electric/50 hover:text-electric md:flex"
               aria-label="Contactar por WhatsApp"
             >
               <Icon name="whatsapp" size={17} />
             </a>
             <button
               onClick={openCart}
-              className="group relative flex h-10 items-center gap-2 border border-line px-3 text-bone/80 transition hover:border-acid/50 hover:text-acid"
+              className="group relative flex h-10 items-center gap-2 border border-line px-3 text-bone/80 transition hover:border-electric/50 hover:text-electric"
               aria-label={`Abrir carrito, ${totals.count} artículos`}
             >
               <Icon name="cart" size={17} />
@@ -115,14 +115,14 @@ export function Header() {
                 Carrito
               </span>
               {hydrated && totals.count > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center bg-acid px-1 font-mono text-[0.6rem] font-bold text-void">
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center bg-acid px-1 font-mono text-[0.6rem] font-bold text-bone">
                   {totals.count}
                 </span>
               )}
             </button>
             <button
               onClick={() => setMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center border border-line text-bone/80 transition hover:border-acid/50 hover:text-acid lg:hidden"
+              className="flex h-10 w-10 items-center justify-center border border-line text-bone/80 transition hover:border-electric/50 hover:text-electric lg:hidden"
               aria-label="Abrir menú"
               aria-expanded={menuOpen}
             >
@@ -198,7 +198,7 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("whatsapp_click", { source: "mobile_menu" })}
-                className="chamfer-sm flex h-12 items-center justify-center gap-3 bg-acid font-semibold uppercase tracking-[0.16em] text-void"
+                className="chamfer-sm flex h-12 items-center justify-center gap-3 bg-electric font-semibold uppercase tracking-[0.16em] text-white"
               >
                 <Icon name="whatsapp" size={18} />
                 Escríbenos por WhatsApp

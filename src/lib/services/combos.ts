@@ -2,9 +2,11 @@ import { prisma } from "../prisma";
 import { comboPrice } from "../cart";
 import type { ComboView } from "../types";
 import { toProductView } from "./catalog";
+import { FALLBACK_COMBOS } from "../fallback-catalog";
 
 export async function getCombos(options?: { includeInactive?: boolean }): Promise<ComboView[]> {
-  const combos = await prisma.combo.findMany({
+  try {
+    const combos = await prisma.combo.findMany({
     where: options?.includeInactive ? {} : { active: true },
     orderBy: { sortOrder: "asc" },
   });
@@ -39,24 +41,27 @@ export async function getCombos(options?: { includeInactive?: boolean }): Promis
       comboProducts.length === slugs.length &&
       comboProducts.every((product) => product.availability !== "sold_out");
 
-    return {
-      id: combo.id,
-      slug: combo.slug,
-      name: combo.name,
-      tagline: combo.tagline,
-      description: combo.description,
-      accent: combo.accent,
-      art: combo.art,
-      discountPercent: combo.discountPercent,
-      startsAt: combo.startsAt?.toISOString() ?? null,
-      endsAt: combo.endsAt?.toISOString() ?? null,
-      products: comboProducts,
-      subtotal,
-      total,
-      savings,
-      available,
-    };
-  });
+      return {
+        id: combo.id,
+        slug: combo.slug,
+        name: combo.name,
+        tagline: combo.tagline,
+        description: combo.description,
+        accent: combo.accent,
+        art: combo.art,
+        discountPercent: combo.discountPercent,
+        startsAt: combo.startsAt?.toISOString() ?? null,
+        endsAt: combo.endsAt?.toISOString() ?? null,
+        products: comboProducts,
+        subtotal,
+        total,
+        savings,
+        available,
+      };
+    });
+  } catch {
+    return FALLBACK_COMBOS;
+  }
 }
 
 export async function getCombo(slug: string): Promise<ComboView | null> {
@@ -69,22 +74,26 @@ export async function resolveComboDiscount(
   comboSlug: string,
   items: { slug: string; price: number; quantity: number }[],
 ): Promise<{ discount: number; comboName: string } | null> {
-  const combo = await prisma.combo.findUnique({ where: { slug: comboSlug } });
-  if (!combo || !combo.active) return null;
+  try {
+    const combo = await prisma.combo.findUnique({ where: { slug: comboSlug } });
+    if (!combo || !combo.active) return null;
 
-  const now = Date.now();
-  if (combo.startsAt && combo.startsAt.getTime() > now) return null;
-  if (combo.endsAt && combo.endsAt.getTime() < now) return null;
+    const now = Date.now();
+    if (combo.startsAt && combo.startsAt.getTime() > now) return null;
+    if (combo.endsAt && combo.endsAt.getTime() < now) return null;
 
-  const slugs = JSON.parse(combo.productSlugs) as string[];
-  const cartSlugs = new Set(items.map((item) => item.slug));
-  const containsAll = slugs.every((slug) => cartSlugs.has(slug));
-  if (!containsAll) return null;
+    const slugs = JSON.parse(combo.productSlugs) as string[];
+    const cartSlugs = new Set(items.map((item) => item.slug));
+    const containsAll = slugs.every((slug) => cartSlugs.has(slug));
+    if (!containsAll) return null;
 
-  const eligibleSubtotal = items
-    .filter((item) => slugs.includes(item.slug))
-    .reduce((sum, item) => sum + item.price * Math.min(item.quantity, 1), 0);
+    const eligibleSubtotal = items
+      .filter((item) => slugs.includes(item.slug))
+      .reduce((sum, item) => sum + item.price * Math.min(item.quantity, 1), 0);
 
-  const { savings } = comboPrice(eligibleSubtotal, combo.discountPercent);
-  return { discount: savings, comboName: combo.name };
+    const { savings } = comboPrice(eligibleSubtotal, combo.discountPercent);
+    return { discount: savings, comboName: combo.name };
+  } catch {
+    return null;
+  }
 }

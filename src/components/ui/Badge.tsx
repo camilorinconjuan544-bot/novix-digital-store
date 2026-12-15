@@ -11,12 +11,12 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    neutral: "border-bone/20 text-bone/75 bg-bone/[0.04]",
-    acid: "border-acid/40 text-acid bg-acid/[0.07]",
-    electric: "border-electric/40 text-electric bg-electric/[0.07]",
-    neon: "border-neon/45 text-[#d7a4ff] bg-neon/10",
-    danger: "border-red-500/40 text-red-300 bg-red-500/10",
-    muted: "border-line text-bone/40 bg-transparent",
+    neutral: "border-line text-bone/75 bg-surface",
+    acid: "border-acid bg-acid text-bone",
+    electric: "border-electric bg-electric text-white",
+    neon: "border-neon bg-neon text-bone",
+    danger: "border-red-500 bg-red-500 text-white",
+    muted: "border-line text-muted bg-transparent",
   } as const;
 
   return (

@@ -14,7 +14,7 @@ const CONCEPTS = [
     role: "Reparte streams, música, anime y servicios digitales.",
     personality: "Ágil, seguro, servicial.",
     prop: "Bolso cruzado + control holográfico.",
-    palette: ["#FF2E9A", "#00D9FF", "#B7FF00"],
+    palette: ["#FF2E8B", "#00D9FF", "#B7FF00"],
     status: "Base actual",
   },
   {
@@ -32,13 +32,13 @@ const CONCEPTS = [
     role: "Cura el vibe: música, playlists y lanzamientos.",
     personality: "Juguetón, cool, social.",
     prop: "Audífonos + vinilo holográfico.",
-    palette: ["#FF2E9A", "#A020F0", "#00D9FF"],
+    palette: ["#FF2E8B", "#A020F0", "#00D9FF"],
     status: "Alternativa",
   },
 ];
 
 const PALETTE = [
-  { name: "Magenta dueño", hex: "#FF2E9A" },
+  { name: "Magenta dueño", hex: "#FF2E8B" },
   { name: "Cian", hex: "#00D9FF" },
   { name: "Ácido", hex: "#B7FF00" },
   { name: "Crema", hex: "#FFF3E0" },

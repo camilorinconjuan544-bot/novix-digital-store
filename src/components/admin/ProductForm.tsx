@@ -73,7 +73,7 @@ export function ProductForm({
     <form action={action} className="space-y-6">
       {product?.id && <input type="hidden" name="id" value={product.id} />}
 
-      <section className="border border-line bg-[#0A0810] p-5">
+      <section className="border border-line bg-surface p-5">
         <h2 className="mb-4 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-bone/50">
           Identidad del producto
         </h2>
@@ -118,7 +118,7 @@ export function ProductForm({
         </div>
       </section>
 
-      <section className="border border-line bg-[#0A0810] p-5">
+      <section className="border border-line bg-surface p-5">
         <h2 className="mb-4 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-bone/50">
           Condiciones comerciales
         </h2>
@@ -176,7 +176,7 @@ export function ProductForm({
         </div>
       </section>
 
-      <section className="border border-line bg-[#0A0810] p-5">
+      <section className="border border-line bg-surface p-5">
         <h2 className="mb-4 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-bone/50">
           Presentación visual
         </h2>
@@ -200,15 +200,15 @@ export function ProductForm({
           </Field>
           <div className="flex flex-col justify-end gap-2 pb-1">
             <label className="flex items-center gap-2 text-[0.75rem] text-bone/60">
-              <input type="checkbox" name="featured" defaultChecked={product?.featured} className="h-4 w-4 accent-[#B7FF00]" />
+              <input type="checkbox" name="featured" defaultChecked={product?.featured} className="h-4 w-4 accent-acid" />
               Destacado en inicio
             </label>
             <label className="flex items-center gap-2 text-[0.75rem] text-bone/60">
-              <input type="checkbox" name="active" defaultChecked={product?.active ?? true} className="h-4 w-4 accent-[#B7FF00]" />
+              <input type="checkbox" name="active" defaultChecked={product?.active ?? true} className="h-4 w-4 accent-acid" />
               Publicado
             </label>
             <label className="flex items-center gap-2 text-[0.75rem] text-bone/60">
-              <input type="checkbox" name="priceVerified" defaultChecked={product?.priceVerified} className="h-4 w-4 accent-[#B7FF00]" />
+              <input type="checkbox" name="priceVerified" defaultChecked={product?.priceVerified} className="h-4 w-4 accent-acid" />
               Precio verificado
             </label>
           </div>
@@ -232,7 +232,7 @@ export function ProductForm({
         <button
           type="submit"
           disabled={pending}
-          className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-6 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-void transition hover:bg-[#c8ff2e] disabled:opacity-60"
+          className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-6 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-bone transition hover:bg-[#db2777] disabled:opacity-60"
         >
           {pending ? "Guardando…" : product?.id ? "Guardar cambios" : "Crear producto"}
         </button>

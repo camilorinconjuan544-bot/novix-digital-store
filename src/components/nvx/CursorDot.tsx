@@ -25,7 +25,7 @@ export function CursorDot() {
         style={{ left: sx, top: sy }}
       />
       <motion.div
-        className="pointer-events-none fixed z-[350] hidden h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#2440D8]/40 lg:block"
+        className="pointer-events-none fixed z-[350] hidden h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#1F3BE8]/40 lg:block"
         style={{ left: sx, top: sy }}
       />
     </>

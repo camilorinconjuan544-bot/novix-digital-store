@@ -30,7 +30,7 @@ export default async function CatalogPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_70%_0%,rgba(160,32,240,0.28),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_70%_0%,rgba(124,58,237,0.28),transparent_60%)]" />
         <div className="container-nx relative py-14 md:py-20">
           <nav
             aria-label="Ruta de navegación"
@@ -60,7 +60,7 @@ export default async function CatalogPage() {
                 <Link
                   key={category.slug}
                   href={`/${category.slug}`}
-                  className="group relative flex items-center justify-between gap-2 overflow-hidden bg-[#0A0810] px-3 py-3 transition hover:bg-[#100C18]"
+                  className="group relative flex items-center justify-between gap-2 overflow-hidden bg-surface px-3 py-3 transition hover:bg-surface-2"
                 >
                   <span className="absolute inset-0 opacity-30">
                     <AbstractArt motif={category.art} accent={category.accent} dense />
@@ -87,7 +87,7 @@ export default async function CatalogPage() {
 
       <CatalogExplorer products={products} categories={categories} />
 
-      <section className="border-t border-line bg-[#0A0810]">
+      <section className="border-t border-line bg-surface">
         <div className="container-nx grid gap-8 py-14 md:grid-cols-3">
           {[
             {

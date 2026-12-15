@@ -1,27 +1,14 @@
 import { clsx } from "clsx";
+import { FoxMark } from "@/components/brand/FoxMark";
 
 type LogoVariant = "full" | "horizontal" | "compact" | "isotope" | "stacked" | "social";
 
 /**
- * Símbolo: la N dentro de un marco redondeado. Un solo trazo de 5 sobre una
- * retícula de 48 para que se lea igual a 16px que a 200px.
+ * Símbolo: el zorro de señal de NØVA. La marca vive en la cabeza, las orejas
+ * y la cola; el ojo Ø y el trazo grueso la sostienen a 16px.
  */
 export function Isotope({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      className={className}
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="4" y="4" width="40" height="40" rx="13" />
-      <path d="M17 32V16l14 16V16" />
-    </svg>
-  );
+  return <FoxMark className={className} />;
 }
 
 export function Wordmark({ className }: { className?: string }) {
