@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 
-const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke="#F5F3EE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="40" height="40" rx="13"/><path d="M17 32V16l14 16V16"/></g></svg>`;
+const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0A0A0A"/><rect x="4" y="4" width="40" height="40" rx="9" fill="none" stroke="#7C3AED" stroke-width="1.5" opacity="0.9"/><path d="M10 22 L14 10 L20 15 L24 7 L28 15 L34 10 L38 22 L34 35 L24 42 L14 35 Z" fill="#CBD5E1" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 13 L18 16 L14 20 Z" fill="#F472B6"/><path d="M34 13 L30 16 L34 20 Z" fill="#F472B6"/><path d="M15 26 L22 25 L21 30 L16 31 Z" fill="#06B6D4"/><path d="M26 25 L33 26 L32 31 L27 30 Z" fill="#06B6D4"/><path d="M22 33 L26 33 L24 36 Z" fill="#0A0A0A"/><path d="M8 36 L40 14" stroke="#F472B6" stroke-width="1.8" stroke-linecap="round"/><path d="M8 36 L40 14" stroke="#FFFFFF" stroke-width="0.5" stroke-linecap="round" opacity="0.5"/></svg>`;
 const MARK_URI = `data:image/svg+xml;base64,${Buffer.from(MARK).toString("base64")}`;
 
 async function loadAnton(origin: string) {
@@ -40,8 +40,20 @@ export async function GET(request: Request) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18, position: "relative" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MARK_URI} width={72} height={72} alt="" />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 80,
+              height: 80,
+              background: "#F5F3EE",
+              borderRadius: 20,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={MARK_URI} width={64} height={64} alt="" />
+          </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span
               style={{

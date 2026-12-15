@@ -1,3 +1,7 @@
+import { ShinobiFoxMark } from "@/components/brand/ShinobiFox";
+
+export { ShinobiFoxMark };
+
 type MarkProps = {
   className?: string;
   uid: string;
@@ -113,28 +117,6 @@ export function MechaFoxMark({ className, uid }: MarkProps) {
         <path d="M148 96 L138 96 L138 106" fill="none" stroke="#06b6d4" strokeWidth="1.5" opacity="0.7" />
         <path d="M60 70 L74 62" stroke="#ffffff" strokeOpacity="0.5" strokeWidth="2" />
         <path d="M140 70 L126 62" stroke="#0a0a0a" strokeOpacity="0.2" strokeWidth="2" />
-      </g>
-    </svg>
-  );
-}
-
-export function ShinobiFoxMark({ className, uid }: MarkProps) {
-  return (
-    <svg viewBox="0 0 200 200" className={className} role="img" aria-label="Shinobi fox">
-      <CyberDefs uid={uid} />
-      <g filter={`url(#${uid}-glow)`}>
-        <path d="M32 64 L66 18 L94 40 L108 10 L126 40 L168 64 L148 130 L100 184 L52 130 Z" fill="#0a0a0a" stroke="#7c3aed" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M52 68 L76 34 L96 52 L108 28 L122 52 L148 68 L132 118 L100 156 L68 118 Z" fill={`url(#${uid}-chrome)`} stroke="#0a0a0a" strokeWidth="2" strokeLinejoin="round" />
-        <path d="M56 70 L144 64 L140 84 L60 90 Z" fill="#0a0a0a" />
-        <rect x="76" y="68" width="48" height="14" rx="2" fill={`url(#${uid}-chrome)`} stroke="#0a0a0a" strokeWidth="1.5" />
-        <circle cx="100" cy="75" r="5" fill="none" stroke="#0a0a0a" strokeWidth="1.5" />
-        <line x1="96" y1="79" x2="104" y2="71" stroke="#0a0a0a" strokeWidth="1.5" />
-        <path d="M64 94 L136 88 L130 112 L70 118 Z" fill="#0a0a0a" />
-        <path d="M70 100 L92 98" stroke="#06b6d4" strokeWidth="2" />
-        <path d="M108 98 L130 96" stroke="#06b6d4" strokeWidth="2" />
-        <path d="M36 124 L164 44" stroke="#f472b6" strokeWidth="3" strokeLinecap="round" />
-        <path d="M40 130 L160 50" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1" />
-        <path d="M164 44 L176 40 L170 52 Z" fill="#f472b6" />
       </g>
     </svg>
   );

@@ -1,21 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <title>NØVIX</title>
-  <rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#1F3BE8"/>
-  <rect x="6" y="6" width="36" height="36" rx="8" fill="#EFEDE8"/>
-  <g stroke="#0B0B0B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M11 34C7 35 6 40 10 42C13 43.5 16 41.5 15 38.5C17 39.5 19 37.5 18 35.5Z" fill="#EFEDE8"/>
-    <path d="M11 35C8.5 36 8 39.5 11 40.5" fill="none" stroke="#35E0F0" stroke-width="2"/>
-    <path d="M15 18L12 8L21 14Z" fill="#EFEDE8"/>
-    <path d="M29 14L36 7L37 18Z" fill="#EFEDE8"/>
-    <path d="M15.5 17L13.5 11L19 14.5Z" fill="#FF2E8B" stroke="none"/>
-    <path d="M30 14.5L34.5 10L35 17Z" fill="#FF2E8B" stroke="none"/>
-    <circle cx="23" cy="23" r="9.5" fill="#EFEDE8"/>
-    <path d="M29.5 21L41 24L30.5 28Z" fill="#EFEDE8"/>
-    <path d="M39.5 23L42 24L39.5 25.5Z" fill="#0B0B0B"/>
-    <path d="M15 26L12 29L16.5 28.5Z" fill="#EFEDE8"/>
-    <circle cx="28" cy="21.5" r="2.6" fill="none" stroke="#FF2E8B" stroke-width="1.8"/>
-    <path d="M26.2 23.3L29.8 19.7" stroke="#FF2E8B" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M17 22L19 22.5M16.5 24L18.5 24.5" stroke="#0B0B0B" stroke-width="1" opacity="0.4"/>
-  </g>
+  <title>NØVIX — Shinobi Fox</title>
+  <rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0A0A0A"/>
+  <rect x="4" y="4" width="40" height="40" rx="9" fill="none" stroke="#7C3AED" stroke-width="1.5" opacity="0.9"/>
+  <path d="M10 22 L14 10 L20 15 L24 7 L28 15 L34 10 L38 22 L34 35 L24 42 L14 35 Z" fill="#CBD5E1" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M14 13 L18 16 L14 20 Z" fill="#F472B6"/>
+  <path d="M34 13 L30 16 L34 20 Z" fill="#F472B6"/>
+  <path d="M15 26 L22 25 L21 30 L16 31 Z" fill="#06B6D4"/>
+  <path d="M26 25 L33 26 L32 31 L27 30 Z" fill="#06B6D4"/>
+  <path d="M22 33 L26 33 L24 36 Z" fill="#0A0A0A"/>
+  <path d="M8 36 L40 14" stroke="#F472B6" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M8 36 L40 14" stroke="#FFFFFF" stroke-width="0.5" stroke-linecap="round" opacity="0.5"/>
 </svg>
-

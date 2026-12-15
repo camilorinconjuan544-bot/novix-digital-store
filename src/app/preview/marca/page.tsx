@@ -20,9 +20,9 @@ const EXPRESSIONS = [
 ] as const;
 
 const DOWNLOADS = [
-  { href: "/brand/favicon-n.svg", label: "Favicon N" },
-  { href: "/brand/isotipo.svg", label: "Isotipo Ø" },
-  { href: "/brand/avatar-nova.svg", label: "Avatar NØVA" },
+  { href: "/brand/favicon-n.svg", label: "Favicon Shinobi" },
+  { href: "/brand/isotipo.svg", label: "Isotipo Shinobi" },
+  { href: "/brand/avatar-nova.svg", label: "Avatar Shinobi" },
 ];
 
 export default function MarcaPage() {
@@ -117,13 +117,13 @@ export default function MarcaPage() {
           <div className="mt-4 flex flex-wrap items-end gap-8 border border-line bg-surface p-5">
             <div className="flex flex-col items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/favicon-n.svg" alt="Favicon NØVIX" className="h-16 w-16 rounded-xl border border-line" />
-              <p className="font-mono text-[0.5rem] uppercase tracking-[0.16em] text-bone/40">Favicon · N</p>
+              <img src="/brand/favicon-n.svg" alt="Favicon NØVIX Shinobi Fox" className="h-16 w-16 rounded-xl border border-line" />
+              <p className="font-mono text-[0.5rem] uppercase tracking-[0.16em] text-bone/40">Favicon · Shinobi</p>
             </div>
             <div className="flex flex-col items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/avatar-nova.svg" alt="Avatar NØVA" className="h-16 w-16 rounded-xl border border-line" />
-              <p className="font-mono text-[0.5rem] uppercase tracking-[0.16em] text-bone/40">Avatar · Ø</p>
+              <img src="/brand/avatar-nova.svg" alt="Avatar NØVIX Shinobi Fox" className="h-16 w-16 rounded-xl border border-line" />
+              <p className="font-mono text-[0.5rem] uppercase tracking-[0.16em] text-bone/40">Avatar · Shinobi</p>
             </div>
             <div className="flex items-end gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -30,6 +30,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: STORE_NAME }],
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico"],
+  },
   openGraph: {
     type: "website",
     locale: "es_MX",
@@ -106,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               slogan: SLOGAN,
               description:
                 "Tienda digital de entretenimiento: streaming, música, anime y herramientas digitales.",
-              logo: `${SITE_URL}/brand/avatar.svg`,
+              logo: `${SITE_URL}/icons/icon-512.png`,
             }),
           }}
         />

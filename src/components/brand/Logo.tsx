@@ -1,14 +1,14 @@
 import { clsx } from "clsx";
-import { FoxMark } from "@/components/brand/FoxMark";
+import { ShinobiFoxIcon } from "@/components/brand/ShinobiFox";
 
 type LogoVariant = "full" | "horizontal" | "compact" | "isotope" | "stacked" | "social";
 
 /**
- * Símbolo: el zorro de señal de NØVA. La marca vive en la cabeza, las orejas
- * y la cola; el ojo Ø y el trazo grueso la sostienen a 16px.
+ * Símbolo: el zorro shinobi. La cabeza clara, la cinta y el tajo rosa
+ * sostienen la marca desde 16 px hasta el header y el footer.
  */
 export function Isotope({ className }: { className?: string }) {
-  return <FoxMark className={className} />;
+  return <ShinobiFoxIcon className={className} />;
 }
 
 export function Wordmark({ className }: { className?: string }) {
