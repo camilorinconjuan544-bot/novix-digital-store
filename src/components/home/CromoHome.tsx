@@ -7,6 +7,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { OrderLookupForm } from "@/app/pedido/OrderLookupForm";
 import { formatMoney } from "@/lib/money";
 import { whatsappLink } from "@/lib/whatsapp";
+import type { ReactNode } from "react";
 import type { ProductView } from "@/lib/types";
 import { FALLBACK_PRODUCTS } from "@/lib/fallback-catalog";
 
@@ -72,13 +73,14 @@ function ChromeStar({ className = "" }: { className?: string }) {
   );
 }
 
-export function CromoHome({ products }: { products: ProductView[] }) {
+export function CromoHome({ products, hero }: { products: ProductView[]; hero?: ReactNode }) {
   const items = products.length >= 4 ? products.slice(0, 6) : FALLBACK_PRODUCTS;
   const heroProducts = items.slice(0, 4);
   const platforms = items.map((product) => product.name.toUpperCase());
 
   return (
     <>
+      {hero ?? (
       <section className="chrome-grid relative overflow-hidden border-b border-line">
         <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" />
         <div className="pointer-events-none absolute -right-24 top-24 h-80 w-80 rounded-full bg-neon/15 blur-[120px]" />
@@ -179,6 +181,7 @@ export function CromoHome({ products }: { products: ProductView[] }) {
           </div>
         </div>
       </section>
+      )}
 
       <Marquee
         items={platforms}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CromoHome } from "@/components/home/CromoHome";
+import { NovixTvHero } from "@/components/home/NovixTvHero";
 import { getProducts } from "@/lib/services/catalog";
 import type { ProductView } from "@/lib/types";
 
@@ -20,5 +21,5 @@ export default async function HomePage() {
     products = [];
   }
 
-  return <CromoHome products={products} />;
+  return <CromoHome products={products} hero={<NovixTvHero products={products} />} />;
 }
