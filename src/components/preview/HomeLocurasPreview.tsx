@@ -697,6 +697,9 @@ export function HomeLocurasPreview() {
             <Link href="/" className="font-mono text-[0.4rem] uppercase tracking-[0.14em] text-electric underline-offset-4 hover:underline">
               Ver NØVIX TV avanzado →
             </Link>
+            <Link href="/preview/admin-tv" className="font-mono text-[0.4rem] uppercase tracking-[0.14em] text-[#F472B6] underline-offset-4 hover:underline">
+              Probar administrador →
+            </Link>
           </>
         }
       >
