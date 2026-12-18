@@ -676,7 +676,7 @@ export function HomeLocurasPreview() {
         </h1>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted">
           Cuatro mecánicas distintas, no cuatro cambios de color. Cada una se puede aplicar sola.
-          Nada de esto está en la tienda real todavía.
+          NØVIX TV ya está potenciado en la home; los otros tres siguen en preview.
         </p>
         <div className="mt-7 flex flex-wrap gap-2">
           <a href="#tv" className="border border-electric bg-electric px-3 py-2 font-mono text-[0.42rem] uppercase tracking-[0.12em] text-white">01 · NØVIX TV</a>
@@ -693,10 +693,10 @@ export function HomeLocurasPreview() {
         subtitle="La home deja de ser una página y se convierte en un canal en vivo. El usuario no scrollea: cambia de señal."
         footer={
           <>
-            <Tag active>La más NØVIX</Tag>
-            <span className="font-mono text-[0.4rem] uppercase tracking-[0.14em] text-muted">
-              Dial + scanlines + mascota de estación
-            </span>
+            <Tag active>Ya en la home</Tag>
+            <Link href="/" className="font-mono text-[0.4rem] uppercase tracking-[0.14em] text-electric underline-offset-4 hover:underline">
+              Ver NØVIX TV avanzado →
+            </Link>
           </>
         }
       >
