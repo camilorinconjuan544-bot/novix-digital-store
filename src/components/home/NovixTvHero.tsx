@@ -32,6 +32,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
   const [sound, setSound] = useState(false);
   const [auto, setAuto] = useState(false);
   const [theater, setTheater] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [zapping, setZapping] = useState(false);
   const [clock, setClock] = useState("--:--:--");
   const [lastAdded, setLastAdded] = useState<string | null>(null);
@@ -82,6 +83,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
       const next = ((index % items.length) + items.length) % items.length;
       setChannel(next);
       setPowered(true);
+      setGuideOpen(false);
       triggerZap();
       playZap();
     },
@@ -114,8 +116,11 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
         setSound((value) => !value);
       } else if (event.key.toLowerCase() === "a") {
         setAuto((value) => !value);
+      } else if (event.key.toLowerCase() === "g") {
+        setGuideOpen((value) => !value);
       } else if (event.key === "Escape") {
         setTheater(false);
+        setGuideOpen(false);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -355,6 +360,67 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                     </button>
                   </div>
                 )}
+                {guideOpen && (
+                  <div className="absolute inset-0 z-40 flex flex-col bg-[#050507]/95 p-3 backdrop-blur-sm sm:p-4">
+                    <div className="flex items-center justify-between border-b border-white/15 pb-2">
+                      <div>
+                        <p className="font-mono text-[0.36rem] uppercase tracking-[0.16em] text-[#F472B6]">
+                          Guía NØVIX TV · Hoy
+                        </p>
+                        <p className="mt-1 font-display text-xl uppercase leading-none">Programación</p>
+                      </div>
+                      <button
+                        onClick={() => setGuideOpen(false)}
+                        className="border border-white/15 px-2.5 py-1.5 font-mono text-[0.34rem] uppercase tracking-[0.1em] text-white/50 transition hover:border-[#F472B6] hover:text-[#F472B6]"
+                      >
+                        Cerrar ✕
+                      </button>
+                    </div>
+                    <div className="mt-1 min-h-0 flex-1 overflow-y-auto">
+                      {items.map((item, index) => (
+                        <button
+                          key={item.slug}
+                          onClick={() => selectChannel(index)}
+                          className={`grid w-full grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-2 border-b border-white/10 px-1 py-2 text-left transition hover:bg-white/5 ${
+                            index === channel ? "bg-white/5" : ""
+                          }`}
+                        >
+                          <span className="font-display text-lg leading-none text-white/30">{channelNumber(index)}</span>
+                          <span className="min-w-0">
+                            <span className="block truncate font-display text-sm uppercase leading-none">{item.name}</span>
+                            <span className="mt-1 block truncate font-mono text-[0.3rem] uppercase tracking-[0.1em] text-white/35">
+                              {item.category.name} · {item.duration}
+                            </span>
+                          </span>
+                          <span className="text-right">
+                            <span className={`block font-mono text-[0.32rem] uppercase tracking-[0.1em] ${index === channel ? "text-[#F472B6]" : "text-white/45"}`}>
+                              {index === channel ? "Ahora" : "Disponible"}
+                            </span>
+                            <span className="mt-0.5 block font-mono text-[0.32rem] text-white/35">{formatMoney(item.price)}</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="mt-2 border border-white/10 bg-white/[0.03] p-2.5">
+                      <div className="flex items-end justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-mono text-[0.3rem] uppercase tracking-[0.14em] text-[#F472B6]">
+                            Ahora en pantalla
+                          </p>
+                          <p className="mt-1 truncate font-display text-base uppercase leading-none">{current.name}</p>
+                          <p className="mt-1 line-clamp-1 text-[0.4rem] leading-relaxed text-white/40">{current.tagline}</p>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <p className="font-display text-lg leading-none">{formatMoney(current.price)}</p>
+                          <p className="mt-1 font-mono text-[0.3rem] uppercase tracking-[0.1em] text-white/35">{current.duration}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="mt-2 font-mono text-[0.3rem] uppercase tracking-[0.1em] text-white/25">
+                      Selecciona un canal para sintonizar · G para cerrar
+                    </p>
+                  </div>
+                )}
                 <div className="tv-scanlines pointer-events-none absolute inset-0 z-30" />
                 <div className="tv-vignette pointer-events-none absolute inset-0 z-30" />
               </div>
@@ -488,15 +554,21 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                 </div>
               </div>
 
+              <button
+                onClick={() => setGuideOpen((value) => !value)}
+                className="mt-3 flex w-full items-center justify-between border border-white/15 px-3 py-2 font-mono text-[0.36rem] uppercase tracking-[0.12em] text-white/55 transition hover:border-[#F472B6] hover:text-[#F472B6]"
+              >
+                Guía de programación <span>G</span>
+              </button>
               <a
                 href="#planes"
-                className="mt-3 flex items-center justify-between border border-white/15 px-3 py-2 font-mono text-[0.36rem] uppercase tracking-[0.12em] text-white/55 transition hover:border-[#F472B6] hover:text-[#F472B6]"
+                className="mt-1.5 flex w-full items-center justify-between border border-white/10 px-3 py-2 font-mono text-[0.34rem] uppercase tracking-[0.1em] text-white/35 transition hover:border-white/30 hover:text-white/70"
               >
-                Guía de programación <span>→</span>
+                Ver catálogo <span>↓</span>
               </a>
 
               <p className="mt-3 font-mono text-[0.32rem] uppercase leading-relaxed tracking-[0.1em] text-white/25">
-                ← → canal · 1–6 salto · espacio power · m sonido · a auto
+                ← → canal · 1–6 salto · g guía · espacio power · m sonido · a auto
               </p>
             </div>
           </div>
