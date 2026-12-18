@@ -31,6 +31,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
   const [powered, setPowered] = useState(true);
   const [sound, setSound] = useState(false);
   const [auto, setAuto] = useState(false);
+  const [theater, setTheater] = useState(false);
   const [zapping, setZapping] = useState(false);
   const [clock, setClock] = useState("--:--:--");
   const [lastAdded, setLastAdded] = useState<string | null>(null);
@@ -113,6 +114,8 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
         setSound((value) => !value);
       } else if (event.key.toLowerCase() === "a") {
         setAuto((value) => !value);
+      } else if (event.key === "Escape") {
+        setTheater(false);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -126,6 +129,15 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
     }, 8000);
     return () => window.clearInterval(id);
   }, [auto, channel, powered, selectChannel]);
+
+  useEffect(() => {
+    if (!theater) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [theater]);
 
   useEffect(() => {
     return () => {
@@ -154,7 +166,13 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
   if (!current) return null;
 
   return (
-    <section className="relative overflow-hidden border-b border-line bg-[#050507] text-white">
+    <section
+      className={`bg-[#050507] text-white ${
+        theater
+          ? "fixed inset-0 z-[100] overflow-y-auto"
+          : "relative overflow-hidden border-b border-line"
+      }`}
+    >
       <style>{`
         .tv-crt { background: #050507; }
         .tv-scanlines {
@@ -189,7 +207,16 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
       <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-electric/20 blur-[110px]" />
       <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-[#F472B6]/15 blur-[110px]" />
 
-      <div className="relative mx-auto max-w-[1440px] px-3 py-4 sm:px-5 sm:py-6">
+      {theater && (
+        <button
+          onClick={() => setTheater(false)}
+          className="fixed right-4 top-4 z-[110] border border-white/20 bg-black/80 px-3 py-2 font-mono text-[0.4rem] uppercase tracking-[0.14em] text-white/70 backdrop-blur transition hover:border-[#F472B6] hover:text-[#F472B6]"
+        >
+          Salir del cine ✕
+        </button>
+      )}
+
+      <div className={`relative mx-auto max-w-[1440px] px-3 py-4 sm:px-5 sm:py-6 ${theater ? "pt-14" : ""}`}>
         <div className="border border-white/15 bg-[#08080c] p-2 shadow-[0_40px_120px_rgba(0,0,0,0.55)] sm:p-3">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-1 pb-2 sm:px-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -426,6 +453,13 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                   Auto {auto ? "on" : "off"}
                 </button>
               </div>
+
+              <button
+                onClick={() => setTheater(true)}
+                className="mt-1.5 w-full border border-white/15 py-2 font-mono text-[0.34rem] uppercase tracking-[0.1em] text-white/45 transition hover:border-[#F472B6] hover:text-[#F472B6]"
+              >
+                Modo cine ⛶
+              </button>
 
               <div className="mt-3 border-t border-white/10 pt-3">
                 <div className="flex items-center justify-between font-mono text-[0.34rem] uppercase tracking-[0.12em] text-white/35">
