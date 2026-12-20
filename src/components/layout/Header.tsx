@@ -41,17 +41,24 @@ export function Header() {
     <>
       <header
         className={clsx(
-          "sticky top-0 z-50 transition-all duration-500",
-          scrolled ? "bg-void/85 backdrop-blur-xl" : "bg-transparent",
+          "sticky top-0 z-50 px-3 transition-all duration-500",
+          scrolled ? "pt-2" : "pt-3",
         )}
       >
-        <div className="container-nx flex items-center justify-between gap-4 py-4">
+        <div
+          className={clsx(
+            "mx-auto flex max-w-[1320px] items-center justify-between gap-3 rounded-[26px] border px-3 py-2.5 backdrop-blur-xl transition-all duration-500",
+            scrolled
+              ? "border-bone/10 bg-void/90 shadow-[0_18px_55px_rgba(10,10,10,0.14),inset_0_1px_0_rgba(255,255,255,0.8)]"
+              : "border-bone/10 bg-white/75 shadow-[0_24px_70px_rgba(10,10,10,0.10),inset_0_1px_0_rgba(255,255,255,0.9)]",
+          )}
+        >
           <Link href="/" aria-label="NØVIX Digital Store — inicio" className="shrink-0">
             <Logo variant="horizontal" className="text-bone" />
           </Link>
 
           <nav
-            className="hidden items-center gap-1 rounded-full border border-white/10 bg-[#0b0b10] p-1 shadow-[0_18px_50px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] lg:flex"
+            className="hidden items-center gap-1 rounded-full border border-bone/10 bg-bone/[0.03] p-1 lg:flex"
             aria-label="Navegación principal"
           >
             {NAV_LINKS.map((link) => {
@@ -60,30 +67,31 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={active ? "page" : undefined}
                   className={clsx(
-                    "rounded-full px-3.5 py-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] transition",
-                    active
-                      ? "bg-[#F4F1EA] text-black"
-                      : "text-white/55 hover:bg-white/10 hover:text-white",
+                    "relative rounded-full px-3 py-1.5 font-mono text-[0.52rem] uppercase tracking-[0.12em] transition-colors",
+                    active ? "text-void" : "text-bone/45 hover:text-bone",
                   )}
                 >
-                  {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="header-active"
+                      className="absolute inset-0 rounded-full bg-bone"
+                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden items-center gap-3 rounded-full border border-black/10 bg-[#F4F1EA] px-3 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] xl:flex">
-              <span className="h-8 w-px bg-black/20" />
-              <div>
-                <p className="font-mono text-[0.36rem] uppercase tracking-[0.16em] text-black/45">
-                  Señal abierta
-                </p>
-                <p className="mt-0.5 font-display text-[0.9rem] uppercase italic leading-none text-black">
-                  Hoy · 24/7
-                </p>
-              </div>
+            <div className="hidden items-center gap-2 rounded-full border border-bone/10 bg-white/60 px-2.5 py-1.5 xl:flex">
+              <span className="pulse-dot h-1.5 w-1.5 bg-[#65a30d]" />
+              <span className="font-mono text-[0.36rem] uppercase tracking-[0.14em] text-bone/50">
+                Señal abierta · 24/7
+              </span>
             </div>
 
             <a
@@ -91,22 +99,22 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { source: "header" })}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/20 text-black/60 transition hover:border-black hover:text-black"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-bone/20 text-bone/60 transition hover:border-bone hover:text-bone"
               aria-label="Contactar por WhatsApp"
             >
-              <Icon name="whatsapp" size={16} />
+              <Icon name="whatsapp" size={15} />
             </a>
             <button
               onClick={openCart}
-              className="group relative flex h-10 items-center gap-2 rounded-full border border-black/15 bg-white/55 px-3 text-black/75 transition hover:border-black/35 hover:text-black"
+              className="group relative flex h-9 items-center gap-2 rounded-full border border-bone/15 bg-bone/[0.03] px-3 text-bone/75 transition hover:border-bone/35 hover:text-bone"
               aria-label={`Abrir carrito, ${totals.count} artículos`}
             >
-              <Icon name="cart" size={16} />
-              <span className="hidden font-mono text-[0.56rem] uppercase tracking-[0.14em] sm:inline">
+              <Icon name="cart" size={15} />
+              <span className="hidden font-mono text-[0.5rem] uppercase tracking-[0.12em] sm:inline">
                 Carrito
               </span>
               {hydrated && totals.count > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A3E635] px-1 font-mono text-[0.46rem] font-bold text-black">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-bone px-1 font-mono text-[0.4rem] font-bold text-void">
                   {totals.count}
                 </span>
               )}
@@ -114,11 +122,11 @@ export function Header() {
 
             <button
               onClick={() => setMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/20 bg-white/55 text-black/70 transition hover:border-black hover:text-black lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-bone/20 bg-white/55 text-bone/70 transition hover:border-bone hover:text-bone lg:hidden"
               aria-label="Abrir menú"
               aria-expanded={menuOpen}
             >
-              <Icon name="menu" size={18} />
+              <Icon name="menu" size={16} />
             </button>
           </div>
         </div>
