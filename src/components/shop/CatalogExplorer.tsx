@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import { clsx } from "clsx";
-import { ProductCard } from "./ProductCard";
+import { CompactProductCard } from "./CompactProductCard";
 import { Icon } from "@/components/ui/Icon";
 import { MascotSignal } from "@/components/brand/MascotSignal";
 import { AVAILABILITY_LABEL } from "@/lib/constants";
@@ -172,9 +172,9 @@ export function CatalogExplorer({
             </button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((product) => (
-              <ProductCard key={product.slug} product={product} />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filtered.map((product, index) => (
+              <CompactProductCard key={product.slug} product={product} index={index} />
             ))}
           </div>
         )}

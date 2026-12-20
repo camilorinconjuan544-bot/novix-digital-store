@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
 import { MascotSignal } from "@/components/brand/MascotSignal";
-import { ProductCard } from "@/components/shop/ProductCard";
+import { CompactCatalogSection } from "@/components/home/CompactCatalogSection";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { OrderLookupForm } from "@/app/pedido/OrderLookupForm";
 import { formatMoney } from "@/lib/money";
@@ -195,29 +195,7 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
         </div>
       </section>
 
-      <section id="planes" className="scroll-mt-28 border-b border-line bg-surface">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
-            <div>
-              <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-electric">Catálogo / planes</p>
-              <h2 className="mt-2 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] uppercase leading-none">
-                Elige tu señal.
-              </h2>
-            </div>
-            <Link
-              href="/catalogo"
-              className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-electric hover:text-acid"
-            >
-              Ver catálogo completo →
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <CompactCatalogSection products={items} />
 
       <section id="como" className="mx-auto max-w-[1280px] scroll-mt-28 px-5 py-16 lg:px-8 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
