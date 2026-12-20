@@ -2,35 +2,15 @@ import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
 import { MascotSignal } from "@/components/brand/MascotSignal";
 import { CompactCatalogSection } from "@/components/home/CompactCatalogSection";
+import { ComoFuncionaStepper } from "@/components/home/ComoFuncionaStepper";
 import { TrustCintaNegra } from "@/components/home/TrustCintaNegra";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { OrderLookupForm } from "@/app/pedido/OrderLookupForm";
 import { formatMoney } from "@/lib/money";
 import { whatsappLink } from "@/lib/whatsapp";
 import type { ReactNode } from "react";
 import type { ProductView } from "@/lib/types";
 import { FALLBACK_PRODUCTS } from "@/lib/fallback-catalog";
-
-const STEPS: { n: string; title: string; text: string; icon: IconName }[] = [
-  {
-    n: "01",
-    title: "Elige tu plan",
-    text: "Mira la ficha, la duración y las condiciones antes de pagar.",
-    icon: "search",
-  },
-  {
-    n: "02",
-    title: "Paga por Nequi o Bancolombia",
-    text: "Una persona valida el pago y te confirma el monto.",
-    icon: "bank",
-  },
-  {
-    n: "03",
-    title: "Recibe los pasos por WhatsApp",
-    text: "Te acompañamos hasta que el servicio quede activo.",
-    icon: "whatsapp",
-  },
-];
 
 const FAQS = [
   {
@@ -179,30 +159,7 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
 
       <CompactCatalogSection products={items} />
 
-      <section id="como" className="mx-auto max-w-[1280px] scroll-mt-28 px-5 py-16 lg:px-8 lg:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
-          <div>
-            <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-electric">Cómo funciona</p>
-            <h2 className="mt-2 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] uppercase leading-none">
-              Tres pasos. Cero ruido.
-            </h2>
-          </div>
-          <span className="font-mono text-[0.44rem] uppercase tracking-[0.14em] text-muted">Activación humana</span>
-        </div>
-        <div className="mt-8 grid gap-3 md:grid-cols-3">
-          {STEPS.map((step, index) => (
-            <div key={step.n} className="relative border border-line bg-surface p-5">
-              {index < 2 && <span className="absolute -right-2 top-1/2 hidden h-px w-4 bg-electric/40 md:block" />}
-              <div className="flex items-center justify-between font-mono text-[0.42rem] uppercase tracking-[0.14em] text-muted">
-                <span>{step.n}</span>
-                <Icon name={step.icon} size={16} className="text-electric" />
-              </div>
-              <div className="mt-5 font-display text-[1.4rem] uppercase leading-none">{step.title}</div>
-              <p className="mt-2 text-[0.72rem] leading-relaxed text-muted">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ComoFuncionaStepper />
 
       <section id="marca" className="relative scroll-mt-28 overflow-hidden border-y border-line bg-surface">
         <span className="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 font-display text-[18rem] leading-none text-bone/[0.035]">
