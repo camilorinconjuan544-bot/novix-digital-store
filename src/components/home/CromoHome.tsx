@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
 import { CompactCatalogSection } from "@/components/home/CompactCatalogSection";
 import { ComoFuncionaStepper } from "@/components/home/ComoFuncionaStepper";
+import { MesaRespuestas } from "@/components/home/MesaRespuestas";
 import { SeguimientoConsola } from "@/components/home/SeguimientoConsola";
 import { TrustCintaNegra } from "@/components/home/TrustCintaNegra";
 import { formatMoney } from "@/lib/money";
@@ -9,25 +10,6 @@ import { whatsappLink } from "@/lib/whatsapp";
 import type { ReactNode } from "react";
 import type { ProductView } from "@/lib/types";
 import { FALLBACK_PRODUCTS } from "@/lib/fallback-catalog";
-
-const FAQS = [
-  {
-    q: "¿Piden mi contraseña?",
-    a: "No. La activación se hace contigo y nunca pedimos acceso a tu cuenta. Si alguien te la pide a nombre de NØVIX, no es nuestro equipo.",
-  },
-  {
-    q: "¿Cuánto tarda la activación?",
-    a: "Depende del plan y de la plataforma. Te confirmamos el tiempo antes de pagar y te avisamos por WhatsApp cuando esté listo.",
-  },
-  {
-    q: "¿Puedo pagar por Nequi?",
-    a: "Sí. También por transferencia Bancolombia, Daviplata o coordinando el medio por WhatsApp.",
-  },
-  {
-    q: "¿Qué pasa si el servicio no queda activo?",
-    a: "Revisamos el caso. Si no podemos activarlo, devolvemos el monto por el mismo medio de pago.",
-  },
-];
 
 function ChromeStar({ className = "" }: { className?: string }) {
   return (
@@ -154,37 +136,7 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
 
       <SeguimientoConsola />
 
-      <section id="faq" className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
-            <div>
-              <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-electric">Preguntas</p>
-              <h2 className="mt-2 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] uppercase leading-none">
-                Preguntas frecuentes.
-              </h2>
-            </div>
-            <Link
-              href="/faq"
-              className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-electric hover:text-acid"
-            >
-              Ver todas →
-            </Link>
-          </div>
-          <div className="mt-6 grid gap-3 md:grid-cols-2">
-            {FAQS.map((faq, index) => (
-              <div key={faq.q} className="border border-line bg-void p-5">
-                <div className="flex items-start justify-between gap-4">
-                  <p className="font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.06em] text-bone/80">
-                    {faq.q}
-                  </p>
-                  <span className="font-mono text-[0.5rem] text-electric">0{index + 1}</span>
-                </div>
-                <p className="mt-3 text-[0.72rem] leading-relaxed text-muted">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MesaRespuestas />
 
       <section className="relative overflow-hidden border-t border-line">
         <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-electric/10 blur-[120px]" />
