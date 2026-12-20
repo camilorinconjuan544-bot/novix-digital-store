@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
 import { MascotSignal } from "@/components/brand/MascotSignal";
 import { CompactCatalogSection } from "@/components/home/CompactCatalogSection";
+import { TrustCintaNegra } from "@/components/home/TrustCintaNegra";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { OrderLookupForm } from "@/app/pedido/OrderLookupForm";
 import { formatMoney } from "@/lib/money";
@@ -9,13 +10,6 @@ import { whatsappLink } from "@/lib/whatsapp";
 import type { ReactNode } from "react";
 import type { ProductView } from "@/lib/types";
 import { FALLBACK_PRODUCTS } from "@/lib/fallback-catalog";
-
-const TRUST: { icon: IconName; title: string; text: string }[] = [
-  { icon: "users", title: "Pago validado por una persona", text: "Revisamos el comprobante antes de activar." },
-  { icon: "eye", title: "Tu pedido tiene folio", text: "Consultas el estado real cuando quieras." },
-  { icon: "lock", title: "Nunca pedimos contraseñas", text: "La activación se hace contigo." },
-  { icon: "whatsapp", title: "Soporte por WhatsApp", text: "Respondemos en horario hábil." },
-];
 
 const STEPS: { n: string; title: string; text: string; icon: IconName }[] = [
   {
@@ -181,19 +175,7 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
       </section>
       )}
 
-      <section className="border-b border-line">
-        <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          {TRUST.map((item) => (
-            <div key={item.title} className="flex gap-3">
-              <Icon name={item.icon} size={17} className="mt-0.5 shrink-0 text-electric" />
-              <div>
-                <p className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-bone/75">{item.title}</p>
-                <p className="mt-1 text-[0.68rem] leading-relaxed text-muted">{item.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <TrustCintaNegra />
 
       <CompactCatalogSection products={items} />
 
