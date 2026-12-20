@@ -624,7 +624,7 @@ function IdeaFusion() {
               </div>
             </div>
 
-            <div className="relative mx-auto flex aspect-square w-56 items-center justify-center sm:w-64">
+            <div className="relative mx-auto flex aspect-square w-56 items-center justify-center xl:w-64">
               <motion.div
                 className="absolute inset-3 rounded-full bg-[conic-gradient(from_0deg,transparent,rgba(255,46,139,0.55),transparent_30%,rgba(53,224,240,0.45),transparent_60%)] blur-2xl"
                 animate={reduce ? undefined : { rotate: 360 }}

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { LoginForm } from "@/components/admin/LoginForm";
-import { MascotSignal } from "@/components/brand/MascotSignal";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { getSession } from "@/lib/auth";
@@ -19,76 +18,121 @@ export default async function AdminLoginPage() {
   if (session) redirect("/admin");
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden border-r border-line bg-surface lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_30%,rgba(124,58,237,0.28),transparent_65%)]" />
-        <div className="chrome-grid absolute inset-0 opacity-50" />
-        <div className="relative flex h-full flex-col justify-between p-10 xl:p-12">
-          <div className="flex items-start justify-between gap-4">
-            <Logo variant="full" className="w-48" />
-            <span className="flex items-center gap-2 border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-bone/40">
-              <span className="pulse-dot h-1.5 w-1.5 bg-acid" />
-              Admin / 01
-            </span>
+    <div className="grid min-h-screen lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="relative hidden flex-col justify-between overflow-hidden border-r border-void/10 bg-bone p-10 text-void lg:flex xl:p-12">
+        <div className="chrome-grid absolute inset-0 opacity-20" />
+        <div className="pointer-events-none absolute inset-x-0 top-[58%] overflow-hidden opacity-[0.035]">
+          <div className="marquee-track-slow flex w-max items-center gap-8 whitespace-nowrap font-display text-[9rem] uppercase leading-none text-void">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span key={index} className="flex items-center gap-8">
+                NØVIX <span className="text-acid">/</span> CONTROL <span className="text-acid">/</span>
+              </span>
+            ))}
           </div>
+        </div>
+        <span className="absolute right-4 top-1/2 hidden -translate-y-1/2 font-mono text-[0.42rem] uppercase tracking-[0.24em] text-void/20 [writing-mode:vertical-rl] lg:block">
+          Acceso / 05 / NØVIX
+        </span>
 
-          <div className="relative mx-auto w-full max-w-sm">
-            <div
-              className="chrome-orb absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-35"
-              aria-hidden
-            />
-            <div
-              className="chrome-sheen absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25"
-              aria-hidden
-            />
-            <MascotSignal className="relative w-full" label="NØVA, mascota de NØVIX" />
-            <span className="absolute bottom-2 right-2 font-mono text-[0.4rem] uppercase tracking-[0.16em] text-bone/30">
-              NØVA / sistema
-            </span>
-          </div>
+        <div className="relative flex items-start justify-between gap-4">
+          <Logo variant="full" className="w-48 text-void" />
+          <span className="flex items-center gap-2 border border-void/15 px-2.5 py-1 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-void/40">
+            <span className="pulse-dot h-1.5 w-1.5 bg-acid" />
+            Admin / 05
+          </span>
+        </div>
 
+        <div className="relative grid items-center gap-8 py-8 sm:grid-cols-[1fr_auto]">
           <div>
-            <p className="font-display text-3xl uppercase leading-tight text-bone">
-              Control total
+            <p className="eyebrow text-acid">Administración / 05</p>
+            <h1 className="display mt-3 text-[clamp(3rem,6.4vw,6rem)] leading-[0.84] text-void">
+              Control
               <br />
-              <span className="text-acid">del catálogo.</span>
+              <span className="italic text-acid">total.</span>
+            </h1>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-void/45">
+              Gestiona productos, pedidos y operación desde un solo acceso.
             </p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
+            <div className="mt-7 flex items-center gap-4">
+              <span className="h-px w-16 bg-acid" />
+              <span className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-void/35">Consola + editorial</span>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-1.5">
               {MODULES.map((module) => (
                 <span
                   key={module}
-                  className="border border-line bg-surface-2 px-2 py-1 font-mono text-[0.46rem] uppercase tracking-[0.12em] text-bone/40"
+                  className="border border-void/15 px-2 py-1 font-mono text-[0.42rem] uppercase tracking-[0.14em] text-void/35"
                 >
                   {module}
                 </span>
               ))}
             </div>
           </div>
+
+          <div className="relative mx-auto flex aspect-square w-56 items-center justify-center xl:w-64">
+            <div
+              className="spin-slow absolute inset-3 rounded-full bg-[conic-gradient(from_0deg,transparent,rgba(255,46,139,0.55),transparent_30%,rgba(53,224,240,0.45),transparent_60%)] blur-2xl"
+              aria-hidden
+            />
+            <div className="chrome-orb absolute h-40 w-40 rounded-full opacity-50" aria-hidden />
+            <div className="chrome-sheen absolute h-40 w-40 rounded-full opacity-35" aria-hidden />
+            <div
+              className="spin-slow absolute h-52 w-52 rounded-full border border-dashed border-void/20"
+              style={{ animationDuration: "22s" }}
+              aria-hidden
+            >
+              <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-acid shadow-[0_0_18px_#ff2e8b]" />
+            </div>
+            <div
+              className="spin-slow absolute h-44 w-44 rounded-full border border-void/10"
+              style={{ animationDuration: "30s", animationDirection: "reverse" }}
+              aria-hidden
+            >
+              <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-electric" />
+            </div>
+            <span className="relative font-display text-[4.5rem] uppercase leading-none tracking-[-0.04em] text-void/90 drop-shadow-[0_0_26px_rgba(255,46,139,0.25)]">
+              NØ
+            </span>
+          </div>
+        </div>
+
+        <div className="relative flex items-end justify-between gap-4 border-t border-void/10 pt-4">
+          <div className="relative w-48 overflow-hidden">
+            <div className="marquee-track flex w-max items-center gap-4 whitespace-nowrap font-mono text-[0.46rem] uppercase tracking-[0.16em] text-void/35">
+              {Array.from({ length: 4 }, (_, index) => (
+                <span key={index} className="flex items-center gap-4">
+                  Control <span className="h-1 w-1 bg-acid" /> Operación <span className="h-1 w-1 bg-acid" />
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="font-mono text-[0.4rem] uppercase tracking-[0.16em] text-void/25">NØVIX / 05</span>
         </div>
       </div>
 
-      <div className="relative flex items-center justify-center px-5 py-12">
-        <div className="w-full max-w-md">
-          <div className="mb-8 lg:hidden">
-            <Logo variant="horizontal" />
+      <div className="flex min-h-screen items-center justify-center border-t border-void/10 bg-void px-5 py-12 text-bone sm:px-8 lg:border-l lg:border-t-0 lg:px-10">
+        <div className="w-full max-w-sm">
+          <div className="mb-10 flex items-center justify-between lg:hidden">
+            <Logo variant="horizontal" className="text-bone" />
+            <span className="flex items-center gap-2 border border-line px-2.5 py-1 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-bone/35">
+              <span className="pulse-dot h-1.5 w-1.5 bg-acid" />
+              Admin / 05
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="pulse-dot h-1.5 w-1.5 bg-acid" />
-            <span className="eyebrow text-acid">Acceso privado</span>
-          </div>
-          <h1 className="display mt-3 text-4xl text-bone">Panel NØVIX</h1>
-          <p className="mt-2 text-sm text-bone/45">
-            Ingresa con tu cuenta administrativa para gestionar la tienda.
+          <p className="font-mono text-[0.48rem] uppercase tracking-[0.16em] text-bone/35">01 / Credenciales</p>
+          <h1 className="mt-2 font-display text-3xl uppercase text-bone">Ingresa</h1>
+          <p className="mt-3 text-sm leading-relaxed text-bone/45">
+            Accede con tu cuenta administrativa para gestionar la tienda.
           </p>
 
-          <div className="mt-8 border border-line bg-surface-2 p-5 shadow-[0_24px_60px_-36px_rgba(10,10,10,0.35)] sm:p-6">
+          <div className="mt-8">
             <LoginForm />
           </div>
 
           <Link
             href="/"
-            className="mt-6 flex items-center justify-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-bone/30 transition hover:text-bone"
+            className="mt-8 flex items-center gap-2 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-bone/35 transition hover:text-bone"
           >
             <Icon name="arrowRight" size={12} className="rotate-180" />
             Volver a la tienda
