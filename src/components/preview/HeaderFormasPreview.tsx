@@ -57,9 +57,18 @@ function CapsuleHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-3 border-l border-white/15 pl-4 xl:flex">
+              <div className="flex items-center gap-3 bg-[#F4F1EA] px-3.5 py-2 text-black">
+                <span className="h-8 w-px bg-black/20" />
+                <div>
+                  <p className="font-mono text-[0.38rem] uppercase tracking-[0.16em] text-black/45">Señal abierta</p>
+                  <p className="mt-0.5 font-display text-[0.95rem] uppercase italic leading-none">Hoy · 24/7</p>
+                </div>
+              </div>
+            </div>
             <a
               href={WHATSAPP}
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/55 transition hover:border-white/40 hover:text-white md:flex"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white/70 transition hover:border-white/60 hover:text-white"
               aria-label="Contactar por WhatsApp"
             >
               <Icon name="whatsapp" size={16} />
@@ -245,7 +254,7 @@ const VARIANTS = [
     id: "capsula",
     number: "01",
     name: "Cápsula cromo",
-    note: "Nav en cápsula metálica, barra superior de estado y acciones circulares. Tecnología limpia, no fría.",
+    note: "Nav en cápsula metálica, señal abierta en placa crema y WhatsApp circular. Tecnología limpia, no fría.",
     tags: ["Cromo", "Pill nav", "Oscuro"],
     node: <CapsuleHeader />,
   },
