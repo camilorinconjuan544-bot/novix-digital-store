@@ -253,3 +253,33 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* affectUI dark skin. Unlayered so it wins over the component's injected styles. */
+.affect-hud .ui-progress.ui-progress {
+  --ui-pg-card: #0b0b0e;
+  --ui-pg-line: rgba(230, 232, 238, 0.16);
+  --ui-pg-ink: #e6e8ee;
+  --ui-pg-muted: rgba(230, 232, 238, 0.4);
+  --ui-pg-ring: rgba(230, 232, 238, 0.45);
+  --ui-pg-track: rgba(230, 232, 238, 0.12);
+  --ui-pg-hover: rgba(230, 232, 238, 0.06);
+  --ui-pg-focus: rgba(244, 114, 182, 0.65);
+  border-radius: 0;
+  box-shadow: none;
+  max-width: none;
+}
+.affect-hud .ui-progress .ui-progress__title,
+.affect-hud .ui-progress .ui-progress__count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.affect-hud .ui-progress .ui-progress__bar { border-radius: 0; height: 6px; }
+.affect-hud .ui-progress .ui-progress__fill { background: var(--color-acid); }
+.affect-hud .ui-progress .ui-progress__step { font-size: 12px; }
+.affect-hud .ui-progress .ui-progress__check { border-color: rgba(230, 232, 238, 0.25); }
+.affect-hud .ui-progress .ui-progress__step[aria-checked="true"] .ui-progress__check {
+  background: var(--color-electric);
+  border-color: var(--color-electric);
+}

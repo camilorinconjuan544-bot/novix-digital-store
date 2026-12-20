@@ -1,4 +1,5 @@
 import { OrderLookupForm } from "@/app/pedido/OrderLookupForm";
+import { ProgressTracker } from "@/components/affectui/progress-tracker";
 import { Icon } from "@/components/ui/Icon";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -8,6 +9,12 @@ const TRACK = [
   { n: "03", title: "Activando señal", time: "10:51", state: "active", text: "Estamos configurando tu acceso." },
   { n: "04", title: "Listo", time: "—", state: "pending", text: "Te avisamos por WhatsApp cuando quede activo." },
 ] as const;
+
+const PROGRESS_STEPS = TRACK.map((step) => ({
+  id: step.n,
+  label: step.title,
+  done: step.state === "done",
+}));
 
 export function SeguimientoConsola() {
   return (
@@ -51,7 +58,15 @@ export function SeguimientoConsola() {
             </span>
           </div>
 
-          <div className="mt-5">
+          <div className="affect-hud mt-4">
+            <ProgressTracker title="Activación" steps={PROGRESS_STEPS} autoPlay={false} />
+          </div>
+
+          <div className="mt-5 border-t border-void/10 pt-4">
+            <div className="flex items-center justify-between font-mono text-[0.4rem] uppercase tracking-[0.14em] text-void/30">
+              <span>Detalle del pedido</span>
+              <span className="text-acid">NX-8F2K</span>
+            </div>
             {TRACK.map((step, index) => (
               <div key={step.n} className="relative flex gap-4 pb-6 last:pb-0">
                 {index < TRACK.length - 1 && (

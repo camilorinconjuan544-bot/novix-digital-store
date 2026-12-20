@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { MascotSignal } from "@/components/brand/MascotSignal";
 import { CompactProductCard } from "@/components/shop/CompactProductCard";
 import { Icon } from "@/components/ui/Icon";

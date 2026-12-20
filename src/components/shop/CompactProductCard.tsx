@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { clsx } from "clsx";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { BrandArt } from "@/components/brand/BrandArt";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
