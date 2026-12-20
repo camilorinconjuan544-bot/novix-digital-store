@@ -2,9 +2,8 @@ import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
 import { CompactCatalogSection } from "@/components/home/CompactCatalogSection";
 import { ComoFuncionaStepper } from "@/components/home/ComoFuncionaStepper";
+import { SeguimientoConsola } from "@/components/home/SeguimientoConsola";
 import { TrustCintaNegra } from "@/components/home/TrustCintaNegra";
-import { Icon } from "@/components/ui/Icon";
-import { OrderLookupForm } from "@/app/pedido/OrderLookupForm";
 import { formatMoney } from "@/lib/money";
 import { whatsappLink } from "@/lib/whatsapp";
 import type { ReactNode } from "react";
@@ -28,13 +27,6 @@ const FAQS = [
     q: "¿Qué pasa si el servicio no queda activo?",
     a: "Revisamos el caso. Si no podemos activarlo, devolvemos el monto por el mismo medio de pago.",
   },
-];
-
-const TRACK_STEPS = [
-  { n: "01", title: "Pedido recibido", time: "10:42", state: "done" },
-  { n: "02", title: "Pago validado", time: "10:48", state: "done" },
-  { n: "03", title: "Activando señal", time: "10:51", state: "active" },
-  { n: "04", title: "Listo", time: "—", state: "pending" },
 ];
 
 function ChromeStar({ className = "" }: { className?: string }) {
@@ -160,80 +152,7 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
 
       <ComoFuncionaStepper />
 
-      <section id="seguimiento" className="mx-auto max-w-[1280px] scroll-mt-28 px-5 py-16 lg:px-8 lg:py-24">
-        <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-electric">Seguimiento</p>
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] uppercase leading-none">
-              Consulta tu pedido.
-            </h2>
-            <p className="mt-4 max-w-lg text-[0.9rem] leading-relaxed text-muted">
-              Ingresa el folio que te enviamos por WhatsApp. Verás el estado real, el pago validado y el avance de la
-              activación.
-            </p>
-            <OrderLookupForm />
-            <p className="mt-3 font-mono text-[0.42rem] uppercase tracking-[0.12em] text-muted">
-              Ejemplo: NX-8F2K · también puedes escribirnos por WhatsApp
-            </p>
-            <a
-              href={whatsappLink("support")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 border border-line px-4 py-2.5 font-mono text-[0.46rem] uppercase tracking-[0.14em] text-bone/60 transition hover:border-electric hover:text-electric"
-            >
-              <Icon name="whatsapp" size={14} />
-              Hablar con una persona
-            </a>
-          </div>
-
-          <div className="border border-line bg-surface p-5">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <p className="font-mono text-[0.5rem] uppercase tracking-[0.16em] text-bone/70">Estado del pedido</p>
-              <span className="font-mono text-[0.4rem] uppercase tracking-[0.14em] text-electric">live</span>
-            </div>
-            <div className="mt-5">
-              {TRACK_STEPS.map((step, index) => (
-                <div key={step.n} className="relative flex gap-4 pb-6 last:pb-0">
-                  {index < TRACK_STEPS.length - 1 && (
-                    <span
-                      className={`absolute left-[9px] top-5 h-full w-px ${
-                        step.state === "done" ? "bg-electric/50" : "bg-line"
-                      }`}
-                    />
-                  )}
-                  <span
-                    className={`relative z-10 mt-0.5 flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-full border text-[0.36rem] ${
-                      step.state === "done"
-                        ? "border-electric bg-electric text-white"
-                        : step.state === "active"
-                          ? "pulse-dot border-acid bg-acid text-bone"
-                          : "border-line bg-surface text-muted"
-                    }`}
-                  >
-                    {step.state === "done" ? "✓" : ""}
-                  </span>
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p
-                        className={`font-mono text-[0.56rem] uppercase tracking-[0.1em] ${
-                          step.state === "pending" ? "text-muted" : "text-bone/80"
-                        }`}
-                      >
-                        {step.n} / {step.title}
-                      </p>
-                      <span className="font-mono text-[0.4rem] uppercase tracking-[0.12em] text-muted">{step.time}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-2 flex items-center justify-between border-t border-line pt-3 font-mono text-[0.4rem] uppercase tracking-[0.12em] text-muted">
-              <span>Folio NX-8F2K</span>
-              <span className="text-acid">señal activa</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SeguimientoConsola />
 
       <section id="faq" className="border-t border-line bg-surface">
         <div className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8 lg:py-24">
