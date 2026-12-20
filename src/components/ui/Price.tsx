@@ -6,12 +6,14 @@ export function Price({
   compareAt,
   verified,
   size = "md",
+  dark = false,
   className,
 }: {
   cents: number;
   compareAt?: number | null;
   verified?: boolean;
   size?: "sm" | "md" | "lg";
+  dark?: boolean;
   className?: string;
 }) {
   const sizes = {
@@ -22,21 +24,24 @@ export function Price({
 
   return (
     <div className={clsx("flex flex-wrap items-baseline gap-x-2 gap-y-1", className)}>
-      <span className="font-mono text-[0.7em] text-bone/45">$</span>
+      <span className={clsx("font-mono text-[0.7em]", dark ? "text-void/45" : "text-bone/45")}>$</span>
       <span className={clsx("font-mono font-bold tracking-tight text-acid", sizes[size])}>
         {formatMoneyShort(cents)}
       </span>
-      <span className="font-mono text-[0.6em] uppercase tracking-widest text-bone/40">COP</span>
+      <span className={clsx("font-mono text-[0.6em] uppercase tracking-widest", dark ? "text-void/40" : "text-bone/40")}>COP</span>
       {!verified && (
         <span
-          className="chamfer-sm border border-bone/20 px-1.5 py-0.5 font-mono text-[0.5em] uppercase tracking-[0.18em] text-bone/55"
+          className={clsx(
+            "chamfer-sm border px-1.5 py-0.5 font-mono text-[0.5em] uppercase tracking-[0.18em]",
+            dark ? "border-void/20 text-void/55" : "border-bone/20 text-bone/55",
+          )}
           title="Precio de referencia: se confirma al momento de la compra"
         >
           Ref.
         </span>
       )}
       {compareAt && compareAt > cents && (
-        <span className="font-mono text-[0.62em] text-bone/35 line-through">
+        <span className={clsx("font-mono text-[0.62em] line-through", dark ? "text-void/35" : "text-bone/35")}>
           ${formatMoneyShort(compareAt)}
         </span>
       )}

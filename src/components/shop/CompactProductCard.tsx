@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { clsx } from "clsx";
 import { motion, useReducedMotion } from "framer-motion";
 import { BrandArt } from "@/components/brand/BrandArt";
 import { Badge } from "@/components/ui/Badge";
@@ -18,7 +19,7 @@ function availabilityDot(product: ProductView) {
   return "bg-red-500";
 }
 
-export function CompactProductCard({ product, index }: { product: ProductView; index: number }) {
+export function CompactProductCard({ product, index, dark = false }: { product: ProductView; index: number; dark?: boolean }) {
   const { add, lastAdded } = useCart();
   const reduce = useReducedMotion();
   const discount = discountPercent(product.price, product.comparePrice);
@@ -41,7 +42,10 @@ export function CompactProductCard({ product, index }: { product: ProductView; i
               boxShadow: `0 26px 60px -28px ${product.accent}`,
             }
       }
-      className="group relative flex h-full flex-col overflow-hidden border border-line bg-surface-2"
+      className={clsx(
+        "group relative flex h-full flex-col overflow-hidden border",
+        dark ? "border-void/12 bg-[#111114]" : "border-line bg-surface-2",
+      )}
       style={{ ["--accent" as string]: product.accent }}
     >
       <span
@@ -100,10 +104,10 @@ export function CompactProductCard({ product, index }: { product: ProductView; i
 
       <div className="flex flex-1 flex-col p-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[0.4rem] uppercase tracking-[0.12em] text-bone/40">
+          <span className={clsx("font-mono text-[0.4rem] uppercase tracking-[0.12em]", dark ? "text-void/40" : "text-bone/40")}>
             {product.category.name}
           </span>
-          <span className="font-mono text-[0.4rem] uppercase tracking-[0.12em] text-bone/25">
+          <span className={clsx("font-mono text-[0.4rem] uppercase tracking-[0.12em]", dark ? "text-void/25" : "text-bone/25")}>
             {String(index + 1).padStart(2, "0")} · {product.duration}
           </span>
         </div>
@@ -111,14 +115,17 @@ export function CompactProductCard({ product, index }: { product: ProductView; i
         <h3 className="mt-1.5">
           <Link
             href={`/producto/${product.slug}`}
-            className="font-display text-xl uppercase leading-none text-bone transition-colors duration-300 group-hover:text-electric"
+            className={clsx(
+              "font-display text-xl uppercase leading-none transition-colors duration-300",
+              dark ? "text-void group-hover:text-acid" : "text-bone group-hover:text-electric",
+            )}
           >
             {product.name}
           </Link>
         </h3>
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <Price cents={product.price} compareAt={product.comparePrice} verified={product.priceVerified} size="sm" />
+          <Price cents={product.price} compareAt={product.comparePrice} verified={product.priceVerified} size="sm" dark={dark} />
           <button
             type="button"
             onClick={() =>
@@ -138,7 +145,9 @@ export function CompactProductCard({ product, index }: { product: ProductView; i
             className={`flex h-8 w-8 items-center justify-center border transition-all duration-300 ${
               added
                 ? "border-acid bg-acid text-bone"
-                : "border-line text-bone/55 group-hover:border-bone group-hover:bg-bone group-hover:text-white"
+                : dark
+                  ? "border-void/20 text-void/55 group-hover:border-acid group-hover:bg-acid group-hover:text-bone"
+                  : "border-line text-bone/55 group-hover:border-bone group-hover:bg-bone group-hover:text-white"
             } ${soldOut ? "cursor-not-allowed opacity-30" : ""}`}
             aria-label={`Agregar ${product.name} al carrito`}
           >
