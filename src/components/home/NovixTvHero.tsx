@@ -10,14 +10,6 @@ import { FALLBACK_PRODUCTS } from "@/lib/fallback-catalog";
 import { formatMoney } from "@/lib/money";
 import type { ProductView } from "@/lib/types";
 
-const BOGOTA_CLOCK = new Intl.DateTimeFormat("es-CO", {
-  timeZone: "America/Bogota",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false,
-});
-
 function channelNumber(index: number) {
   return String(index + 1).padStart(2, "0");
 }
@@ -30,19 +22,11 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
   const [channel, setChannel] = useState(0);
   const [guideOpen, setGuideOpen] = useState(false);
   const [zapping, setZapping] = useState(false);
-  const [clock, setClock] = useState("--:--:--");
   const [lastAdded, setLastAdded] = useState<string | null>(null);
   const zapTimer = useRef<number | null>(null);
   const { add } = useCart();
 
   const current = items[channel] ?? items[0];
-
-  useEffect(() => {
-    const tick = () => setClock(BOGOTA_CLOCK.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
 
   const triggerZap = useCallback(() => {
     setZapping(true);
@@ -133,7 +117,6 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
         }
         .tv-zap { animation: nvx-zap 0.42s steps(3, end); }
         .tv-breathe { animation: nvx-breathe 16s ease-in-out infinite alternate; }
-        .tv-ticker { animation: nvx-ticker 34s linear infinite; }
         @keyframes nvx-static { 50% { background-position: 3px 2px; } }
         @keyframes nvx-zap {
           0% { opacity: 0.45; transform: translateX(-8px) scale(1.01); filter: brightness(2.2) saturate(0.4); }
@@ -142,9 +125,8 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
           100% { opacity: 1; transform: none; filter: none; }
         }
         @keyframes nvx-breathe { from { transform: scale(1.04); } to { transform: scale(1.1); } }
-        @keyframes nvx-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         @media (prefers-reduced-motion: reduce) {
-          .tv-static, .tv-zap, .tv-ticker, .tv-breathe { animation: none; }
+          .tv-static, .tv-zap, .tv-breathe { animation: none; }
         }
       `}</style>
 
@@ -153,32 +135,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
 
       <div className="relative mx-auto max-w-[1440px] px-3 py-4 sm:px-5 sm:py-6">
         <div className="border border-white/15 bg-[#08080c] p-2 shadow-[0_40px_120px_rgba(0,0,0,0.55)] sm:p-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-1 pb-2 sm:px-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="flex h-6 items-center gap-2 bg-[#E50914] px-2 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                On air
-              </span>
-              <span className="font-display text-lg uppercase tracking-wide text-white/95 sm:text-xl">
-                NØVIX TV
-              </span>
-              <span className="hidden border border-white/15 px-3 py-1 font-mono text-[0.36rem] uppercase tracking-[0.14em] text-white/45 sm:inline-flex">
-                Canal {channelNumber(channel)} / {channelNumber(items.length - 1)}
-              </span>
-            </div>
-            <div className="flex items-center gap-3 font-mono text-[0.38rem] uppercase tracking-[0.12em] text-white/40">
-              <span className="flex items-center gap-1.5 text-[#F472B6]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F472B6]" />
-                En vivo
-              </span>
-              <span>{clock}</span>
-              <span className="hidden sm:inline">Bogotá · CO</span>
-            </div>
-          </div>
-
-          <div className="mt-2">
-            <div className="min-w-0">
-              <div className="tv-crt relative aspect-[16/10] min-h-[380px] overflow-hidden border border-white/15">
+          <div className="tv-crt relative aspect-[16/10] min-h-[380px] overflow-hidden border border-white/15">
                 <>
                     <div key={current.slug} className={`absolute inset-0 ${zapping ? "tv-zap" : ""}`}>
                       <div className="tv-breathe absolute inset-0">
@@ -338,52 +295,6 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                 )}
                 <div className="tv-scanlines pointer-events-none absolute inset-0 z-30" />
                 <div className="tv-vignette pointer-events-none absolute inset-0 z-30" />
-              </div>
-
-              <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
-                {items.map((item, index) => (
-                  <button
-                    key={item.slug}
-                    onClick={() => selectChannel(index)}
-                    className={`group min-w-0 border p-2 text-left transition ${
-                      index === channel
-                        ? "border-[#F472B6] bg-white/[0.08]"
-                        : "border-white/10 bg-transparent hover:border-white/30"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[0.34rem] uppercase tracking-[0.14em] text-white/35">
-                        {channelNumber(index)}
-                      </span>
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ background: item.accent, boxShadow: `0 0 10px ${item.accent}` }}
-                      />
-                    </div>
-                    <p className="mt-2 truncate font-display text-sm uppercase leading-none">{item.name}</p>
-                    <p className="mt-1 font-mono text-[0.34rem] uppercase tracking-[0.08em] text-white/40">
-                      {formatMoney(item.price)}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-          <div className="mt-2 overflow-hidden border border-white/10 bg-white/[0.02] py-1.5">
-            <div className="tv-ticker flex w-max gap-6 whitespace-nowrap font-mono text-[0.36rem] uppercase tracking-[0.18em] text-white/35">
-              {[...items, ...items].map((item, index) => (
-                <span key={`${item.slug}-${index}`} className="flex items-center gap-3">
-                  <span style={{ color: item.accent }}>●</span>
-                  {item.name}
-                  <span className="text-[#F472B6]">{"///"}</span>
-                </span>
-              ))}
-              <span>Pago validado por una persona</span>
-              <span className="text-[#F472B6]">{"///"}</span>
-              <span>Soporte humano por WhatsApp</span>
-            </div>
           </div>
         </div>
       </div>

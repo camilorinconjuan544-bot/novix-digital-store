@@ -3,7 +3,6 @@ import { BrandArt } from "@/components/brand/BrandArt";
 import { MascotSignal } from "@/components/brand/MascotSignal";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { Marquee } from "@/components/ui/Marquee";
 import { OrderLookupForm } from "@/app/pedido/OrderLookupForm";
 import { formatMoney } from "@/lib/money";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -76,7 +75,6 @@ function ChromeStar({ className = "" }: { className?: string }) {
 export function CromoHome({ products, hero }: { products: ProductView[]; hero?: ReactNode }) {
   const items = products.length >= 4 ? products.slice(0, 6) : FALLBACK_PRODUCTS;
   const heroProducts = items.slice(0, 4);
-  const platforms = items.map((product) => product.name.toUpperCase());
 
   return (
     <>
@@ -182,12 +180,6 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
         </div>
       </section>
       )}
-
-      <Marquee
-        items={platforms}
-        className="border-y border-line bg-surface font-display text-[0.9rem] uppercase tracking-[0.04em] text-bone/70"
-        speed="slow"
-      />
 
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
