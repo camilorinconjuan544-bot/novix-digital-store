@@ -111,7 +111,7 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
         detail: JSON.stringify({ ip, stage: "password" }),
       },
     });
-    return { ok: false, message: "Credenciales incorrectas." };
+    return { ok: false, message: "Correo o contraseña incorrectos. Intenta de nuevo." };
   }
 
   if (admin.totpEnabledAt && admin.totpSecret) {
