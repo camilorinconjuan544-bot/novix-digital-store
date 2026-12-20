@@ -401,6 +401,9 @@ export function LabsPreview() {
             <Link href="/preview/labs/header-colors" className="text-acid hover:text-bone">
               Header colors →
             </Link>
+            <Link href="/preview/labs/como-colors" className="text-acid hover:text-bone">
+              Cómo funciona colors →
+            </Link>
             <Link href="/" className="text-muted hover:text-bone">
               Volver al home →
             </Link>
