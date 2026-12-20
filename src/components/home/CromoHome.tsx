@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { MascotSignal } from "@/components/brand/MascotSignal";
 import { CompactCatalogSection } from "@/components/home/CompactCatalogSection";
 import { ComoFuncionaStepper } from "@/components/home/ComoFuncionaStepper";
 import { TrustCintaNegra } from "@/components/home/TrustCintaNegra";
@@ -160,65 +159,6 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
       <CompactCatalogSection products={items} />
 
       <ComoFuncionaStepper />
-
-      <section id="marca" className="relative scroll-mt-28 overflow-hidden border-y border-line bg-surface">
-        <span className="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 font-display text-[18rem] leading-none text-bone/[0.035]">
-          NØVIX
-        </span>
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
-          <div className="relative flex h-[380px] items-center justify-center overflow-hidden border border-line bg-void">
-            <div className="chrome-orb absolute h-72 w-72 rounded-full opacity-70" />
-            <div className="chrome-sheen absolute h-72 w-72 rounded-full opacity-60" />
-            <div className="relative" style={{ filter: "saturate(1.2) drop-shadow(0 18px 30px rgba(10,10,10,0.18))" }}>
-              <MascotSignal className="h-[300px] w-auto" label="NØVA, mascota de NØVIX" />
-            </div>
-            <span className="absolute bottom-4 left-4 font-mono text-[0.44rem] uppercase tracking-[0.16em] text-electric">
-              NØVA / futuro
-            </span>
-          </div>
-
-          <div>
-            <p className="font-mono text-[0.5rem] uppercase tracking-[0.2em] text-electric">04 / Marca</p>
-            <h2 className="mt-3 font-display text-[clamp(2.4rem,4.8vw,4.2rem)] uppercase leading-[0.88]">
-              El futuro también
-              <br />
-              <span className="italic text-electric">se siente humano.</span>
-            </h2>
-            <p className="mt-6 max-w-xl text-[0.92rem] leading-relaxed text-muted">
-              NØVIX nació para quitarle ruido a las suscripciones: un equipo pequeño, un proceso claro y una persona
-              que responde. NØVA es nuestra guía; tú solo eliges qué ver.
-            </p>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {[
-                { n: "01", title: "Sin cuentas compartidas", text: "Activamos sobre tu cuenta, con tu permiso." },
-                { n: "02", title: "Sin letra pequeña", text: "Precio, duración y condiciones antes de pagar." },
-              ].map((item) => (
-                <div key={item.n} className="border-t border-line pt-4">
-                  <p className="font-display text-[1.7rem] leading-none text-acid">{item.n}</p>
-                  <p className="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-bone/80">{item.title}</p>
-                  <p className="mt-1 text-[0.74rem] leading-relaxed text-muted">{item.text}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 flex items-end gap-1">
-              {[18, 34, 24, 42, 30, 48, 22, 38, 16, 28].map((height, index) => (
-                <span
-                  key={index}
-                  className="w-1.5"
-                  style={{
-                    height,
-                    background: index % 3 === 0 ? "#7C3AED" : index % 3 === 1 ? "#F472B6" : "#06B6D4",
-                    opacity: 0.75,
-                  }}
-                />
-              ))}
-            </div>
-            <p className="mt-3 font-mono text-[0.46rem] uppercase tracking-[0.16em] text-muted">
-              “La señal llega. Tú eliges qué ver.” · Equipo NØVIX
-            </p>
-          </div>
-        </div>
-      </section>
 
       <section id="seguimiento" className="mx-auto max-w-[1280px] scroll-mt-28 px-5 py-16 lg:px-8 lg:py-24">
         <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr]">
