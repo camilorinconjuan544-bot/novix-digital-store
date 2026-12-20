@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { ShinobiFoxIcon, ShinobiFoxMark } from "@/components/brand/ShinobiFox";
+import { ShinobiFoxMark } from "@/components/brand/ShinobiFox";
 import { useCart } from "@/components/shop/CartProvider";
 import { AVAILABILITY_LABEL } from "@/lib/constants";
 import { FALLBACK_PRODUCTS } from "@/lib/fallback-catalog";
@@ -28,15 +28,10 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
     [products],
   );
   const [channel, setChannel] = useState(0);
-  const [powered, setPowered] = useState(true);
-  const [sound, setSound] = useState(false);
-  const [auto, setAuto] = useState(false);
-  const [theater, setTheater] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [zapping, setZapping] = useState(false);
   const [clock, setClock] = useState("--:--:--");
   const [lastAdded, setLastAdded] = useState<string | null>(null);
-  const audioRef = useRef<AudioContext | null>(null);
   const zapTimer = useRef<number | null>(null);
   const { add } = useCart();
 
@@ -49,28 +44,6 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
     return () => window.clearInterval(id);
   }, []);
 
-  const playZap = useCallback(() => {
-    if (!sound) return;
-    try {
-      const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctor) return;
-      const ctx = audioRef.current ?? new Ctor();
-      audioRef.current = ctx;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "square";
-      osc.frequency.setValueAtTime(180, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.035, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.13);
-    } catch {
-      // Audio is an enhancement; blocked or unsupported environments still zap silently.
-    }
-  }, [sound]);
-
   const triggerZap = useCallback(() => {
     setZapping(true);
     if (zapTimer.current) window.clearTimeout(zapTimer.current);
@@ -82,12 +55,10 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
       if (!items.length) return;
       const next = ((index % items.length) + items.length) % items.length;
       setChannel(next);
-      setPowered(true);
       setGuideOpen(false);
       triggerZap();
-      playZap();
     },
-    [items.length, playZap, triggerZap],
+    [items.length, triggerZap],
   );
 
   useEffect(() => {
@@ -109,17 +80,9 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
       } else if (/^[1-6]$/.test(event.key)) {
         event.preventDefault();
         selectChannel(Number(event.key) - 1);
-      } else if (event.key === " ") {
-        event.preventDefault();
-        setPowered((value) => !value);
-      } else if (event.key.toLowerCase() === "m") {
-        setSound((value) => !value);
-      } else if (event.key.toLowerCase() === "a") {
-        setAuto((value) => !value);
       } else if (event.key.toLowerCase() === "g") {
         setGuideOpen((value) => !value);
       } else if (event.key === "Escape") {
-        setTheater(false);
         setGuideOpen(false);
       }
     }
@@ -128,26 +91,8 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
   }, [channel, selectChannel]);
 
   useEffect(() => {
-    if (!auto || !powered) return;
-    const id = window.setInterval(() => {
-      selectChannel(channel + 1);
-    }, 8000);
-    return () => window.clearInterval(id);
-  }, [auto, channel, powered, selectChannel]);
-
-  useEffect(() => {
-    if (!theater) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [theater]);
-
-  useEffect(() => {
     return () => {
       if (zapTimer.current) window.clearTimeout(zapTimer.current);
-      audioRef.current?.close().catch(() => undefined);
     };
   }, []);
 
@@ -171,13 +116,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
   if (!current) return null;
 
   return (
-    <section
-      className={`bg-[#050507] text-white ${
-        theater
-          ? "fixed inset-0 z-[100] overflow-y-auto"
-          : "relative overflow-hidden border-b border-line"
-      }`}
-    >
+    <section className="relative overflow-hidden border-b border-line bg-[#050507] text-white">
       <style>{`
         .tv-crt { background: #050507; }
         .tv-scanlines {
@@ -212,16 +151,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
       <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-electric/20 blur-[110px]" />
       <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-[#F472B6]/15 blur-[110px]" />
 
-      {theater && (
-        <button
-          onClick={() => setTheater(false)}
-          className="fixed right-4 top-4 z-[110] border border-white/20 bg-black/80 px-3 py-2 font-mono text-[0.4rem] uppercase tracking-[0.14em] text-white/70 backdrop-blur transition hover:border-[#F472B6] hover:text-[#F472B6]"
-        >
-          Salir del cine ✕
-        </button>
-      )}
-
-      <div className={`relative mx-auto max-w-[1440px] px-3 py-4 sm:px-5 sm:py-6 ${theater ? "pt-14" : ""}`}>
+      <div className="relative mx-auto max-w-[1440px] px-3 py-4 sm:px-5 sm:py-6">
         <div className="border border-white/15 bg-[#08080c] p-2 shadow-[0_40px_120px_rgba(0,0,0,0.55)] sm:p-3">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-1 pb-2 sm:px-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -246,11 +176,10 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
             </div>
           </div>
 
-          <div className="mt-2 grid gap-2 lg:grid-cols-[minmax(0,1fr)_240px]">
+          <div className="mt-2">
             <div className="min-w-0">
               <div className="tv-crt relative aspect-[16/10] min-h-[380px] overflow-hidden border border-white/15">
-                {powered ? (
-                  <>
+                <>
                     <div key={current.slug} className={`absolute inset-0 ${zapping ? "tv-zap" : ""}`}>
                       <div className="tv-breathe absolute inset-0">
                         <BrandArt
@@ -345,21 +274,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                     </div>
                     {zapping && <div className="tv-static absolute inset-0 z-20 opacity-60" />}
                   </>
-                ) : (
-                  <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#050507]">
-                    <ShinobiFoxIcon className="h-16 w-16 opacity-70" />
-                    <p className="font-display text-5xl uppercase tracking-[0.08em] text-white/80">NØVIX</p>
-                    <p className="font-mono text-[0.42rem] uppercase tracking-[0.18em] text-white/35">
-                      Pulsa power para sintonizar
-                    </p>
-                    <button
-                      onClick={() => setPowered(true)}
-                      className="mt-2 border border-[#F472B6]/50 px-4 py-2 font-mono text-[0.4rem] uppercase tracking-[0.14em] text-[#F472B6]"
-                    >
-                      Encender
-                    </button>
-                  </div>
-                )}
+
                 {guideOpen && (
                   <div className="absolute inset-0 z-40 flex flex-col bg-[#050507]/95 p-3 backdrop-blur-sm sm:p-4">
                     <div className="flex items-center justify-between border-b border-white/15 pb-2">
@@ -454,123 +369,6 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
               </div>
             </div>
 
-            <div className="flex flex-col border border-white/10 bg-[#0d0d12] p-3">
-              <div className="flex items-center justify-between">
-                <p className="font-mono text-[0.4rem] uppercase tracking-[0.16em] text-white/45">NØVIX Remote</p>
-                <button
-                  onClick={() => setPowered((value) => !value)}
-                  aria-label="Encender o apagar"
-                  className={`flex h-7 w-7 items-center justify-center border font-mono text-xs transition ${
-                    powered
-                      ? "border-[#E50914] bg-[#E50914] text-white"
-                      : "border-white/20 text-white/40 hover:border-white/50"
-                  }`}
-                >
-                  ⏻
-                </button>
-              </div>
-
-              <div className="mt-3 grid grid-cols-2 gap-1.5">
-                <button
-                  onClick={() => selectChannel(channel - 1)}
-                  className="border border-white/15 py-2.5 font-mono text-[0.38rem] uppercase tracking-[0.12em] text-white/70 transition hover:border-[#F472B6] hover:text-[#F472B6]"
-                >
-                  CH −
-                </button>
-                <button
-                  onClick={() => selectChannel(channel + 1)}
-                  className="border border-white/15 py-2.5 font-mono text-[0.38rem] uppercase tracking-[0.12em] text-white/70 transition hover:border-[#F472B6] hover:text-[#F472B6]"
-                >
-                  CH +
-                </button>
-              </div>
-
-              <div className="mt-2 grid grid-cols-3 gap-1.5">
-                {items.map((item, index) => (
-                  <button
-                    key={item.slug}
-                    onClick={() => selectChannel(index)}
-                    className={`border py-2 font-mono text-[0.4rem] tracking-[0.12em] transition ${
-                      index === channel
-                        ? "border-[#F472B6] bg-[#F472B6] text-black"
-                        : "border-white/10 text-white/45 hover:border-white/35 hover:text-white/80"
-                    }`}
-                  >
-                    {channelNumber(index)}
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-3 grid grid-cols-2 gap-1.5">
-                <button
-                  onClick={() => setSound((value) => !value)}
-                  className={`border py-2 font-mono text-[0.34rem] uppercase tracking-[0.1em] transition ${
-                    sound ? "border-[#06B6D4] text-[#06B6D4]" : "border-white/10 text-white/35"
-                  }`}
-                >
-                  Sound {sound ? "on" : "off"}
-                </button>
-                <button
-                  onClick={() => setAuto((value) => !value)}
-                  className={`border py-2 font-mono text-[0.34rem] uppercase tracking-[0.1em] transition ${
-                    auto ? "border-[#F472B6] text-[#F472B6]" : "border-white/10 text-white/35"
-                  }`}
-                >
-                  Auto {auto ? "on" : "off"}
-                </button>
-              </div>
-
-              <button
-                onClick={() => setTheater(true)}
-                className="mt-1.5 w-full border border-white/15 py-2 font-mono text-[0.34rem] uppercase tracking-[0.1em] text-white/45 transition hover:border-[#F472B6] hover:text-[#F472B6]"
-              >
-                Modo cine ⛶
-              </button>
-
-              <div className="mt-3 border-t border-white/10 pt-3">
-                <div className="flex items-center justify-between font-mono text-[0.34rem] uppercase tracking-[0.12em] text-white/35">
-                  <span>Señal</span>
-                  <span className="text-[#06B6D4]">100%</span>
-                </div>
-                <div className="mt-1 flex gap-0.5">
-                  {Array.from({ length: 12 }).map((_, index) => (
-                    <span
-                      key={index}
-                      className="h-1.5 flex-1 bg-[#06B6D4]"
-                      style={{ opacity: index < 10 ? 0.75 : 0.2 }}
-                    />
-                  ))}
-                </div>
-                <div className="mt-2 flex items-center justify-between font-mono text-[0.34rem] uppercase tracking-[0.12em] text-white/35">
-                  <span>Vol</span>
-                  <span className="text-white/55">18</span>
-                </div>
-                <div className="mt-1 flex items-center gap-2">
-                  <span className="font-mono text-xs text-white/40">−</span>
-                  <div className="h-1 flex-1 bg-white/10">
-                    <div className="h-full w-2/3 bg-white/40" />
-                  </div>
-                  <span className="font-mono text-xs text-white/40">+</span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setGuideOpen((value) => !value)}
-                className="mt-3 flex w-full items-center justify-between border border-white/15 px-3 py-2 font-mono text-[0.36rem] uppercase tracking-[0.12em] text-white/55 transition hover:border-[#F472B6] hover:text-[#F472B6]"
-              >
-                Guía de programación <span>G</span>
-              </button>
-              <a
-                href="#planes"
-                className="mt-1.5 flex w-full items-center justify-between border border-white/10 px-3 py-2 font-mono text-[0.34rem] uppercase tracking-[0.1em] text-white/35 transition hover:border-white/30 hover:text-white/70"
-              >
-                Ver catálogo <span>↓</span>
-              </a>
-
-              <p className="mt-3 font-mono text-[0.32rem] uppercase leading-relaxed tracking-[0.1em] text-white/25">
-                ← → canal · 1–6 salto · g guía · espacio power · m sonido · a auto
-              </p>
-            </div>
           </div>
 
           <div className="mt-2 overflow-hidden border border-white/10 bg-white/[0.02] py-1.5">
