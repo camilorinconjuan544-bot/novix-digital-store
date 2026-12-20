@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { BrandSignal } from "@/components/home/BrandSignal";
 import { CompactCatalogSection } from "@/components/home/CompactCatalogSection";
 import { ComoFuncionaStepper } from "@/components/home/ComoFuncionaStepper";
 import { SeguimientoConsola } from "@/components/home/SeguimientoConsola";
@@ -154,8 +153,6 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
       <ComoFuncionaStepper />
 
       <SeguimientoConsola />
-
-      <BrandSignal />
 
       <section id="faq" className="border-t border-line bg-surface">
         <div className="mx-auto max-w-[1280px] px-5 py-16 lg:px-8 lg:py-24">
