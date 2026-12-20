@@ -17,6 +17,7 @@ const IDEAS = [
   { id: "02", label: "Kinética", note: "Tipografía en movimiento, marquesina y formulario editorial." },
   { id: "03", label: "Aurora", note: "Fondo vivo, vidrio, partículas y borde cónico giratorio." },
   { id: "04", label: "Terminal", note: "Consola viva con lectura de seguridad, scanline y cursor." },
+  { id: "05", label: "Fusión", note: "Órbita + Kinética: mitad consola oscura, mitad editorial clara." },
 ] as const;
 
 type IdeaId = (typeof IDEAS)[number]["id"];
@@ -47,7 +48,7 @@ function PreviewHeader({ idea, onChange }: { idea: IdeaId; onChange: (id: IdeaId
         <div className="flex items-center gap-3">
           <Logo variant="compact" className="text-bone" />
           <span className="hidden font-mono text-[0.48rem] uppercase tracking-[0.16em] text-muted sm:inline">
-            4 ideas · login admin
+            5 ideas · login admin
           </span>
         </div>
         <div className="no-scrollbar order-3 flex w-full gap-1 overflow-x-auto sm:order-2 sm:w-auto">
@@ -565,8 +566,148 @@ function IdeaTerminal() {
   );
 }
 
+function IdeaFusion() {
+  const reduce = useReducedMotion();
+
+  return (
+    <section className="min-h-[calc(100vh-104px)] overflow-hidden bg-bone text-void sm:min-h-[calc(100vh-64px)]">
+      <div className="grid min-h-[inherit] lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="relative flex flex-col justify-between overflow-hidden p-8 sm:p-12">
+          <div className="chrome-grid absolute inset-0 opacity-20" />
+          <div className="pointer-events-none absolute inset-x-0 top-[58%] overflow-hidden opacity-[0.035]">
+            <div className="marquee-track-slow flex w-max items-center gap-8 whitespace-nowrap font-display text-[9rem] uppercase leading-none text-void">
+              {Array.from({ length: 6 }, (_, index) => (
+                <span key={index} className="flex items-center gap-8">
+                  NØVIX <span className="text-acid">/</span> CONTROL <span className="text-acid">/</span>
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="absolute right-4 top-1/2 hidden -translate-y-1/2 font-mono text-[0.42rem] uppercase tracking-[0.24em] text-void/20 [writing-mode:vertical-rl] lg:block">
+            Acceso / 05 / NØVIX
+          </span>
+
+          <div className="relative flex items-start justify-between gap-4">
+            <Logo variant="full" className="w-48 text-void" />
+            <span className="flex items-center gap-2 border border-void/15 px-2.5 py-1 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-void/40">
+              <span className="pulse-dot h-1.5 w-1.5 bg-acid" />
+              05 / Fusión
+            </span>
+          </div>
+
+          <div className="relative grid items-center gap-8 py-8 sm:grid-cols-[1fr_auto]">
+            <div>
+              <p className="eyebrow text-acid">Administración / 05</p>
+              <h1 className="display mt-3 text-[clamp(3rem,6.4vw,6rem)] leading-[0.84] text-void">
+                Control
+                <br />
+                <span className="italic text-acid">total.</span>
+              </h1>
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-void/45">
+                Lo mejor de dos mundos: la energía de la órbita y la claridad editorial, en un solo acceso.
+              </p>
+              <div className="mt-7 flex items-center gap-4">
+                <motion.span
+                  className="h-px w-16 origin-left bg-acid"
+                  initial={reduce ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                />
+                <span className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-void/35">Consola + editorial</span>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {["Productos", "Pedidos", "Clientes", "Analytics"].map((item) => (
+                  <span key={item} className="border border-void/15 px-2 py-1 font-mono text-[0.42rem] uppercase tracking-[0.14em] text-void/35">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative mx-auto flex aspect-square w-56 items-center justify-center sm:w-64">
+              <motion.div
+                className="absolute inset-3 rounded-full bg-[conic-gradient(from_0deg,transparent,rgba(255,46,139,0.55),transparent_30%,rgba(53,224,240,0.45),transparent_60%)] blur-2xl"
+                animate={reduce ? undefined : { rotate: 360 }}
+                transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+              />
+              <div className="chrome-orb absolute h-40 w-40 rounded-full opacity-50" />
+              <div className="chrome-sheen absolute h-40 w-40 rounded-full opacity-35" />
+              <motion.div
+                className="absolute h-52 w-52 rounded-full border border-dashed border-void/20"
+                animate={reduce ? undefined : { rotate: 360 }}
+                transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+              >
+                <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-acid shadow-[0_0_18px_#ff2e8b]" />
+              </motion.div>
+              <motion.div
+                className="absolute h-44 w-44 rounded-full border border-void/10"
+                animate={reduce ? undefined : { rotate: -360 }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              >
+                <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-electric" />
+              </motion.div>
+              <motion.span
+                className="relative font-display text-[4.5rem] uppercase leading-none tracking-[-0.04em] text-void/90 drop-shadow-[0_0_26px_rgba(255,46,139,0.25)]"
+                animate={reduce ? undefined : { y: [0, -8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                NØ
+              </motion.span>
+            </div>
+          </div>
+
+          <div className="relative flex items-end justify-between gap-4 border-t border-void/10 pt-4">
+            <div className="relative w-48 overflow-hidden">
+              <div className="marquee-track flex w-max items-center gap-4 whitespace-nowrap font-mono text-[0.46rem] uppercase tracking-[0.16em] text-void/35">
+                {Array.from({ length: 4 }, (_, index) => (
+                  <span key={index} className="flex items-center gap-4">
+                    Control <span className="h-1 w-1 bg-acid" /> Operación <span className="h-1 w-1 bg-acid" />
+                  </span>
+                ))}
+              </div>
+            </div>
+            <span className="font-mono text-[0.4rem] uppercase tracking-[0.16em] text-void/25">NØVIX / 05</span>
+          </div>
+        </div>
+
+        <div className="flex items-center border-t border-void/10 bg-void px-6 py-12 text-bone lg:border-l lg:border-t-0 lg:px-10">
+          <div className="mx-auto w-full max-w-sm">
+            <p className="font-mono text-[0.48rem] uppercase tracking-[0.16em] text-bone/35">01 / Credenciales</p>
+            <h2 className="mt-2 font-display text-3xl uppercase text-bone">Ingresa</h2>
+            <form onSubmit={stop} className="mt-8 space-y-6">
+              <label className="block">
+                <span className="flex items-center justify-between font-mono text-[0.5rem] uppercase tracking-[0.16em] text-bone/45">
+                  <span>Correo</span>
+                  <span>01</span>
+                </span>
+                <input type="email" placeholder="admin@novix.store" className="mt-2 h-11 w-full border-0 border-b border-line bg-transparent px-0 text-sm text-bone outline-none transition placeholder:text-bone/25 focus:border-bone" />
+              </label>
+              <label className="block">
+                <span className="flex items-center justify-between font-mono text-[0.5rem] uppercase tracking-[0.16em] text-bone/45">
+                  <span>Contraseña</span>
+                  <span>02</span>
+                </span>
+                <input type="password" placeholder="••••••••••" className="mt-2 h-11 w-full border-0 border-b border-line bg-transparent px-0 text-sm text-bone outline-none transition placeholder:text-bone/25 focus:border-bone" />
+              </label>
+              <button type="submit" className="group flex h-12 w-full items-center justify-between bg-bone px-4 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-void transition hover:bg-bone/90">
+                Entrar al panel
+                <Icon name="arrowRight" size={15} className="text-acid transition-transform group-hover:translate-x-0.5" />
+              </button>
+              <p className="font-mono text-[0.48rem] uppercase tracking-[0.12em] text-bone/30">Sesión cifrada · cookie httpOnly</p>
+            </form>
+            <Link href="/admin/login" className="mt-8 flex items-center gap-2 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-bone/35 transition hover:text-bone">
+              <Icon name="arrowRight" size={12} className="rotate-180" />
+              Volver a la tienda
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function AdminLoginCuatroPreview() {
-  const [idea, setIdea] = useState<IdeaId>("01");
+  const [idea, setIdea] = useState<IdeaId>("05");
   const reduce = useReducedMotion();
   const active = IDEAS.find((item) => item.id === idea);
   const mouseX = useMotionValue(-400);
@@ -611,6 +752,7 @@ export function AdminLoginCuatroPreview() {
           {idea === "02" && <IdeaKinetica />}
           {idea === "03" && <IdeaAurora />}
           {idea === "04" && <IdeaTerminal />}
+          {idea === "05" && <IdeaFusion />}
         </motion.div>
       </AnimatePresence>
 
