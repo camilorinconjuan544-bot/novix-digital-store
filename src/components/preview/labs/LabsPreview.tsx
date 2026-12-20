@@ -388,9 +388,14 @@ export function LabsPreview() {
             <a href="#remotion" className="shrink-0 hover:text-bone">Remotion</a>
             <a href="#donde" className="shrink-0 hover:text-bone">Dónde</a>
           </nav>
-          <Link href="/" className="order-2 font-mono text-[0.44rem] uppercase tracking-[0.12em] text-muted hover:text-bone sm:order-3">
-            Volver al home →
-          </Link>
+          <div className="order-2 flex items-center gap-3 font-mono text-[0.44rem] uppercase tracking-[0.12em] sm:order-3">
+            <Link href="/preview/labs/opciones" className="text-acid hover:text-bone">
+              4 opciones →
+            </Link>
+            <Link href="/" className="text-muted hover:text-bone">
+              Volver al home →
+            </Link>
+          </div>
         </div>
       </header>
 
