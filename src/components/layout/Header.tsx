@@ -39,38 +39,21 @@ export function Header() {
 
   return (
     <>
-      <div className="relative z-40 border-b border-line/70 bg-surface">
-        <div className="container-nx flex h-9 items-center justify-between gap-4">
-          <p className="flex min-w-0 items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-bone/45">
-            <span className="pulse-dot h-1.5 w-1.5 shrink-0 bg-electric" />
-            <span className="truncate whitespace-nowrap">Atención personalizada</span>
-            <span className="hidden whitespace-nowrap sm:inline">· Condiciones claras</span>
-          </p>
-          <a
-            href={whatsappLink("support")}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("whatsapp_click", { source: "topbar" })}
-            className="hidden items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-bone/55 transition hover:text-electric sm:flex"
-          >
-            <Icon name="whatsapp" size={12} />
-            Escríbenos por WhatsApp
-          </a>
-        </div>
-      </div>
-
       <header
         className={clsx(
-          "sticky top-0 z-50 border-b transition-all duration-500",
-          scrolled ? "border-line bg-void/95 backdrop-blur-xl" : "border-transparent bg-transparent",
+          "sticky top-0 z-50 transition-all duration-500",
+          scrolled ? "bg-void/85 backdrop-blur-xl" : "bg-transparent",
         )}
       >
-        <div className="container-nx flex h-[68px] items-center justify-between gap-4">
+        <div className="container-nx flex items-center justify-between gap-4 py-4">
           <Link href="/" aria-label="NØVIX Digital Store — inicio" className="shrink-0">
             <Logo variant="horizontal" className="text-bone" />
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
+          <nav
+            className="hidden items-center gap-1 rounded-full border border-white/10 bg-[#0b0b10] p-1 shadow-[0_18px_50px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] lg:flex"
+            aria-label="Navegación principal"
+          >
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
@@ -78,51 +61,62 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={clsx(
-                    "relative px-3 py-2 font-mono text-[0.66rem] uppercase tracking-[0.18em] transition",
-                    active ? "text-electric" : "text-bone/60 hover:text-electric",
+                    "rounded-full px-3.5 py-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] transition",
+                    active
+                      ? "bg-[#F4F1EA] text-black"
+                      : "text-white/55 hover:bg-white/10 hover:text-white",
                   )}
                 >
                   {link.label}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-x-2 -bottom-0.5 h-px bg-electric"
-                    />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={whatsappLink("support")}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { source: "header" })}
-              className="hidden h-10 w-10 items-center justify-center border border-line text-bone/60 transition hover:border-electric/50 hover:text-electric md:flex"
-              aria-label="Contactar por WhatsApp"
-            >
-              <Icon name="whatsapp" size={17} />
-            </a>
-            <button
-              onClick={openCart}
-              className="group relative flex h-10 items-center gap-2 border border-line px-3 text-bone/80 transition hover:border-electric/50 hover:text-electric"
-              aria-label={`Abrir carrito, ${totals.count} artículos`}
-            >
-              <Icon name="cart" size={17} />
-              <span className="hidden font-mono text-[0.62rem] uppercase tracking-[0.16em] sm:inline">
-                Carrito
-              </span>
-              {hydrated && totals.count > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center bg-acid px-1 font-mono text-[0.6rem] font-bold text-bone">
-                  {totals.count}
+            <div className="hidden items-center gap-3 rounded-full border border-black/10 bg-[#F4F1EA] px-3 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] xl:flex">
+              <span className="h-8 w-px bg-black/20" />
+              <div>
+                <p className="font-mono text-[0.36rem] uppercase tracking-[0.16em] text-black/45">
+                  Señal abierta
+                </p>
+                <p className="mt-0.5 font-display text-[0.9rem] uppercase italic leading-none text-black">
+                  Hoy · 24/7
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0b0b10] p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)]">
+              <a
+                href={whatsappLink("support")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp_click", { source: "header" })}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white/50 hover:text-white"
+                aria-label="Contactar por WhatsApp"
+              >
+                <Icon name="whatsapp" size={16} />
+              </a>
+              <button
+                onClick={openCart}
+                className="group relative flex h-10 items-center gap-2 rounded-full border border-[#A3E635]/40 bg-[#A3E635]/10 px-3 text-[#D9F99D] transition hover:border-[#A3E635]/70 hover:text-white"
+                aria-label={`Abrir carrito, ${totals.count} artículos`}
+              >
+                <Icon name="cart" size={16} />
+                <span className="hidden font-mono text-[0.56rem] uppercase tracking-[0.14em] sm:inline">
+                  Carrito
                 </span>
-              )}
-            </button>
+                {hydrated && totals.count > 0 && (
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A3E635] px-1 font-mono text-[0.46rem] font-bold text-black">
+                    {totals.count}
+                  </span>
+                )}
+              </button>
+            </div>
+
             <button
               onClick={() => setMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center border border-line text-bone/80 transition hover:border-electric/50 hover:text-electric lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0b0b10] text-white/70 transition hover:border-white/50 hover:text-white lg:hidden"
               aria-label="Abrir menú"
               aria-expanded={menuOpen}
             >
