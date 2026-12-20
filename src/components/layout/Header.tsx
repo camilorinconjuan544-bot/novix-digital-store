@@ -43,22 +43,23 @@ export function Header() {
         className={clsx(
           "sticky top-0 z-50 px-3 transition-all duration-500",
           scrolled ? "pt-2" : "pt-3",
+          pathname === "/" && "bg-[#07070a]",
         )}
       >
         <div
           className={clsx(
             "mx-auto flex max-w-[1320px] items-center justify-between gap-3 rounded-[26px] border px-3 py-2.5 backdrop-blur-xl transition-all duration-500",
             scrolled
-              ? "border-[#b08d57]/30 bg-[#f1eadf]/95 shadow-[0_18px_55px_rgba(80,50,20,0.16),inset_0_1px_0_rgba(255,255,255,0.85)]"
-              : "border-[#b08d57]/25 bg-[#fbf7ef]/90 shadow-[0_24px_70px_rgba(80,50,20,0.12),inset_0_1px_0_rgba(255,255,255,0.9)]",
+              ? "border-[#a3e635]/20 bg-[#07070a]/95 shadow-[0_18px_55px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]"
+              : "border-[#a3e635]/20 bg-[#08080c]/95 shadow-[0_24px_70px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.06)]",
           )}
         >
           <Link href="/" aria-label="NØVIX Digital Store — inicio" className="shrink-0">
-            <Logo variant="horizontal" className="text-[#2a1c12]" />
+            <Logo variant="horizontal" className="text-[#f2f4f8]" />
           </Link>
 
           <nav
-            className="hidden items-center gap-1 rounded-full border border-[#b08d57]/20 bg-[#2a1c12]/[0.04] p-1 lg:flex"
+            className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 lg:flex"
             aria-label="Navegación principal"
           >
             {NAV_LINKS.map((link) => {
@@ -70,13 +71,13 @@ export function Header() {
                   aria-current={active ? "page" : undefined}
                   className={clsx(
                     "relative rounded-full px-3 py-1.5 font-mono text-[0.52rem] uppercase tracking-[0.12em] transition-colors",
-                    active ? "text-[#fbf7ef]" : "text-[#2a1c12]/45 hover:text-[#2a1c12]",
+                    active ? "text-[#07070a]" : "text-white/45 hover:text-white",
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="header-active"
-                      className="absolute inset-0 rounded-full bg-[#2a1c12]"
+                      className="absolute inset-0 rounded-full bg-[#a3e635]"
                       transition={{ type: "spring", stiffness: 400, damping: 34 }}
                     />
                   )}
@@ -87,9 +88,9 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden items-center gap-2 rounded-full border border-[#b08d57]/25 bg-[#fbf7ef]/70 px-2.5 py-1.5 xl:flex">
-              <span className="pulse-dot h-1.5 w-1.5 bg-[#b08d57]" />
-              <span className="font-mono text-[0.36rem] uppercase tracking-[0.14em] text-[#2a1c12]/50">
+            <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1.5 xl:flex">
+              <span className="pulse-dot h-1.5 w-1.5 bg-[#a3e635]" />
+              <span className="font-mono text-[0.36rem] uppercase tracking-[0.14em] text-white/45">
                 Señal abierta · 24/7
               </span>
             </div>
@@ -99,14 +100,14 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { source: "header" })}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#2a1c12]/20 text-[#2a1c12]/60 transition hover:border-[#2a1c12] hover:text-[#2a1c12]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/60 transition hover:border-[#a3e635] hover:text-[#a3e635]"
               aria-label="Contactar por WhatsApp"
             >
               <Icon name="whatsapp" size={15} />
             </a>
             <button
               onClick={openCart}
-              className="group relative flex h-9 items-center gap-2 rounded-full border border-[#b08d57]/30 bg-[#b08d57]/10 px-3 text-[#2a1c12]/80 transition hover:border-[#b08d57]/60 hover:text-[#2a1c12]"
+              className="group relative flex h-9 items-center gap-2 rounded-full border border-[#a3e635]/25 bg-[#a3e635]/10 px-3 text-[#d9f99d] transition hover:border-[#a3e635]/60 hover:text-[#a3e635]"
               aria-label={`Abrir carrito, ${totals.count} artículos`}
             >
               <Icon name="cart" size={15} />
@@ -114,7 +115,7 @@ export function Header() {
                 Carrito
               </span>
               {hydrated && totals.count > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#b08d57] px-1 font-mono text-[0.4rem] font-bold text-[#fbf7ef]">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#a3e635] px-1 font-mono text-[0.4rem] font-bold text-[#07070a]">
                   {totals.count}
                 </span>
               )}
@@ -122,7 +123,7 @@ export function Header() {
 
             <button
               onClick={() => setMenuOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#2a1c12]/20 bg-[#fbf7ef]/70 text-[#2a1c12]/70 transition hover:border-[#2a1c12] hover:text-[#2a1c12] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/60 transition hover:border-[#a3e635] hover:text-[#a3e635] lg:hidden"
               aria-label="Abrir menú"
               aria-expanded={menuOpen}
             >
@@ -135,26 +136,26 @@ export function Header() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-[70] flex flex-col bg-void lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-[#07070a] text-[#f2f4f8] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="flex h-[68px] items-center justify-between border-b border-line px-5">
+            <div className="flex h-[68px] items-center justify-between border-b border-white/10 px-5">
               <Link href="/" onClick={() => setMenuOpen(false)}>
-                <Logo variant="horizontal" />
+                <Logo variant="horizontal" className="text-[#f2f4f8]" />
               </Link>
               <button
                 onClick={() => setMenuOpen(false)}
-                className="flex h-10 w-10 items-center justify-center border border-line text-bone"
+                className="flex h-10 w-10 items-center justify-center border border-white/10 text-[#f2f4f8]"
                 aria-label="Cerrar menú"
               >
                 <Icon name="close" size={18} />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto px-5 py-8">
-              <p className="eyebrow mb-4 text-bone/35">Navegación</p>
+              <p className="eyebrow mb-4 text-white/35">Navegación</p>
               <nav className="flex flex-col">
                 {NAV_LINKS.map((link, index) => (
                   <motion.div
@@ -165,34 +166,34 @@ export function Header() {
                   >
                     <Link
                       href={link.href}
-                      className="flex items-center justify-between border-b border-line/70 py-4"
+                      className="flex items-center justify-between border-b border-white/10 py-4"
                     >
-                      <span className="display text-3xl text-bone">{link.label}</span>
-                      <Icon name="arrowUpRight" size={18} className="text-bone/30" />
+                      <span className="display text-3xl text-[#f2f4f8]">{link.label}</span>
+                      <Icon name="arrowUpRight" size={18} className="text-white/30" />
                     </Link>
                   </motion.div>
                 ))}
               </nav>
-              <p className="eyebrow mb-3 mt-8 text-bone/35">Información</p>
+              <p className="eyebrow mb-3 mt-8 text-white/35">Información</p>
               <div className="grid grid-cols-1 gap-1">
                 {SECONDARY_LINKS.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-bone/55"
+                    className="py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/55"
                   >
                     {link.label}
                   </Link>
                 ))}
                 <Link
                   href="/admin"
-                  className="py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-bone/30"
+                  className="py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/30"
                 >
                   Acceso administración
                 </Link>
               </div>
             </div>
-            <div className="border-t border-line px-5 py-5">
+            <div className="border-t border-white/10 px-5 py-5">
               <a
                 href={whatsappLink("support")}
                 target="_blank"
@@ -203,7 +204,7 @@ export function Header() {
                 <Icon name="whatsapp" size={18} />
                 Escríbenos por WhatsApp
               </a>
-              <div className="mt-4 flex items-center justify-center gap-2 text-bone/25">
+              <div className="mt-4 flex items-center justify-center gap-2 text-white/25">
                 <Isotope className="h-4 w-4" />
                 <span className="font-mono text-[0.55rem] uppercase tracking-[0.3em]">
                   Tu entretenimiento. Sin límites.
