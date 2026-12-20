@@ -1,13 +1,13 @@
 "use client";
 
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import Link from "next/link";
 import { Logo, Wordmark } from "@/components/brand/Logo";
 import { KeyMark, LoopMark, PrismMark, TapeMark } from "@/components/brand/LogoUniqueMarks";
 
 type MarkComponent = (props: { className?: string; uid: string }) => ReactElement;
 
-type Concept = {
+export type LogoConcept = {
   slug: string;
   index: string;
   name: string;
@@ -19,7 +19,7 @@ type Concept = {
   Mark: MarkComponent;
 };
 
-const CONCEPTS: Concept[] = [
+const CONCEPTS: LogoConcept[] = [
   {
     slug: "prisma",
     index: "01",
@@ -66,7 +66,7 @@ const CONCEPTS: Concept[] = [
   },
 ];
 
-function HeaderStrip({ concept }: { concept: Concept }) {
+function HeaderStrip({ concept }: { concept: LogoConcept }) {
   const { Mark, slug } = concept;
   return (
     <div className="rounded-[20px] border border-[#a3e635]/20 bg-[#07070a] px-3 py-2.5 shadow-[0_18px_45px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)]">
@@ -92,7 +92,7 @@ function HeaderStrip({ concept }: { concept: Concept }) {
   );
 }
 
-function LogoCard({ concept }: { concept: Concept }) {
+function LogoCard({ concept }: { concept: LogoConcept }) {
   const { slug, index, name, tagline, note, bullets, accent, glow, Mark } = concept;
 
   return (
@@ -162,22 +162,49 @@ function LogoCard({ concept }: { concept: Concept }) {
   );
 }
 
-export function LogoUniqueLabPreview() {
+type LogoUniqueLabPreviewProps = {
+  concepts?: LogoConcept[];
+  round?: string;
+  title?: ReactNode;
+  intro?: ReactNode;
+  previousHref?: string;
+  previousLabel?: string;
+};
+
+export function LogoUniqueLabPreview({
+  concepts = CONCEPTS,
+  round = "08",
+  title = (
+    <>
+      Cuatro logos.
+      <br />
+      <span className="italic text-[#a3e635]">Una señal.</span>
+    </>
+  ),
+  intro = (
+    <>
+      Cuatro rutas nuevas construidas con el cromo, la N y el zorro de la marca. Míralas en grande,
+      en header y a tamaño de favicon antes de elegir.
+    </>
+  ),
+  previousHref = "/preview/logos-7",
+  previousLabel = "Logos 07",
+}: LogoUniqueLabPreviewProps = {}) {
   return (
     <div className="min-h-screen bg-[#07070a] text-[#f2f4f8]">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07070a]/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Logo variant="compact" className="text-[#f2f4f8]" />
-            <span className="hidden font-mono text-[0.48rem] uppercase tracking-[0.16em] text-white/35 sm:inline">Logos / ronda 08</span>
+            <span className="hidden font-mono text-[0.48rem] uppercase tracking-[0.16em] text-white/35 sm:inline">Logos / ronda {round}</span>
           </div>
           <nav className="order-3 flex w-full gap-4 overflow-x-auto font-mono text-[0.44rem] uppercase tracking-[0.12em] text-white/35 sm:order-2 sm:w-auto">
-            {CONCEPTS.map((concept) => (
+            {concepts.map((concept) => (
               <a key={concept.slug} href={`#logo-${concept.slug}`} className="shrink-0 transition hover:text-[#a3e635]">{concept.index}</a>
             ))}
           </nav>
           <div className="order-2 flex items-center gap-3 font-mono text-[0.44rem] uppercase tracking-[0.12em] sm:order-3">
-            <Link href="/preview/logos-7" className="text-white/35 transition hover:text-[#f2f4f8]">Logos 07</Link>
+            <Link href={previousHref} className="text-white/35 transition hover:text-[#f2f4f8]">{previousLabel}</Link>
             <Link href="/preview/labs" className="text-white/35 transition hover:text-[#f2f4f8]">Laboratorio</Link>
           </div>
         </div>
@@ -189,16 +216,13 @@ export function LogoUniqueLabPreview() {
         <div className="relative mx-auto max-w-[1280px]">
           <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-[#a3e635]">NØVIX / Identidad</p>
           <h1 className="mt-3 max-w-5xl font-display text-[clamp(2.8rem,6.4vw,6rem)] uppercase leading-[0.84] tracking-[-0.02em]">
-            Cuatro logos.
-            <br />
-            <span className="italic text-[#a3e635]">Una señal.</span>
+            {title}
           </h1>
           <p className="mt-5 max-w-xl text-[0.9rem] leading-relaxed text-white/45">
-            Cuatro rutas nuevas construidas con el cromo, la N y el zorro de la marca. Míralas en grande,
-            en header y a tamaño de favicon antes de elegir.
+            {intro}
           </p>
           <div className="mt-7 grid gap-2 sm:grid-cols-4">
-            {CONCEPTS.map((concept) => (
+            {concepts.map((concept) => (
               <a key={concept.slug} href={`#logo-${concept.slug}`} className="border border-white/10 bg-white/[0.03] p-3 transition hover:border-[#a3e635]/50 hover:bg-white/[0.06]">
                 <span className={`font-mono text-[0.4rem] uppercase tracking-[0.14em] ${concept.accent}`}>{concept.index}</span>
                 <span className="mt-2 block font-display text-[1rem] uppercase leading-none text-[#f2f4f8]">{concept.name}</span>
@@ -210,7 +234,7 @@ export function LogoUniqueLabPreview() {
       </section>
 
       <main className="mx-auto max-w-[1320px] space-y-6 px-5 py-10 lg:px-8 lg:py-14">
-        {CONCEPTS.map((concept) => (
+        {concepts.map((concept) => (
           <LogoCard key={concept.slug} concept={concept} />
         ))}
       </main>
