@@ -306,7 +306,7 @@ export function TvFormasPreview({ products }: { products: ProductView[] }) {
             NØVIX TV · 4 formas
           </span>
           <span className="hidden font-mono text-[0.34rem] uppercase tracking-[0.14em] text-white/25 sm:block">
-            Elige 1–4
+            Elegida: 04 Editorial
           </span>
         </div>
       </header>
@@ -385,7 +385,7 @@ export function TvFormasPreview({ products }: { products: ProductView[] }) {
 
         <footer className="border-t border-white/10 pt-8">
           <p className="font-mono text-[0.4rem] uppercase tracking-[0.16em] text-white/35">
-            Dime “1”, “2”, “3” o “4” y aplico la ganadora a la home.
+            La 04 · Editorial ya está aplicada a la home.
           </p>
         </footer>
       </main>
