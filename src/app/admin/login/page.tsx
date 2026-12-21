@@ -35,7 +35,7 @@ export default async function AdminLoginPage() {
         </span>
 
         <div className="relative flex items-start justify-between gap-4">
-          <Logo variant="full" className="w-48 text-void" />
+          <Logo variant="full" className="w-56 text-void" />
           <span className="flex items-center gap-2 border border-void/15 px-2.5 py-1 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-void/40">
             <span className="pulse-dot h-1.5 w-1.5 bg-acid" />
             Admin / 05
@@ -113,7 +113,7 @@ export default async function AdminLoginPage() {
       <div className="flex min-h-screen items-center justify-center border-t border-void/10 bg-void px-5 py-12 text-bone sm:px-8 lg:border-l lg:border-t-0 lg:px-10">
         <div className="w-full max-w-sm">
           <div className="mb-10 flex items-center justify-between lg:hidden">
-            <Logo variant="horizontal" className="text-bone" />
+            <Logo variant="horizontal" tone="light" className="text-bone" />
             <span className="flex items-center gap-2 border border-line px-2.5 py-1 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-bone/35">
               <span className="pulse-dot h-1.5 w-1.5 bg-acid" />
               Admin / 05

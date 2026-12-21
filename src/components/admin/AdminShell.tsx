@@ -58,7 +58,7 @@ export function AdminShell({
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line bg-surface lg:flex">
         <div className="border-b border-line px-5 py-5">
           <Link href="/admin">
-            <Logo variant="horizontal" />
+            <Logo variant="horizontal" tone="light" />
           </Link>
           <p className="mt-3 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-bone/25">
             Panel administrativo

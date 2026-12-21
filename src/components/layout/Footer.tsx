@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo, Isotope } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { Marquee } from "@/components/ui/Marquee";
-import { CONTACT_EMAIL, NAV_LINKS, SECONDARY_LINKS, SLOGAN } from "@/lib/constants";
+import { CONTACT_EMAIL, NAV_LINKS, SECONDARY_LINKS } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const PAYMENTS = ["Bancolombia", "Nequi", "Daviplata", "WhatsApp"];
@@ -20,13 +20,10 @@ export function Footer() {
 
       <div className="container-nx grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
         <div>
-          <Logo variant="full" className="w-44 text-bone" />
+          <Logo variant="full" tone="light" className="w-56 text-bone" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-bone/50">
             Plataforma de entretenimiento digital con atención personalizada, información
             transparente y condiciones claras.
-          </p>
-          <p className="mt-5 font-mono text-[0.6rem] uppercase tracking-[0.3em] text-electric">
-            {SLOGAN}
           </p>
           <div className="mt-6 flex items-center gap-2">
             {[
@@ -128,7 +125,7 @@ export function Footer() {
             ni respaldado por esas plataformas. Servicios sujetos a sus términos y a disponibilidad.
           </p>
           <div className="flex items-center gap-2 text-bone/25">
-            <Isotope className="h-4 w-4" />
+            <Isotope tone="light" className="h-4 w-4" />
             <span className="font-mono text-[0.55rem] uppercase tracking-[0.3em]">Colombia</span>
           </div>
         </div>
