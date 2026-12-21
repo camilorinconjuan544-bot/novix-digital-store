@@ -113,3 +113,4 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
   `select migration_name from _prisma_migrations`. Para validar migraciones usa el PostgreSQL local
   (`?schema=devlocal`) o `TEST_DATABASE_URL`; nunca migres la remota a ciegas.
 - Dependencias: `npm audit` solo queda limpio con saltos mayores (`next@16`, `prisma@7`); no correr `npm audit fix --force` a ciegas. Next 16 renombra `middleware` a `proxy` y Prisma 7 cambia el generador y el modo ESM: hacerlo en un PR aparte con tipos, pruebas, build y smoke verdes.
+- Logo principal: sticker NØVIX (rectángulo inclinado, borde ácido, estrella y acentos rosa) en `src/components/brand/StickerLogo.tsx`; `Logo.tsx` lo usa en todas las variantes y `src/app/icon.svg` es la estrella.

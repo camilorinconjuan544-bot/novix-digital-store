@@ -1,14 +1,10 @@
 import { clsx } from "clsx";
-import { ShinobiFoxIcon } from "@/components/brand/ShinobiFox";
+import { StickerIsotope, StickerLogo } from "@/components/brand/StickerLogo";
 
 type LogoVariant = "full" | "horizontal" | "compact" | "isotope" | "stacked" | "social";
 
-/**
- * Símbolo: el zorro shinobi. La cabeza clara, la cinta y el tajo rosa
- * sostienen la marca desde 16 px hasta el header y el footer.
- */
 export function Isotope({ className }: { className?: string }) {
-  return <ShinobiFoxIcon className={className} />;
+  return <StickerIsotope className={className} />;
 }
 
 export function Wordmark({ className }: { className?: string }) {
@@ -39,10 +35,7 @@ export function Logo({
   if (variant === "full" || variant === "social") {
     return (
       <span className={clsx("inline-flex flex-col items-start", className)}>
-        <span className="inline-flex items-center gap-2.5">
-          <Isotope className="h-[1.6em] w-[1.6em]" />
-          <Wordmark className="text-[1.5em]" />
-        </span>
+        <StickerLogo className="h-24 w-[155px]" />
         {subtitle && (
           <span className="mt-2 flex w-full items-center gap-2 opacity-50">
             <span className="h-px flex-1 bg-current" />
@@ -57,31 +50,15 @@ export function Logo({
   if (variant === "stacked") {
     return (
       <span className={clsx("inline-flex flex-col items-center", className)}>
-        <Isotope className="h-[1.4em] w-[1.4em]" />
-        <Wordmark className="mt-3 text-[1.5em]" />
-        {subtitle && <Subtitle className="mt-2 text-[0.3em] tracking-[0.5em] opacity-60" />}
+        <StickerLogo className="h-20 w-[129px]" />
+        {subtitle && <Subtitle className="mt-3 text-[0.3em] tracking-[0.5em] opacity-60" />}
       </span>
     );
   }
 
   if (variant === "compact") {
-    return (
-      <span className={clsx("inline-flex items-center gap-2", className)}>
-        <Isotope className="h-[1.15em] w-[1.15em]" />
-        <Wordmark className="text-[0.95em]" />
-      </span>
-    );
+    return <StickerLogo className={clsx("h-8 w-[52px]", className)} />;
   }
 
-  return (
-    <span className={clsx("inline-flex items-center gap-2.5", className)}>
-      <Isotope className="h-9 w-9 shrink-0" />
-      <span className="inline-flex flex-col leading-none">
-        <Wordmark className="text-[1.55rem]" />
-        {subtitle && (
-          <Subtitle className="mt-[0.3rem] text-[0.5rem] tracking-[0.4em] opacity-60" />
-        )}
-      </span>
-    </span>
-  );
+  return <StickerLogo className={clsx("h-12 w-[78px]", className)} />;
 }
