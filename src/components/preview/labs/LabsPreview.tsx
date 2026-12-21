@@ -413,6 +413,9 @@ export function LabsPreview() {
             <Link href="/preview/labs/logos-10" className="text-acid hover:text-bone">
               Logos 10 →
             </Link>
+            <Link href="/preview/labs/logos-11" className="text-acid hover:text-bone">
+              Logos 11 →
+            </Link>
             <Link href="/" className="text-muted hover:text-bone">
               Volver al home →
             </Link>
