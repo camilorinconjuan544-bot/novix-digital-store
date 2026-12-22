@@ -10,7 +10,8 @@ const PAYMENTS = ["Bancolombia", "Nequi", "Daviplata", "WhatsApp"];
 export function Footer() {
   return (
     <footer className="relative mt-24 border-t border-line bg-surface">
-      <div className="border-b border-line bg-electric/10">
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-px brand-gradient-line opacity-80" aria-hidden />
+      <div className="border-b border-line bg-[#ff2e8b]/5">
         <Marquee
           items={["STREAMING", "MÚSICA", "ANIME", "DIGITAL", "COMBOS", "SIN LÍMITES"]}
           className="font-display text-2xl uppercase tracking-wide text-electric md:text-3xl"
@@ -50,7 +51,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-bone/60 transition hover:text-electric"
+                  className="text-sm text-bone/60 transition hover:text-[#ff2e8b]"
                 >
                   {link.label}
                 </Link>
@@ -66,7 +67,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-bone/60 transition hover:text-electric"
+                  className="text-sm text-bone/60 transition hover:text-[#ff2e8b]"
                 >
                   {link.label}
                 </Link>
@@ -86,7 +87,7 @@ export function Footer() {
             href={whatsappLink("support")}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 border border-line px-4 py-3 transition hover:border-electric/50"
+            className="group flex items-center gap-3 border border-line px-4 py-3 transition hover:border-[#ff2e8b]/50"
           >
             <Icon name="whatsapp" size={18} className="text-electric" />
             <span className="text-sm text-bone/80 group-hover:text-bone">WhatsApp Business</span>
@@ -94,7 +95,7 @@ export function Footer() {
           </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-2 flex items-center gap-3 border border-line px-4 py-3 transition hover:border-electric/50"
+            className="mt-2 flex items-center gap-3 border border-line px-4 py-3 transition hover:border-[#22d3ee]/60"
           >
             <Icon name="mail" size={18} className="text-electric" />
             <span className="text-sm text-bone/80">{CONTACT_EMAIL}</span>

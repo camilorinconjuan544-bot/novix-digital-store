@@ -48,12 +48,13 @@ export function Header() {
       >
         <div
           className={clsx(
-            "mx-auto flex max-w-[1320px] items-center justify-between gap-3 rounded-[26px] border px-3 py-2.5 backdrop-blur-xl transition-all duration-500",
+            "relative mx-auto flex max-w-[1320px] items-center justify-between gap-3 rounded-[26px] border px-3 py-2.5 backdrop-blur-xl transition-all duration-500",
             scrolled
-              ? "border-[#a3e635]/20 bg-[#07070a]/95 shadow-[0_18px_55px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]"
-              : "border-[#a3e635]/20 bg-[#08080c]/95 shadow-[0_24px_70px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.06)]",
+              ? "border-white/10 bg-[#07070a]/95 shadow-[0_18px_55px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]"
+              : "border-white/10 bg-[#08080c]/95 shadow-[0_24px_70px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.06)]",
           )}
         >
+          <span className="pointer-events-none absolute inset-x-10 top-0 h-px brand-gradient-line opacity-70" aria-hidden />
           <Link href="/" aria-label="NØVIX Digital Store — inicio" className="shrink-0">
             <Logo variant="horizontal" className="text-[#f2f4f8]" />
           </Link>
@@ -71,13 +72,13 @@ export function Header() {
                   aria-current={active ? "page" : undefined}
                   className={clsx(
                     "relative rounded-full px-3 py-1.5 font-mono text-[0.52rem] uppercase tracking-[0.12em] transition-colors",
-                    active ? "text-[#07070a]" : "text-white/45 hover:text-white",
+                    active ? "text-white" : "text-white/45 hover:text-white",
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="header-active"
-                      className="absolute inset-0 rounded-full bg-[#a3e635]"
+                      className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,#ff2e8b,#7c3aed)]"
                       transition={{ type: "spring", stiffness: 400, damping: 34 }}
                     />
                   )}
@@ -89,7 +90,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1.5 xl:flex">
-              <span className="pulse-dot h-1.5 w-1.5 bg-[#a3e635]" />
+              <span className="pulse-dot h-1.5 w-1.5 bg-[#ff2e8b]" />
               <span className="font-mono text-[0.36rem] uppercase tracking-[0.14em] text-white/45">
                 Señal abierta · 24/7
               </span>
@@ -100,14 +101,14 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { source: "header" })}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/60 transition hover:border-[#a3e635] hover:text-[#a3e635]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/60 transition hover:border-[#ff2e8b] hover:text-[#ff2e8b]"
               aria-label="Contactar por WhatsApp"
             >
               <Icon name="whatsapp" size={15} />
             </a>
             <button
               onClick={openCart}
-              className="group relative flex h-9 items-center gap-2 rounded-full border border-[#a3e635]/25 bg-[#a3e635]/10 px-3 text-[#d9f99d] transition hover:border-[#a3e635]/60 hover:text-[#a3e635]"
+              className="group relative flex h-9 items-center gap-2 rounded-full border border-[#ff2e8b]/25 bg-[#ff2e8b]/10 px-3 text-[#ffd1e8] transition hover:border-[#ff2e8b]/60 hover:text-white"
               aria-label={`Abrir carrito, ${totals.count} artículos`}
             >
               <Icon name="cart" size={15} />
@@ -115,7 +116,7 @@ export function Header() {
                 Carrito
               </span>
               {hydrated && totals.count > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#a3e635] px-1 font-mono text-[0.4rem] font-bold text-[#07070a]">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff2e8b] px-1 font-mono text-[0.4rem] font-bold text-white">
                   {totals.count}
                 </span>
               )}
@@ -123,7 +124,7 @@ export function Header() {
 
             <button
               onClick={() => setMenuOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/60 transition hover:border-[#a3e635] hover:text-[#a3e635] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/60 transition hover:border-[#ff2e8b] hover:text-[#ff2e8b] lg:hidden"
               aria-label="Abrir menú"
               aria-expanded={menuOpen}
             >
@@ -199,7 +200,7 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("whatsapp_click", { source: "mobile_menu" })}
-                className="chamfer-sm flex h-12 items-center justify-center gap-3 bg-electric font-semibold uppercase tracking-[0.16em] text-white"
+                className="chamfer-sm flex h-12 items-center justify-center gap-3 brand-gradient font-semibold uppercase tracking-[0.16em] text-white"
               >
                 <Icon name="whatsapp" size={18} />
                 Escríbenos por WhatsApp

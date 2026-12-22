@@ -114,3 +114,4 @@ Next.js 15 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Framer Mot
   (`?schema=devlocal`) o `TEST_DATABASE_URL`; nunca migres la remota a ciegas.
 - Dependencias: `npm audit` solo queda limpio con saltos mayores (`next@16`, `prisma@7`); no correr `npm audit fix --force` a ciegas. Next 16 renombra `middleware` a `proxy` y Prisma 7 cambia el generador y el modo ESM: hacerlo en un PR aparte con tipos, pruebas, build y smoke verdes.
 - Logo principal: wordmark NOVIX con degradado rosa-violeta-cian y X de dos cintas, en `src/components/brand/WordmarkLogo.tsx`; `Logo.tsx` expone variantes y tonos claro/oscuro; `src/app/icon.svg` es la X.
+- Sistema visual: tokens `brand-pink #ff2e8b`, `brand-violet #7c3aed`, `brand-cyan #22d3ee`; utilidades `.brand-gradient`, `.brand-gradient-text`, `.brand-gradient-line`; no usar verde lima en UI principal.

@@ -28,7 +28,11 @@
   --color-deep: #f8f9fb;
   --color-neon: #06b6d4;
   --color-electric: #7c3aed;
-  --color-acid: #f472b6;
+  --color-acid: #ff2e8b;
+  --color-brand-pink: #ff2e8b;
+  --color-brand-violet: #7c3aed;
+  --color-brand-cyan: #22d3ee;
+  --color-brand-ink: #07070a;
   --color-bone: #0a0a0a;
   --color-graphite: #a1a1aa;
   --color-surface: #f8f9fb;
@@ -42,6 +46,8 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
+  --brand-gradient: linear-gradient(135deg, #ff2e8b 0%, #7c3aed 52%, #22d3ee 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(255,46,139,0.16), rgba(124,58,237,0.12) 52%, rgba(34,211,238,0.12));
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
 }
@@ -57,8 +63,9 @@
   body {
     background-color: var(--color-void);
     background-image:
-      radial-gradient(60% 45% at 8% 0%, rgba(124, 58, 237, 0.12), transparent 60%),
-      radial-gradient(50% 40% at 96% 8%, rgba(6, 182, 212, 0.12), transparent 60%),
+      radial-gradient(60% 45% at 8% 0%, rgba(255, 46, 139, 0.08), transparent 60%),
+      radial-gradient(60% 45% at 8% 0%, rgba(124, 58, 237, 0.1), transparent 60%),
+      radial-gradient(50% 40% at 96% 8%, rgba(34, 211, 238, 0.1), transparent 60%),
       linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
@@ -70,14 +77,14 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-electric);
+    background: var(--color-acid);
     color: #ffffff;
   }
   h1, h2, h3, h4 {
     text-wrap: balance;
   }
   :focus-visible {
-    outline: 2px solid var(--color-electric);
+    outline: 2px solid var(--color-acid);
     outline-offset: 3px;
   }
   input, textarea, select, button {
@@ -99,7 +106,7 @@
     border: 2px solid #e6e8ee;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-electric);
+    background: var(--color-acid);
   }
 }
 
@@ -282,4 +289,25 @@
 .affect-hud .ui-progress .ui-progress__step[aria-checked="true"] .ui-progress__check {
   background: var(--color-electric);
   border-color: var(--color-electric);
+}
+
+@layer utilities {
+  .brand-gradient {
+    background-image: var(--brand-gradient);
+  }
+  .brand-gradient-text {
+    background-image: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand-gradient-line {
+    background-image: var(--brand-gradient);
+  }
+  .brand-glow {
+    box-shadow:
+      0 0 28px rgba(255, 46, 139, 0.2),
+      0 0 56px rgba(34, 211, 238, 0.1);
+  }
 }

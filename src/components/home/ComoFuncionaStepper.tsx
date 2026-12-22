@@ -37,9 +37,9 @@ export function ComoFuncionaStepper() {
     <section id="como" className="scroll-mt-28 bg-[#07070a] px-5 py-16 text-[#f2f4f8] lg:px-8 lg:py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-[#a3e635]">03 / Cómo funciona</p>
+          <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-[#ff2e8b]">03 / Cómo funciona</p>
           <h2 className="mt-3 font-display text-[clamp(2.4rem,4.6vw,4.2rem)] uppercase leading-[0.9]">
-            Tres pasos. <span className="italic text-[#a3e635]">Cero ruido.</span>
+            Tres pasos. <span className="italic text-[#ff2e8b]">Cero ruido.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-md text-[0.82rem] leading-relaxed text-white/45">
             Elige un paso y mira exactamente qué pasa. Sin contraseñas, sin letra pequeña.
@@ -55,7 +55,7 @@ export function ComoFuncionaStepper() {
               aria-pressed={active === index}
               className={`relative border px-3 py-4 text-left transition-colors ${
                 active === index
-                  ? "border-[#a3e635] bg-[#a3e635] text-[#07070a]"
+                  ? "border-transparent bg-[linear-gradient(135deg,#ff2e8b,#7c3aed)] text-white"
                   : "border-white/10 bg-[#08080c] text-white/45 hover:border-white/30 hover:text-[#f2f4f8]"
               }`}
             >
@@ -67,7 +67,7 @@ export function ComoFuncionaStepper() {
 
         <div className="mt-3 h-px w-full bg-white/10">
           <motion.div
-            className="h-px bg-[#a3e635]"
+            className="h-px bg-[linear-gradient(90deg,#ff2e8b,#7c3aed,#22d3ee)]"
             animate={{ width: `${((active + 1) / STEPS.length) * 100}%` }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           />
@@ -83,11 +83,11 @@ export function ComoFuncionaStepper() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="grid gap-7 sm:grid-cols-[auto_1fr] sm:items-center"
             >
-              <div className="flex h-20 w-20 items-center justify-center border border-white/10 bg-[#07070a] text-[#a3e635]">
+              <div className="flex h-20 w-20 items-center justify-center border border-white/10 bg-[#07070a] text-[#22d3ee]">
                 <Icon name={step.icon} size={30} />
               </div>
               <div>
-                <p className="font-mono text-[0.44rem] uppercase tracking-[0.16em] text-[#a3e635]">
+                <p className="font-mono text-[0.44rem] uppercase tracking-[0.16em] text-[#ff2e8b]">
                   Paso {step.n} / 03
                 </p>
                 <h3 className="mt-2 max-w-xl font-display text-[clamp(1.8rem,3vw,2.6rem)] uppercase leading-none">
@@ -101,7 +101,7 @@ export function ComoFuncionaStepper() {
                   <button
                     type="button"
                     onClick={() => setActive((value) => (value + 1) % STEPS.length)}
-                    className="group flex items-center gap-2 border border-white/10 px-3 py-2 font-mono text-[0.48rem] uppercase tracking-[0.14em] text-[#f2f4f8] transition hover:border-[#a3e635] hover:text-[#a3e635]"
+                    className="group flex items-center gap-2 border border-white/10 px-3 py-2 font-mono text-[0.48rem] uppercase tracking-[0.14em] text-[#f2f4f8] transition hover:border-[#ff2e8b] hover:text-[#ff2e8b]"
                   >
                     {active === 2 ? "Reiniciar" : "Siguiente"}
                     <Icon name="arrowRight" size={13} className="transition-transform group-hover:translate-x-0.5" />
