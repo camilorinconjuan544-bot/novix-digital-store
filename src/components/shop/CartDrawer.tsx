@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCart } from "./CartProvider";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { Icon } from "@/components/ui/Icon";
 import { ButtonLink } from "@/components/ui/Button";
 import { formatMoney } from "@/lib/money";
@@ -56,7 +56,7 @@ export function CartDrawer() {
 
             {items.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-5 px-8 text-center">
-                <MascotSignal className="h-52 w-auto opacity-95" label="NØVA, mascota de NØVIX" />
+                <CrownMascot className="h-52 w-auto opacity-95" label="NØVA, mascota de NØVIX" />
                 <div>
                   <p className="font-display text-2xl uppercase">Carrito vacío</p>
                   <p className="mt-2 text-sm text-bone/50">

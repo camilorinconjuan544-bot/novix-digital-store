@@ -57,11 +57,11 @@ export function AdminShell({
     <div className="min-h-screen bg-void">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line bg-surface lg:flex">
         <div className="border-b border-line px-5 py-5">
-          <Link href="/admin">
-            <Logo variant="horizontal" tone="light" />
+          <Link href="/admin" aria-label="NØVIX Control">
+            <Logo variant="full" className="w-40" />
           </Link>
-          <p className="mt-3 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-bone/25">
-            Panel administrativo
+          <p className="mt-2 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-[#a78bfa]">
+            NØVIX CONTROL
           </p>
         </div>
         <div className="flex-1 overflow-y-auto px-2 py-4">{nav}</div>

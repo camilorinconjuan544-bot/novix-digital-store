@@ -15,7 +15,7 @@ export function NovaBadgeMark({ className }: MarkProps) {
       </div>
       <div className="absolute inset-0 rounded-full border-2 border-[#a3e635]/45" />
       <div className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-[#a3e635] shadow-[0_0_10px_#a3e635]" />
-      <div className="absolute -bottom-1 -left-1 h-2 w-2 rounded-full bg-[#f472b6]" />
+      <div className="absolute -bottom-1 -left-1 h-2 w-2 rounded-full bg-[#a78bfa]" />
     </div>
   );
 }
@@ -27,7 +27,7 @@ export function NovaStickerMark({ className }: MarkProps) {
         <MascotNova bare viewBox="56 16 348 548" className="h-full w-full scale-110" label="NØVA" />
       </div>
       <div className="absolute inset-0 rounded-[24%] border border-white/25" />
-      <div className="absolute -right-1 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#f472b6] font-mono text-[0.35rem] font-bold text-[#07070a]">
+      <div className="absolute -right-1 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#a78bfa] font-mono text-[0.35rem] font-bold text-[#07070a]">
         12
       </div>
     </div>
@@ -45,7 +45,7 @@ export function NovaStampMark({ className }: MarkProps) {
       <div className="absolute bottom-[5%] left-1/2 -translate-x-1/2 rounded-full border border-[#a3e635] bg-[#a3e635] px-2 py-0.5 font-mono text-[0.32rem] font-bold text-[#07070a]">
         12
       </div>
-      <div className="absolute left-[10%] top-[12%] h-1 w-1 rounded-full bg-[#f472b6]" />
+      <div className="absolute left-[10%] top-[12%] h-1 w-1 rounded-full bg-[#a78bfa]" />
     </div>
   );
 }
@@ -60,7 +60,7 @@ export function NovaSilhouetteMark({ className }: MarkProps) {
       <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent_0,transparent_3px,rgba(255,255,255,0.035)_3px,rgba(255,255,255,0.035)_4px)]" />
       <div className="absolute inset-x-0 bottom-0 h-[5%] bg-[#a3e635]" />
       <div className="absolute left-[5%] top-[5%] font-mono text-[0.3rem] uppercase tracking-[0.16em] text-[#a3e635]">NØVA / 12</div>
-      <div className="absolute right-[5%] top-[5%] h-2 w-2 rounded-full bg-[#f472b6]" />
+      <div className="absolute right-[5%] top-[5%] h-2 w-2 rounded-full bg-[#a78bfa]" />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqAccordion, type FaqGroup } from "@/components/shop/FaqAccordion";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { Icon } from "@/components/ui/Icon";
 import { SITE_URL } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -155,7 +155,7 @@ export default function FaqPage() {
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-[280px]">
-            <MascotSignal className="w-full" label="NØVA, mascota de NØVIX" />
+            <CrownMascot className="w-full" label="NØVA, mascota de NØVIX" />
           </div>
         </div>
       </section>

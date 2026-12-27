@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Cover } from "@/components/editorial/Cover";
 import { DialMark } from "@/components/brand/DialLogo";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MOCK_PRODUCTS, type MockProduct } from "@/components/preview-a/data";
 import { formatMoney } from "@/lib/money";
@@ -248,7 +248,7 @@ export function NvxExperience() {
                   animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <MascotSignal
+                  <CrownMascot
                     className="h-28 w-auto drop-shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
                     label="NØVA, mascota de NØVIX"
                   />
@@ -283,7 +283,7 @@ export function NvxExperience() {
                 <div className="rotate-[-2deg] bg-[#FFB020] px-3 py-2 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#171310]">
                   Pago validado por una persona
                 </div>
-                <MascotSignal className="h-24 w-auto" label="NØVA" />
+                <CrownMascot className="h-24 w-auto" label="NØVA" />
               </div>
             </div>
           </div>
@@ -571,7 +571,7 @@ export function NvxExperience() {
               <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#FFB020]">On air</span>
               <Waveform className="h-4 w-16 text-[#FFB020]" />
             </div>
-            <MascotSignal
+            <CrownMascot
               className="mt-6 h-[300px] w-auto sm:h-[360px]"
               label="NØVA, mascota de NØVIX"
             />

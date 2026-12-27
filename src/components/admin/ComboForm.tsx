@@ -92,7 +92,7 @@ export function ComboForm({
           </label>
           <label className="flex items-center gap-2 text-[0.72rem] text-bone/60">
             <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em]">Color</span>
-            <input name="accent" type="color" defaultValue={combo?.accent ?? "#F472B6"} className="h-8 w-10 border border-line bg-void" />
+            <input name="accent" type="color" defaultValue={combo?.accent ?? "#A78BFA"} className="h-8 w-10 border border-line bg-void" />
           </label>
           <label className="flex items-center gap-2 text-[0.72rem] text-bone/60">
             <span className="font-mono text-[0.52rem] uppercase tracking-[0.1em]">Arte</span>

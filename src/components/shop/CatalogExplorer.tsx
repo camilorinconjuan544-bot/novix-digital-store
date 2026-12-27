@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { clsx } from "clsx";
 import { CompactProductCard } from "./CompactProductCard";
 import { Icon } from "@/components/ui/Icon";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { AVAILABILITY_LABEL } from "@/lib/constants";
 import type { CategoryView, ProductView } from "@/lib/types";
 
@@ -21,12 +21,14 @@ export function CatalogExplorer({
   products,
   categories,
   lockedCategory,
+  initialQuery,
 }: {
   products: ProductView[];
   categories: CategoryView[];
   lockedCategory?: string;
+  initialQuery?: string;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
   const [category, setCategory] = useState<string>(lockedCategory ?? "all");
   const [availability, setAvailability] = useState<string>("all");
   const [sort, setSort] = useState<Sort>("featured");
@@ -156,7 +158,7 @@ export function CatalogExplorer({
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center gap-5 border border-line bg-surface px-6 py-16 text-center">
-            <MascotSignal className="h-44 w-auto opacity-90" label="NØVA, mascota de NØVIX" />
+            <CrownMascot className="h-44 w-auto opacity-90" label="NØVA, mascota de NØVIX" />
             <div>
               <p className="font-display text-2xl uppercase text-bone">Sin resultados</p>
               <p className="mt-2 max-w-md text-sm text-bone/45">

@@ -59,13 +59,13 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
   const soldOut = current.availability === "sold_out";
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden border-b border-line bg-[#050507] text-white">
-      <motion.div style={{ scaleX: scrollYProgress }} className="absolute left-0 top-0 z-20 h-[2px] w-full origin-left bg-[linear-gradient(90deg,#ff2e8b,#7c3aed,#22d3ee)]" />
-      <motion.div style={{ y: glowY }} className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-[#ff2e8b]/12 blur-[120px]" />
-      <motion.div style={{ y: glowY }} className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#22d3ee]/10 blur-[120px]" />
+    <section ref={sectionRef} className="relative overflow-hidden border-b border-line bg-[#070709] text-[#e8e6ea]">
+      <motion.div style={{ scaleX: scrollYProgress }} className="absolute left-0 top-0 z-20 h-[2px] w-full origin-left bg-[linear-gradient(90deg,#4c1d95,#a78bfa,#4c1d95)]" />
+      <motion.div style={{ y: glowY }} className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-[#4c1d95]/25 blur-[120px]" />
+      <motion.div style={{ y: glowY }} className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#a78bfa]/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1440px] px-3 py-4 sm:px-5 sm:py-6">
-        <div className="grid overflow-hidden border border-white/15 bg-[#08080c] shadow-[0_40px_120px_rgba(0,0,0,0.55)] lg:grid-cols-[0.82fr_1.18fr]">
+        <div className="grid overflow-hidden border border-[#e8e6ea]/15 bg-[#101014] shadow-[0_40px_120px_rgba(0,0,0,0.55)] lg:grid-cols-[0.82fr_1.18fr]">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -73,7 +73,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
             className="flex flex-col justify-between gap-10 p-5 sm:p-7 lg:p-9"
           >
             <div>
-              <p className="font-mono text-[0.38rem] uppercase tracking-[0.2em] text-[#ff2e8b]">
+              <p className="font-mono text-[0.38rem] uppercase tracking-[0.2em] text-[#a78bfa]">
                 NØVIX TV · Editorial
               </p>
               <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,5.2rem)] uppercase leading-[0.84] tracking-[-0.02em]">
@@ -81,7 +81,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                 <br />
                 <span className="italic brand-gradient-text">sin ruido.</span>
               </h1>
-              <p className="mt-4 max-w-md text-[0.8rem] leading-relaxed text-white/50">
+              <p className="mt-4 max-w-md text-[0.8rem] leading-relaxed text-[#e8e6ea]/50">
                 {current.tagline} Una pantalla limpia, precio claro y la marca en primer plano.
               </p>
               <motion.div
@@ -91,7 +91,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                 className="mt-6 flex flex-wrap items-baseline gap-4"
               >
                 <span className="font-display text-3xl leading-none">{formatMoney(current.price)}</span>
-                <span className="font-mono text-[0.36rem] uppercase tracking-[0.14em] text-white/35">
+                <span className="font-mono text-[0.36rem] uppercase tracking-[0.14em] text-[#e8e6ea]/35">
                   {current.duration}
                 </span>
               </motion.div>
@@ -105,7 +105,7 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={`/producto/${current.slug}`}
-                  className="inline-flex border border-white/20 px-4 py-2.5 font-mono text-[0.4rem] uppercase tracking-[0.16em] text-white/75 transition hover:border-[#ff2e8b] hover:text-[#ff2e8b]"
+                  className="inline-flex border border-[#e8e6ea]/20 px-4 py-2.5 font-mono text-[0.4rem] uppercase tracking-[0.16em] text-[#e8e6ea]/75 transition hover:border-[#a78bfa] hover:text-[#a78bfa]"
                 >
                   Ver ficha →
                 </Link>
@@ -113,19 +113,19 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                   type="button"
                   onClick={addCurrent}
                   disabled={soldOut}
-                  className="inline-flex border border-transparent brand-gradient px-4 py-2.5 font-mono text-[0.4rem] uppercase tracking-[0.16em] text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex border border-transparent brand-gradient px-4 py-2.5 font-mono text-[0.4rem] uppercase tracking-[0.16em] text-[#070709] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {soldOut ? "Sin disponibilidad" : added ? "Añadido ✓" : "Añadir a mi señal"}
                 </button>
               </div>
-              <p className="mt-4 font-mono text-[0.32rem] uppercase tracking-[0.14em] text-white/25">
+              <p className="mt-4 font-mono text-[0.32rem] uppercase tracking-[0.14em] text-[#e8e6ea]/25">
                 Pago validado · Activación humana
               </p>
             </motion.div>
           </motion.div>
 
           <div
-            className="group relative min-h-[320px] overflow-hidden border-t border-white/10 lg:min-h-[480px] lg:border-l lg:border-t-0"
+            className="group relative min-h-[320px] overflow-hidden border-t border-[#e8e6ea]/10 lg:min-h-[480px] lg:border-l lg:border-t-0"
             style={{ perspective: 1200 }}
           >
             <motion.div
@@ -147,40 +147,40 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/10" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_18%,rgba(124,58,237,0.24),transparent_58%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_18%,rgba(76,29,149,0.24),transparent_58%)]" />
               <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.08)_0_1px,transparent_1px_4px)]" />
 
               <motion.span
                 animate={reduce ? undefined : { y: [0, -7, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-4 top-[29%] border border-white/15 bg-black/45 px-2.5 py-1.5 font-mono text-[0.34rem] uppercase tracking-[0.14em] text-white/60 backdrop-blur"
+                className="absolute left-4 top-[29%] border border-[#e8e6ea]/15 bg-black/45 px-2.5 py-1.5 font-mono text-[0.34rem] uppercase tracking-[0.14em] text-[#e8e6ea]/60 backdrop-blur"
               >
                 Streaming
               </motion.span>
               <motion.span
                 animate={reduce ? undefined : { y: [0, 8, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute right-4 top-[48%] border border-[#ff2e8b]/30 bg-black/45 px-2.5 py-1.5 font-mono text-[0.34rem] uppercase tracking-[0.14em] text-[#ffd1e8]/80 backdrop-blur"
+                className="absolute right-4 top-[48%] border border-[#a78bfa]/30 bg-black/45 px-2.5 py-1.5 font-mono text-[0.34rem] uppercase tracking-[0.14em] text-[#e8e6ea]/80 backdrop-blur"
               >
                 Música
               </motion.span>
               <motion.span
                 animate={reduce ? undefined : { y: [0, -5, 0] }}
                 transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute bottom-[24%] left-[8%] border border-[#22d3ee]/25 bg-black/45 px-2.5 py-1.5 font-mono text-[0.34rem] uppercase tracking-[0.14em] text-[#a5f3fc]/75 backdrop-blur"
+                className="absolute bottom-[24%] left-[8%] border border-[#a78bfa]/25 bg-black/45 px-2.5 py-1.5 font-mono text-[0.34rem] uppercase tracking-[0.14em] text-[#e8e6ea]/75 backdrop-blur"
               >
                 Anime
               </motion.span>
 
               <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-[0.34rem] uppercase tracking-[0.16em] text-white/50">
+                  <span className="font-mono text-[0.34rem] uppercase tracking-[0.16em] text-[#e8e6ea]/50">
                     {current.category.name} · {current.duration}
                   </span>
                   <Isotope className="h-8 w-8 opacity-90" />
                 </div>
                 <div>
-                  <p className="font-mono text-[0.34rem] uppercase tracking-[0.18em] text-white/50">
+                  <p className="font-mono text-[0.34rem] uppercase tracking-[0.18em] text-[#e8e6ea]/50">
                     Ahora en pantalla
                   </p>
                   <p className="mt-1 break-words font-display text-2xl uppercase leading-none">
@@ -194,12 +194,12 @@ export function NovixTvHero({ products }: { products: ProductView[] }) {
       </div>
 
       <div className="relative mx-auto max-w-[1440px] px-3 sm:px-5">
-        <div className="overflow-hidden border-x border-b border-white/15 bg-[#08080c] py-2">
-          <div className="marquee-track flex w-max items-center gap-6 font-mono text-[0.38rem] uppercase tracking-[0.18em] text-white/30">
+        <div className="overflow-hidden border-x border-b border-[#e8e6ea]/15 bg-[#101014] py-2">
+          <div className="marquee-track flex w-max items-center gap-6 font-mono text-[0.38rem] uppercase tracking-[0.18em] text-[#e8e6ea]/30">
             {[...TICKER, ...TICKER].map((item, index) => (
               <span key={`${item}-${index}`} className="flex items-center gap-6">
                 {item}
-                <span className="h-1 w-1 bg-[#ff2e8b]/60" />
+                <span className="h-1 w-1 bg-[#a78bfa]/60" />
               </span>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ComboCard } from "@/components/shop/ComboCard";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { Icon } from "@/components/ui/Icon";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
 import { getCombos } from "@/lib/services/combos";
@@ -29,7 +29,7 @@ export default async function CombosPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_90%_at_25%_0%,rgba(244,114,182,0.14),transparent_55%),radial-gradient(70%_70%_at_80%_20%,rgba(124,58,237,0.25),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_90%_at_25%_0%,rgba(244,114,182,0.14),transparent_55%),radial-gradient(70%_70%_at_80%_20%,rgba(76,29,149,0.25),transparent_60%)]" />
         <div className="container-nx relative grid gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-16">
           <div>
             <nav
@@ -66,7 +66,7 @@ export default async function CombosPage() {
             </ul>
           </div>
           <div className="relative mx-auto w-full max-w-[340px]">
-            <MascotSignal className="w-full" label="NØVA, mascota de NØVIX" />
+            <CrownMascot className="w-full" label="NØVA, mascota de NØVIX" />
           </div>
         </div>
       </section>

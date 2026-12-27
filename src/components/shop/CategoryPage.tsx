@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { AbstractArt } from "@/components/brand/AbstractArt";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { CatalogExplorer } from "@/components/shop/CatalogExplorer";
 import { Icon } from "@/components/ui/Icon";
 import { SITE_URL, STORE_NAME } from "@/lib/constants";
@@ -77,7 +77,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
       <section className="relative overflow-hidden border-b border-line">
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
-          style={{ background: `radial-gradient(80% 90% at 75% 0%, ${category.accent}33, transparent 62%)` }}
+          style={{ background: "radial-gradient(80% 90% at 75% 0%, rgba(76,29,149,0.38), transparent 62%)" }}
         />
         <div className="container-nx relative grid gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-16">
           <div>
@@ -95,7 +95,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
               <span>/</span>
               <span className="text-bone/70">{category.name}</span>
             </nav>
-            <span className="eyebrow" style={{ color: category.accent }}>
+            <span className="eyebrow text-acid">
               {copy.eyebrow}
             </span>
             <h1 className="display mt-4 text-[clamp(3rem,8vw,6rem)] text-bone">{category.name}</h1>
@@ -113,7 +113,7 @@ export async function CategoryPage({ slug }: { slug: string }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/combos"
-                className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-5 font-semibold uppercase tracking-[0.14em] text-bone transition hover:bg-[#db2777]"
+                className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-5 font-semibold uppercase tracking-[0.14em] text-bone transition hover:bg-[#6d28d9]"
               >
                 Ver combos
                 <Icon name="arrowRight" size={15} />
@@ -129,9 +129,9 @@ export async function CategoryPage({ slug }: { slug: string }) {
 
           <div className="relative mx-auto w-full max-w-[360px]">
             <div className="absolute inset-0 opacity-70">
-              <AbstractArt motif={category.art} accent={category.accent} dense />
+              <AbstractArt motif={category.art} accent="#A78BFA" dense />
             </div>
-            <MascotSignal className="relative z-10 w-full" label="NØVA, mascota de NØVIX" />
+            <CrownMascot className="relative z-10 w-full" label="NØVA, mascota de NØVIX" />
           </div>
         </div>
       </section>

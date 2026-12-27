@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useCart } from "@/components/shop/CartProvider";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { Icon } from "@/components/ui/Icon";
 import { PAYMENT_METHODS } from "@/lib/constants";
 import { formatMoney } from "@/lib/money";
@@ -96,7 +96,7 @@ export function CheckoutClient() {
   if (items.length === 0) {
     return (
       <div className="container-nx flex flex-col items-center gap-6 py-20 text-center">
-        <MascotSignal className="h-56 w-auto opacity-95" label="NØVA, mascota de NØVIX" />
+        <CrownMascot className="h-56 w-auto opacity-95" label="NØVA, mascota de NØVIX" />
         <div>
           <h1 className="display text-4xl text-bone">Tu carrito está vacío</h1>
           <p className="mt-3 max-w-md text-sm text-bone/50">
@@ -106,7 +106,7 @@ export function CheckoutClient() {
         <div className="flex flex-wrap justify-center gap-3">
           <Link
             href="/catalogo"
-            className="chamfer-sm flex h-12 items-center gap-2 bg-electric px-6 font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6d28d9]"
+            className="chamfer-sm flex h-12 items-center gap-2 bg-electric px-6 font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#4c1d95]"
           >
             Explorar catálogo
             <Icon name="arrowRight" size={15} />
@@ -316,7 +316,7 @@ export function CheckoutClient() {
             <button
               type="submit"
               disabled={submitting || !accepted}
-              className="chamfer-sm flex h-14 w-full items-center justify-center gap-2.5 bg-electric font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#6d28d9] disabled:cursor-not-allowed disabled:opacity-40"
+              className="chamfer-sm flex h-14 w-full items-center justify-center gap-2.5 bg-electric font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#4c1d95] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {submitting ? "Generando pedido…" : "Confirmar pedido"}
               {!submitting && <Icon name="arrowRight" size={16} />}

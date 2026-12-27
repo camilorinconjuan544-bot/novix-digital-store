@@ -28,11 +28,11 @@ function Defs({ uid }: { uid: string }) {
       </linearGradient>
       <linearGradient id={`${uid}-pink`} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#f9a8d4" />
-        <stop offset="1" stopColor="#db2777" />
+        <stop offset="1" stopColor="#6d28d9" />
       </linearGradient>
       <linearGradient id={`${uid}-cyan`} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#a5f3fc" />
-        <stop offset="0.5" stopColor="#22d3ee" />
+        <stop offset="0.5" stopColor="#a78bfa" />
         <stop offset="1" stopColor="#0e7490" />
       </linearGradient>
       <filter id={`${uid}-glow`} x="-30%" y="-30%" width="160%" height="160%">

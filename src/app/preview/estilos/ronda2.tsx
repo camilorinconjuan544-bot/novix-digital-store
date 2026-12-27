@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { PLANS, PRODUCTS, TRUST } from "./data";
 
 export type DirectionTheme = {
@@ -653,7 +653,7 @@ export function DirectionPage({
             style={{ borderColor: theme.primary, borderRadius: theme.radius, background: theme.bg }}
           >
             <div className="absolute inset-4 border" style={{ borderColor: theme.line }} />
-            <MascotSignal className="relative h-[250px] w-auto" label="NØVA, mascota de NØVIX" />
+            <CrownMascot className="relative h-[250px] w-auto" label="NØVA, mascota de NØVIX" />
             <span
               className={`${theme.monoClass} absolute bottom-4 left-5 text-[0.44rem] uppercase tracking-[0.18em]`}
               style={{ color: theme.secondary }}

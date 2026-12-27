@@ -350,7 +350,7 @@ export async function saveComboAction(_prev: ActionState, formData: FormData): P
     startsAt: formData.get("startsAt") ?? "",
     endsAt: formData.get("endsAt") ?? "",
     active: toBool(formData.get("active")),
-    accent: formData.get("accent") ?? "#F472B6",
+    accent: formData.get("accent") ?? "#A78BFA",
     art: formData.get("art") ?? "stack",
   });
 
@@ -366,7 +366,7 @@ export async function saveComboAction(_prev: ActionState, formData: FormData): P
     startsAt: parsed.data.startsAt ? new Date(parsed.data.startsAt) : null,
     endsAt: parsed.data.endsAt ? new Date(parsed.data.endsAt) : null,
     active: parsed.data.active ?? true,
-    accent: parsed.data.accent ?? "#F472B6",
+    accent: parsed.data.accent ?? "#A78BFA",
     art: parsed.data.art ?? "stack",
   };
 

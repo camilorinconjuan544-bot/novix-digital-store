@@ -14,7 +14,7 @@ export function Badge({
     neutral: "border-line text-bone/75 bg-surface",
     acid: "border-acid bg-acid text-bone",
     electric: "border-electric bg-electric text-white",
-    neon: "border-neon bg-neon text-bone",
+    neon: "border-neon bg-neon text-void",
     danger: "border-red-500 bg-red-500 text-white",
     muted: "border-line text-muted bg-transparent",
   } as const;

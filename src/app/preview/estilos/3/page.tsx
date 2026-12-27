@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { NAV, PLANS, PRODUCTS, TRUST } from "../data";
 
 export default function CasaDirectionPage() {
@@ -232,7 +232,7 @@ export default function CasaDirectionPage() {
               className="relative"
               style={{ filter: "sepia(0.28) saturate(0.68) contrast(0.95)" }}
             >
-              <MascotSignal className="h-[320px] w-auto" label="NØVA, mascota de NØVIX" />
+              <CrownMascot className="h-[320px] w-auto" label="NØVA, mascota de NØVIX" />
             </div>
             <span className="absolute bottom-2 left-2 font-sans text-[0.42rem] uppercase tracking-[0.2em] text-[#C9A86A]">
               NØVA · La mensajera

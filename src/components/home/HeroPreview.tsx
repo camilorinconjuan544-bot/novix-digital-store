@@ -256,7 +256,7 @@ function RingText() {
 function Backdrop({ variant }: { variant: "a" | "b" | "c" }) {
   return (
     <div className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_10%,rgba(124,58,237,0.28),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_10%,rgba(76,29,149,0.28),transparent_55%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_10%_80%,rgba(0,217,255,0.12),transparent_60%)]" />
       <div className="hairline-grid absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_70%_at_50%_40%,black,transparent)]" />
       <div className="absolute -right-40 top-1/4 h-[520px] w-[520px] rotate-45 border border-neon/20" />
@@ -454,7 +454,7 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           <stop offset="1" stopColor="#120F18" />
         </linearGradient>
         <linearGradient id="nv-eye" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F472B6" />
+          <stop offset="0" stopColor="#A78BFA" />
           <stop offset="1" stopColor="#7C3AED" />
         </linearGradient>
         <filter id="nv-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -484,7 +484,7 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           cx="230"
           cy="404"
           r="9"
-          fill="#F472B6"
+          fill="#A78BFA"
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
           animate={reduced ? undefined : { scale: [0.8, 1.15, 0.8], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
@@ -512,7 +512,7 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           <rect x="242" y="190" width="34" height="48" rx="17" fill="url(#nv-eye)" filter="url(#nv-glow)" />
         </motion.g>
 
-        <path d="M198 248 Q230 270 262 248" fill="none" stroke="#F472B6" strokeWidth="4" strokeLinecap="round" />
+        <path d="M198 248 Q230 270 262 248" fill="none" stroke="#A78BFA" strokeWidth="4" strokeLinecap="round" />
         <circle cx="176" cy="252" r="5" fill="#A020F0" opacity="0.55" />
         <circle cx="284" cy="252" r="5" fill="#A020F0" opacity="0.55" />
 
@@ -521,7 +521,7 @@ function NovaMascot({ reduced }: { reduced: boolean }) {
           cx="230"
           cy="86"
           r="10"
-          fill="#F472B6"
+          fill="#A78BFA"
           style={{ transformBox: "fill-box", transformOrigin: "center" }}
           animate={reduced ? undefined : { scale: [0.85, 1.15, 0.85], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { NeonFooter, NeonHeader, NeonPage, NeonStatusBar } from "../neon";
 
 export default function NeonCheckoutPage() {
@@ -200,7 +200,7 @@ export default function NeonCheckoutPage() {
               <div className="pointer-events-none absolute -bottom-10 -right-8 h-40 w-40 rounded-full bg-[#00E5FF]/10 blur-[50px]" />
               <div className="relative flex items-center gap-4">
                 <div className="w-20 shrink-0" style={{ filter: "saturate(1.2) drop-shadow(0 0 18px rgba(0,229,255,0.3))" }}>
-                  <MascotSignal className="h-20 w-auto" label="NØVA, mascota de NØVIX" />
+                  <CrownMascot className="h-20 w-auto" label="NØVA, mascota de NØVIX" />
                 </div>
                 <div>
                   <p className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-[#00E5FF]">NØVA confirma</p>

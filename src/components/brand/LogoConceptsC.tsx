@@ -65,7 +65,7 @@ export function Emblem3DMark({ className, uid }: MarkProps) {
         </radialGradient>
         <linearGradient id={`${uid}-pink`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f9a8d4" />
-          <stop offset="1" stopColor="#db2777" />
+          <stop offset="1" stopColor="#6d28d9" />
         </linearGradient>
         <filter id={`${uid}-shadow`} x="-30%" y="-30%" width="160%" height="160%">
           <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#0a0a0a" floodOpacity="0.28" />
@@ -135,7 +135,7 @@ export function FashionWordmark({ className, uid, compact }: MarkProps) {
           <ChromeGradient id={`${uid}-chrome`} />
           <linearGradient id={`${uid}-pink`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#f9a8d4" />
-            <stop offset="1" stopColor="#db2777" />
+            <stop offset="1" stopColor="#6d28d9" />
           </linearGradient>
         </defs>
         <text
@@ -164,7 +164,7 @@ export function FashionWordmark({ className, uid, compact }: MarkProps) {
         <ChromeGradient id={`${uid}-chrome`} />
         <linearGradient id={`${uid}-pink`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f9a8d4" />
-          <stop offset="1" stopColor="#db2777" />
+          <stop offset="1" stopColor="#6d28d9" />
         </linearGradient>
       </defs>
       <text
@@ -204,15 +204,15 @@ export function AnimeGamingMark({ className, uid }: MarkProps) {
         <ChromeGradient id={`${uid}-chrome`} />
         <linearGradient id={`${uid}-cyan`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#a5f3fc" />
-          <stop offset="0.5" stopColor="#06b6d4" />
+          <stop offset="0.5" stopColor="#a78bfa" />
           <stop offset="1" stopColor="#0e7490" />
         </linearGradient>
         <linearGradient id={`${uid}-pink`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f9a8d4" />
-          <stop offset="1" stopColor="#db2777" />
+          <stop offset="1" stopColor="#6d28d9" />
         </linearGradient>
         <filter id={`${uid}-glow`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="0" stdDeviation="5" floodColor="#7c3aed" floodOpacity="0.55" />
+          <feDropShadow dx="0" dy="0" stdDeviation="5" floodColor="#4c1d95" floodOpacity="0.55" />
         </filter>
       </defs>
 
@@ -220,7 +220,7 @@ export function AnimeGamingMark({ className, uid }: MarkProps) {
         <path
           d="M30 58 L66 14 L94 38 L108 6 L126 38 L170 58 L148 132 L100 188 L52 132 Z"
           fill="#0a0a0a"
-          stroke="#7c3aed"
+          stroke="#4c1d95"
           strokeWidth="3"
           strokeLinejoin="round"
         />
@@ -236,10 +236,10 @@ export function AnimeGamingMark({ className, uid }: MarkProps) {
         <path d="M100 42 L86 76 L102 76 L90 110 L120 68 L104 68 Z" fill={`url(#${uid}-pink)`} stroke="#0a0a0a" strokeWidth="1.5" />
         <path d="M76 118 L100 140 L124 118 L112 118 L100 128 L88 118 Z" fill="#0a0a0a" />
         <path d="M86 122 L100 132 L114 122" fill="none" stroke="#e2e8f0" strokeWidth="2" />
-        <path d="M40 90 L20 82" stroke="#06b6d4" strokeWidth="3" strokeLinecap="round" />
-        <path d="M40 104 L18 104" stroke="#f472b6" strokeWidth="3" strokeLinecap="round" />
-        <path d="M160 90 L180 82" stroke="#06b6d4" strokeWidth="3" strokeLinecap="round" />
-        <path d="M160 104 L182 104" stroke="#f472b6" strokeWidth="3" strokeLinecap="round" />
+        <path d="M40 90 L20 82" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+        <path d="M40 104 L18 104" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+        <path d="M160 90 L180 82" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+        <path d="M160 104 L182 104" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
       </g>
     </svg>
   );

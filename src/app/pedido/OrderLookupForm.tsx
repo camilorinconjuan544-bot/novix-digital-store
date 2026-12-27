@@ -31,7 +31,7 @@ export function OrderLookupForm({ tone = "light" }: { tone?: "light" | "dark" })
       <button
         type="submit"
         className={`chamfer-sm inline-flex h-12 items-center justify-center gap-2 px-6 font-semibold uppercase tracking-[0.14em] transition ${
-          dark ? "bg-acid text-bone hover:bg-[#db2777]" : "bg-electric text-white hover:bg-[#6d28d9]"
+          dark ? "bg-acid text-bone hover:bg-[#6d28d9]" : "bg-electric text-white hover:bg-[#4c1d95]"
         }`}
       >
         Consultar

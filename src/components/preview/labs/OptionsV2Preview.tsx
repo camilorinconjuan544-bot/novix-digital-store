@@ -12,7 +12,7 @@ import {
   useTransform,
 } from "motion/react";
 import { Logo } from "@/components/brand/Logo";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { Icon } from "@/components/ui/Icon";
 import { TextReveal } from "@/components/affectui/text-reveal";
 import { NumberTicker } from "@/components/affectui/number-ticker";
@@ -424,7 +424,7 @@ function TakeoverStage() {
         <div className="relative overflow-hidden bg-bone p-5 text-void">
           <div className="chrome-grid absolute inset-0 opacity-15" />
           <div className="chrome-orb absolute -right-7 -top-7 h-28 w-28 rounded-full opacity-55" />
-          <MascotSignal className="absolute -right-2 -top-4 h-36 w-auto opacity-95" />
+          <CrownMascot className="absolute -right-2 -top-4 h-36 w-auto opacity-95" />
           <div className="relative">
             <p className="font-mono text-[0.36rem] uppercase tracking-[0.16em] text-acid">Motion / hero</p>
             <p className="mt-2 max-w-[11ch] font-display text-[clamp(1.8rem,3.4vw,3rem)] uppercase leading-[0.84]">

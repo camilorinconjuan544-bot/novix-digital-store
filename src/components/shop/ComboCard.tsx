@@ -45,7 +45,7 @@ export function ComboCard({ combo }: { combo: ComboView }) {
         <button
           onClick={handleAdd}
           disabled={!combo.available}
-          className="chamfer-sm flex h-11 flex-1 items-center justify-center gap-2 bg-acid font-mono text-[0.62rem] font-bold uppercase tracking-[0.14em] text-bone transition hover:bg-[#db2777] disabled:cursor-not-allowed disabled:opacity-40"
+          className="chamfer-sm flex h-11 flex-1 items-center justify-center gap-2 bg-acid font-mono text-[0.62rem] font-bold uppercase tracking-[0.14em] text-bone transition hover:bg-[#6d28d9] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Icon name="plus" size={14} />
           {combo.available ? "Agregar combo" : "No disponible"}

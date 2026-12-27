@@ -23,7 +23,7 @@ export function RotatingBadge({
   className?: string;
   tone?: "blue" | "ink";
 }) {
-  const palette = tone === "ink" ? "bg-[#0B0B0B] text-[#EFEDE8]" : "bg-[#1F3BE8] text-[#EFEDE8]";
+  const palette = tone === "ink" ? "bg-[#070709] text-[#EFEDE8]" : "bg-[#1F3BE8] text-[#EFEDE8]";
   return (
     <div
       className={`relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full ${palette} shadow-[0_14px_30px_rgba(23,19,16,0.18)] ${className}`}

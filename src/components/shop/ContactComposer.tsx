@@ -91,7 +91,7 @@ export function ContactComposer() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("whatsapp_click", { source: `contact_${topic}` })}
-            className="chamfer-sm flex h-11 w-full items-center justify-center gap-2 bg-acid font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone transition hover:bg-[#db2777]"
+            className="chamfer-sm flex h-11 w-full items-center justify-center gap-2 bg-acid font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone transition hover:bg-[#6d28d9]"
           >
             <Icon name="whatsapp" size={15} />
             Abrir WhatsApp

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { NAV, PLANS, PRODUCTS, TRUST } from "../data";
 
 export default function EditorialDirectionPage() {
@@ -246,7 +246,7 @@ export default function EditorialDirectionPage() {
               NØVA / tinta sobre papel
             </div>
             <div style={{ filter: "grayscale(1) contrast(1.05)" }}>
-              <MascotSignal className="mx-auto h-[320px] w-auto" label="NØVA, mascota de NØVIX" />
+              <CrownMascot className="mx-auto h-[320px] w-auto" label="NØVA, mascota de NØVIX" />
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-[#14110F]/15 pt-3 font-mono text-[0.44rem] uppercase tracking-[0.14em] text-[#14110F]/45">
               <span>La mensajera</span>

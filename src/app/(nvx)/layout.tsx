@@ -1,8 +1,8 @@
 import type { Viewport } from "next";
 
 export const viewport: Viewport = {
-  themeColor: "#E6E8EE",
-  colorScheme: "light",
+  themeColor: "#070709",
+  colorScheme: "dark",
 };
 
 export default function NvxHomeLayout({ children }: { children: React.ReactNode }) {

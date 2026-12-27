@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { NAV, PLANS, PRODUCTS } from "../data";
 
 const NAV_LINKS = [
@@ -135,7 +135,7 @@ export default function FrecuenciaDirectionPage() {
                 className="w-20 shrink-0"
                 style={{ filter: "saturate(1.25) drop-shadow(0 0 20px rgba(0,229,255,0.35))" }}
               >
-                <MascotSignal className="h-20 w-auto" label="NØVA, mascota de NØVIX" />
+                <CrownMascot className="h-20 w-auto" label="NØVA, mascota de NØVIX" />
               </div>
               <div className="flex flex-1 items-center justify-between font-mono text-[0.44rem] uppercase tracking-[0.16em] text-white/35">
                 <span>Portadas de referencia</span>
@@ -283,7 +283,7 @@ export default function FrecuenciaDirectionPage() {
               className="relative"
               style={{ filter: "saturate(1.3) drop-shadow(0 0 26px rgba(0,229,255,0.35))" }}
             >
-              <MascotSignal className="h-[300px] w-auto" label="NØVA, mascota de NØVIX" />
+              <CrownMascot className="h-[300px] w-auto" label="NØVA, mascota de NØVIX" />
             </div>
             <span className="absolute bottom-4 left-4 font-mono text-[0.44rem] uppercase tracking-[0.16em] text-[#00E5FF]">
               NØVA / señal activa

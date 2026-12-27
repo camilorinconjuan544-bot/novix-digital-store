@@ -74,8 +74,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E6E8EE",
-  colorScheme: "light",
+  themeColor: "#070709",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -91,8 +91,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Saltar al contenido
         </a>
         <CartProvider>
+          <PageViewTracker />
           <StoreChrome>
-            <PageViewTracker />
             <Header />
           </StoreChrome>
           <main id="contenido" className="pb-16 md:pb-0">
@@ -102,9 +102,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <MobileNav />
             <WhatsAppFab />
-            <CartDrawer />
-            <CartToast />
           </StoreChrome>
+          <CartDrawer />
+          <CartToast />
         </CartProvider>
         <script
           type="application/ld+json"

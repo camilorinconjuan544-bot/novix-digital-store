@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function CatalogPage() {
-  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+export default async function CatalogPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const [{ q }, products, categories] = await Promise.all([searchParams, getProducts(), getCategories()]);
 
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_70%_0%,rgba(124,58,237,0.28),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_70%_0%,rgba(76,29,149,0.28),transparent_60%)]" />
         <div className="container-nx relative py-14 md:py-20">
           <nav
             aria-label="Ruta de navegación"
@@ -56,14 +56,14 @@ export default async function CatalogPage() {
               </p>
             </div>
             <div className="grid w-full max-w-md grid-cols-2 gap-px border border-line bg-line">
-              {categories.map((category) => (
+              {categories.map((category, index) => (
                 <Link
                   key={category.slug}
                   href={`/${category.slug}`}
                   className="group relative flex items-center justify-between gap-2 overflow-hidden bg-surface px-3 py-3 transition hover:bg-surface-2"
                 >
                   <span className="absolute inset-0 opacity-30">
-                    <AbstractArt motif={category.art} accent={category.accent} dense />
+                    <AbstractArt motif={category.art} accent={index % 2 === 0 ? "#A78BFA" : "#4C1D95"} dense />
                   </span>
                   <span className="relative z-10">
                     <span className="block font-mono text-[0.55rem] uppercase tracking-[0.16em] text-bone/40">
@@ -85,7 +85,7 @@ export default async function CatalogPage() {
         </div>
       </section>
 
-      <CatalogExplorer products={products} categories={categories} />
+      <CatalogExplorer products={products} categories={categories} initialQuery={q} />
 
       <section className="border-t border-line bg-surface">
         <div className="container-nx grid gap-8 py-14 md:grid-cols-3">

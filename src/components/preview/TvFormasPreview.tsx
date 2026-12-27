@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandArt } from "@/components/brand/BrandArt";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { ShinobiFoxMark } from "@/components/brand/ShinobiFox";
 import { formatMoney } from "@/lib/money";
 import type { ProductView } from "@/lib/types";
@@ -218,7 +218,7 @@ function NovaConduce({ product }: { product: ProductView }) {
               className="absolute -bottom-1 left-8 h-3 w-3 rotate-45 border-b border-r border-[#FF2E8B]/40 bg-[#140A14]"
             />
           </div>
-          <MascotSignal
+          <CrownMascot
             className="h-[300px] w-auto drop-shadow-[0_28px_50px_rgba(0,0,0,0.55)] sm:h-[360px] lg:h-[390px]"
             label="NØVA, mascota de NØVIX"
           />

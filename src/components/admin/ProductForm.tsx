@@ -232,7 +232,7 @@ export function ProductForm({
         <button
           type="submit"
           disabled={pending}
-          className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-6 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-bone transition hover:bg-[#db2777] disabled:opacity-60"
+          className="chamfer-sm flex h-11 items-center gap-2 bg-acid px-6 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-bone transition hover:bg-[#6d28d9] disabled:opacity-60"
         >
           {pending ? "Guardando…" : product?.id ? "Guardar cambios" : "Crear producto"}
         </button>

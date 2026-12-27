@@ -2,7 +2,7 @@
 
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
-const PINK = "#F472B6";
+const PINK = "#A78BFA";
 const VIOLET = "#7C3AED";
 const CYAN = "#06B6D4";
 const INK = "#0A0A0A";
@@ -29,7 +29,7 @@ export function NovixSting() {
           position: "absolute",
           inset: 0,
           background:
-            "radial-gradient(circle at 20% 15%, rgba(124,58,237,.24), transparent 34%), radial-gradient(circle at 82% 78%, rgba(6,182,212,.18), transparent 32%), radial-gradient(circle at 58% 48%, rgba(244,114,182,.14), transparent 38%)",
+            "radial-gradient(circle at 20% 15%, rgba(76,29,149,.24), transparent 34%), radial-gradient(circle at 82% 78%, rgba(6,182,212,.18), transparent 32%), radial-gradient(circle at 58% 48%, rgba(244,114,182,.14), transparent 38%)",
           transform: `translate(${Math.sin(frame / 42) * 14}px, ${Math.cos(frame / 50) * 10}px)`,
         }}
       />

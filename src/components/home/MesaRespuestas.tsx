@@ -46,7 +46,7 @@ export function MesaRespuestas() {
           </div>
           <Link
             href="/faq"
-            className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-electric hover:text-acid"
+            className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-acid hover:text-acid"
           >
             Ver todas →
           </Link>
@@ -87,7 +87,7 @@ export function MesaRespuestas() {
           <div className="relative min-h-[300px] border border-line bg-bone p-6 text-void sm:p-8">
             <div className="flex items-center justify-between border-b border-void/15 pb-3 font-mono text-[0.4rem] uppercase tracking-[0.14em] text-void/35">
               <span>Respuesta / 0{active + 1}</span>
-              <span className="text-acid">{item.category}</span>
+              <span className="text-[#4c1d95]">{item.category}</span>
             </div>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div

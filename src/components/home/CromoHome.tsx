@@ -49,7 +49,7 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/catalogo"
-                className="chamfer-sm bg-electric px-6 py-3.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-white transition hover:bg-[#6d28d9]"
+                className="chamfer-sm bg-electric px-6 py-3.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-white transition hover:bg-[#4c1d95]"
               >
                 Elegir mi señal →
               </Link>
@@ -142,11 +142,11 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
         <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-electric/10 blur-[120px]" />
         <div className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-neon/10 blur-[120px]" />
         <div className="relative mx-auto max-w-[1280px] px-5 py-16 text-center lg:py-24">
-          <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-electric">Listo cuando tú lo estés</p>
+          <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-acid">Listo cuando tú lo estés</p>
           <h2 className="mt-4 font-display text-[clamp(2.6rem,6vw,5.5rem)] uppercase leading-[0.88]">
             La señal llega.
             <br />
-            <span className="italic text-electric">Tú eliges qué ver.</span>
+            <span className="italic text-acid">Tú eliges qué ver.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-[0.9rem] leading-relaxed text-muted">
             Elige tu plataforma, paga por Nequi o Bancolombia y recibe los pasos por WhatsApp. Sin contraseñas, con
@@ -155,7 +155,7 @@ export function CromoHome({ products, hero }: { products: ProductView[]; hero?: 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/catalogo"
-              className="chamfer-sm bg-electric px-6 py-3.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-white transition hover:bg-[#6d28d9]"
+              className="chamfer-sm bg-electric px-6 py-3.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-white transition hover:bg-[#4c1d95]"
             >
               Elegir mi señal →
             </Link>

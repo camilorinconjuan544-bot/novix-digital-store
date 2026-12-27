@@ -202,7 +202,7 @@ export default async function OrderPage({
             href={whatsappLink("payment", { orderCode: order.code, total: order.total })}
             target="_blank"
             rel="noopener noreferrer"
-            className="chamfer-sm flex h-12 w-full items-center justify-center gap-2.5 bg-electric font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6d28d9]"
+            className="chamfer-sm flex h-12 w-full items-center justify-center gap-2.5 bg-electric font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#4c1d95]"
           >
             <Icon name="whatsapp" size={17} />
             Confirmar pago

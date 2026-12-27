@@ -64,7 +64,7 @@ export function CompactProductCard({ product, index, dark = false }: { product: 
             name={product.name}
             accent={product.accent}
             categorySlug={product.category.slug}
-            style="caratula"
+            style="neon"
           />
         </Link>
 
@@ -96,7 +96,7 @@ export function CompactProductCard({ product, index, dark = false }: { product: 
 
         <Link
           href={`/producto/${product.slug}`}
-          className="absolute inset-x-0 bottom-0 z-10 translate-y-full bg-bone/90 py-2 text-center font-mono text-[0.48rem] uppercase tracking-[0.18em] text-white transition-transform duration-300 group-hover:translate-y-0"
+          className="absolute inset-x-0 bottom-0 z-10 translate-y-full bg-bone/90 py-2 text-center font-mono text-[0.48rem] uppercase tracking-[0.18em] text-void transition-transform duration-300 group-hover:translate-y-0"
         >
           Ver ficha →
         </Link>
@@ -147,7 +147,7 @@ export function CompactProductCard({ product, index, dark = false }: { product: 
                 ? "border-acid bg-acid text-bone"
                 : dark
                   ? "border-void/20 text-void/55 group-hover:border-acid group-hover:bg-acid group-hover:text-bone"
-                  : "border-line text-bone/55 group-hover:border-bone group-hover:bg-bone group-hover:text-white"
+                  : "border-line text-bone/55 group-hover:border-bone group-hover:bg-bone group-hover:text-void"
             } ${soldOut ? "cursor-not-allowed opacity-30" : ""}`}
             aria-label={`Agregar ${product.name} al carrito`}
           >

@@ -39,12 +39,12 @@ export function ShinobiFoxIcon({ className }: { className?: string }) {
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
-      <path d="M14 13 L18 16 L14 20 Z" fill="#F472B6" />
-      <path d="M34 13 L30 16 L34 20 Z" fill="#F472B6" />
+      <path d="M14 13 L18 16 L14 20 Z" fill="#A78BFA" />
+      <path d="M34 13 L30 16 L34 20 Z" fill="#A78BFA" />
       <path d="M15 26 L22 25 L21 30 L16 31 Z" fill="#06B6D4" />
       <path d="M26 25 L33 26 L32 31 L27 30 Z" fill="#06B6D4" />
       <path d="M22 33 L26 33 L24 36 Z" fill="#0A0A0A" />
-      <path d="M8 36 L40 14" stroke="#F472B6" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8 36 L40 14" stroke="#A78BFA" strokeWidth="1.8" strokeLinecap="round" />
       <path d="M8 36 L40 14" stroke="#FFFFFF" strokeWidth="0.5" strokeLinecap="round" opacity="0.5" />
     </svg>
   );
@@ -62,22 +62,22 @@ export function ShinobiFoxMark({ className, uid = "shinobi" }: MarkProps) {
         </linearGradient>
         <linearGradient id={`${uid}-cyan`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#a5f3fc" />
-          <stop offset="0.5" stopColor="#06b6d4" />
+          <stop offset="0.5" stopColor="#a78bfa" />
           <stop offset="1" stopColor="#0e7490" />
         </linearGradient>
         <linearGradient id={`${uid}-pink`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f9a8d4" />
-          <stop offset="1" stopColor="#db2777" />
+          <stop offset="1" stopColor="#6d28d9" />
         </linearGradient>
         <filter id={`${uid}-glow`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="0" stdDeviation="5" floodColor="#7c3aed" floodOpacity="0.5" />
+          <feDropShadow dx="0" dy="0" stdDeviation="5" floodColor="#4c1d95" floodOpacity="0.5" />
         </filter>
       </defs>
       <g filter={`url(#${uid}-glow)`}>
         <path
           d="M32 64 L66 18 L94 40 L108 10 L126 40 L168 64 L148 130 L100 184 L52 130 Z"
           fill="#0a0a0a"
-          stroke="#7c3aed"
+          stroke="#4c1d95"
           strokeWidth="3"
           strokeLinejoin="round"
         />

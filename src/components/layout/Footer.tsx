@@ -11,17 +11,17 @@ export function Footer() {
   return (
     <footer className="relative mt-24 border-t border-line bg-surface">
       <span className="pointer-events-none absolute inset-x-0 top-0 h-px brand-gradient-line opacity-80" aria-hidden />
-      <div className="border-b border-line bg-[#ff2e8b]/5">
+      <div className="border-b border-line bg-[#4c1d95]/10">
         <Marquee
           items={["STREAMING", "MÚSICA", "ANIME", "DIGITAL", "COMBOS", "SIN LÍMITES"]}
-          className="font-display text-2xl uppercase tracking-wide text-electric md:text-3xl"
+          className="font-display text-2xl uppercase tracking-wide text-acid md:text-3xl"
           speed="slow"
         />
       </div>
 
       <div className="container-nx grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
         <div>
-          <Logo variant="full" tone="light" className="w-56 text-bone" />
+          <Logo variant="full" tone="dark" className="w-56 text-bone" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-bone/50">
             Plataforma de entretenimiento digital con atención personalizada, información
             transparente y condiciones claras.
@@ -51,7 +51,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-bone/60 transition hover:text-[#ff2e8b]"
+                  className="text-sm text-bone/60 transition hover:text-[#a78bfa]"
                 >
                   {link.label}
                 </Link>
@@ -67,7 +67,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-bone/60 transition hover:text-[#ff2e8b]"
+                  className="text-sm text-bone/60 transition hover:text-[#a78bfa]"
                 >
                   {link.label}
                 </Link>
@@ -87,7 +87,7 @@ export function Footer() {
             href={whatsappLink("support")}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 border border-line px-4 py-3 transition hover:border-[#ff2e8b]/50"
+            className="group flex items-center gap-3 border border-line px-4 py-3 transition hover:border-[#a78bfa]/50"
           >
             <Icon name="whatsapp" size={18} className="text-electric" />
             <span className="text-sm text-bone/80 group-hover:text-bone">WhatsApp Business</span>
@@ -95,7 +95,7 @@ export function Footer() {
           </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-2 flex items-center gap-3 border border-line px-4 py-3 transition hover:border-[#22d3ee]/60"
+            className="mt-2 flex items-center gap-3 border border-line px-4 py-3 transition hover:border-[#4c1d95]/70"
           >
             <Icon name="mail" size={18} className="text-electric" />
             <span className="text-sm text-bone/80">{CONTACT_EMAIL}</span>
@@ -126,7 +126,7 @@ export function Footer() {
             ni respaldado por esas plataformas. Servicios sujetos a sus términos y a disponibilidad.
           </p>
           <div className="flex items-center gap-2 text-bone/25">
-            <Isotope tone="light" className="h-4 w-4" />
+            <Isotope tone="dark" className="h-4 w-4" />
             <span className="font-mono text-[0.55rem] uppercase tracking-[0.3em]">Colombia</span>
           </div>
         </div>

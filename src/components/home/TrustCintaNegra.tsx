@@ -24,10 +24,10 @@ export function TrustCintaNegra() {
             )}
           >
             <div className="flex shrink-0 flex-col items-center gap-2">
-              <span className="font-mono text-[0.44rem] tracking-[0.16em] text-acid">
+              <span className="font-mono text-[0.44rem] tracking-[0.16em] text-[#4c1d95]">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="flex h-8 w-8 items-center justify-center border border-void/15 text-acid transition-transform duration-300 group-hover:-translate-y-0.5">
+              <span className="flex h-8 w-8 items-center justify-center border border-void/15 text-[#4c1d95] transition-transform duration-300 group-hover:-translate-y-0.5">
                 <Icon name={item.icon} size={15} />
               </span>
             </div>

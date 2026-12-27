@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { MascotSignal } from "@/components/brand/MascotSignal";
+import { CrownMascot } from "@/components/brand/CrownMascot";
 import { CompactProductCard } from "@/components/shop/CompactProductCard";
 import { Icon } from "@/components/ui/Icon";
 import type { ProductView } from "@/lib/types";
@@ -30,7 +30,7 @@ export function CompactCatalogSection({ products }: { products: ProductView[] })
         <div className="border-b border-void/10 pb-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-acid">Catálogo / planes</p>
+              <p className="font-mono text-[0.46rem] uppercase tracking-[0.16em] text-[#4c1d95]">Catálogo / planes</p>
               <h2 className="mt-2 font-display text-[clamp(2.2rem,4.4vw,3.8rem)] uppercase leading-none text-void">
                 Elige tu señal.
               </h2>
@@ -47,7 +47,7 @@ export function CompactCatalogSection({ products }: { products: ProductView[] })
                 </motion.span>
                 <Link
                   href="/catalogo"
-                  className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-acid hover:text-void"
+                  className="font-mono text-[0.46rem] uppercase tracking-[0.14em] text-[#4c1d95] hover:text-void"
                 >
                   Ver catálogo completo →
                 </Link>
@@ -103,7 +103,7 @@ export function CompactCatalogSection({ products }: { products: ProductView[] })
                 ))}
               </div>
             </div>
-            <span className="shrink-0 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-acid">
+            <span className="shrink-0 font-mono text-[0.42rem] uppercase tracking-[0.16em] text-[#4c1d95]">
               {String(visible.length).padStart(2, "0")} / {String(products.length).padStart(2, "0")}
             </span>
           </div>
@@ -121,7 +121,7 @@ export function CompactCatalogSection({ products }: { products: ProductView[] })
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="hidden min-h-[220px] flex-col justify-between border border-acid/35 bg-[#15151a] p-4 text-void shadow-[0_0_50px_-24px_#ff3ea5] xl:flex"
+                className="hidden min-h-[220px] flex-col justify-between border border-acid/35 bg-[#101014] p-4 text-bone shadow-[0_0_50px_-24px_rgba(139,92,246,0.5)] xl:flex"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[0.42rem] uppercase tracking-[0.18em] text-acid">
@@ -137,7 +137,7 @@ export function CompactCatalogSection({ products }: { products: ProductView[] })
                   </p>
                   <Link
                     href="/catalogo"
-                    className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.46rem] uppercase tracking-[0.14em] text-void/55 transition hover:text-acid"
+                    className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.46rem] uppercase tracking-[0.14em] text-bone/55 transition hover:text-acid"
                   >
                     Abrir catálogo
                     <Icon name="arrowRight" size={12} />
@@ -150,12 +150,12 @@ export function CompactCatalogSection({ products }: { products: ProductView[] })
 
         {visible.length === 0 && (
           <div className="mt-8 flex flex-col items-center gap-4 border border-void/15 bg-void/5 px-6 py-12 text-center">
-            <MascotSignal className="h-28 w-auto opacity-90" label="NØVA, mascota de NØVIX" />
+            <CrownMascot className="h-28 w-auto opacity-90" label="NØVA, mascota de NØVIX" />
             <p className="font-display text-xl uppercase text-void">Sin planes en esta categoría</p>
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className="border border-acid/50 px-4 py-2 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-acid transition hover:bg-acid hover:text-bone"
+              className="border border-acid/50 px-4 py-2 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-[#4c1d95] transition hover:bg-acid hover:text-bone"
             >
               Ver todos
             </button>
