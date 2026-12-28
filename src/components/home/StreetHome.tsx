@@ -207,7 +207,9 @@ export function StreetHome({ products }: { products: ProductView[] }) {
       <div className="mx-auto flex max-w-[1600px]">
         <aside className="sticky top-0 hidden h-screen w-[236px] shrink-0 flex-col border-r border-white/10 bg-[#0a0a0d] px-3 py-5 lg:flex">
           <Link href="/" className="flex items-center gap-2 px-2" aria-label="NØVIX inicio">
-            <Image src="/brand/isotipo.svg" alt="" width={38} height={38} className="h-9 w-9 shrink-0" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[11px] ring-1 ring-[#7c3aed]/30">
+              <Image src="/brand/isotipo.svg" alt="" width={40} height={40} className="h-10 w-10" />
+            </span>
             <Logo variant="full" className="w-[152px]" />
           </Link>
           <nav className="mt-10 space-y-1" aria-label="Navegación principal">
@@ -239,7 +241,9 @@ export function StreetHome({ products }: { products: ProductView[] }) {
           <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/90 px-3 py-3 backdrop-blur-xl sm:px-5">
             <div className="flex items-center gap-3">
               <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden" aria-label="NØVIX inicio">
-                <Image src="/brand/isotipo.svg" alt="" width={32} height={32} className="h-8 w-8" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[9px] ring-1 ring-[#7c3aed]/30">
+                  <Image src="/brand/isotipo.svg" alt="" width={32} height={32} className="h-8 w-8" />
+                </span>
                 <Logo variant="compact" className="h-8 w-[96px]" />
               </Link>
               <form action="/catalogo" className="relative hidden min-w-0 flex-1 sm:block">
