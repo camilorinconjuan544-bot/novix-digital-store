@@ -206,7 +206,10 @@ export function StreetHome({ products }: { products: ProductView[] }) {
     <div className="min-h-screen bg-[#070709] text-[#e8e6ea]">
       <div className="mx-auto flex max-w-[1600px]">
         <aside className="sticky top-0 hidden h-screen w-[236px] shrink-0 flex-col border-r border-white/10 bg-[#0a0a0d] px-3 py-5 lg:flex">
-          <Link href="/" className="px-2" aria-label="NØVIX inicio"><Logo variant="full" className="w-[185px]" /></Link>
+          <Link href="/" className="flex items-center gap-2 px-2" aria-label="NØVIX inicio">
+            <Image src="/brand/isotipo.svg" alt="" width={38} height={38} className="h-9 w-9 shrink-0" />
+            <Logo variant="full" className="w-[152px]" />
+          </Link>
           <nav className="mt-10 space-y-1" aria-label="Navegación principal">
             {SIDEBAR.map((item) => <SidebarLink key={item.href} {...item} active={pathname === item.href} />)}
             <Link href="/contacto" className="flex items-center gap-3 border border-transparent px-3 py-2.5 font-mono text-[0.54rem] uppercase tracking-[0.13em] text-[#e8e6ea]/45 transition hover:border-white/10 hover:bg-white/[0.03] hover:text-[#e8e6ea]">
@@ -235,7 +238,10 @@ export function StreetHome({ products }: { products: ProductView[] }) {
         <div className="min-w-0 flex-1 pb-20 lg:pb-0">
           <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/90 px-3 py-3 backdrop-blur-xl sm:px-5">
             <div className="flex items-center gap-3">
-              <Link href="/" className="shrink-0 lg:hidden" aria-label="NØVIX inicio"><Logo variant="compact" className="h-8 w-[112px]" /></Link>
+              <Link href="/" className="flex shrink-0 items-center gap-2 lg:hidden" aria-label="NØVIX inicio">
+                <Image src="/brand/isotipo.svg" alt="" width={32} height={32} className="h-8 w-8" />
+                <Logo variant="compact" className="h-8 w-[96px]" />
+              </Link>
               <form action="/catalogo" className="relative hidden min-w-0 flex-1 sm:block">
                 <Icon name="search" size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#e8e6ea]/35" />
                 <input name="q" placeholder="Buscar productos, servicios..." className="h-10 w-full border border-white/10 bg-white/[0.035] pl-9 pr-3 text-sm text-[#e8e6ea] outline-none transition placeholder:text-[#e8e6ea]/30 focus:border-[#7c3aed]/70" />
