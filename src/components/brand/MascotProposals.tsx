@@ -78,6 +78,6 @@ export const MASCOT_PROPOSALS: { variant: MascotVariant; name: string; note: str
   {
     variant: "sticker",
     name: "02 / Sticker NØVA",
-    note: "La versión calcomanía, con borde crema y esquina despegada. Se usa como avatar, favicon e icono de app.",
+    note: "La versión calcomanía, con borde crema y esquina despegada. Queda como mascota secundaria; el isotipo de corona es el favicon e icono de app.",
   },
 ];

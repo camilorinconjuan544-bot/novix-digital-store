@@ -21,8 +21,8 @@ export default function MascotProposalsPage() {
               Elige tu NØVA.
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#e8e6ea]/55">
-              Dos piezas aprobadas para la marca: la NØVA principal y su versión sticker para
-              avatar, favicon e iconos de app.
+              Dos piezas aprobadas para la marca: la NØVA principal y su versión sticker. El
+              isotipo de corona queda como favicon, avatar e icono de app.
             </p>
           </div>
           <Link
@@ -67,7 +67,8 @@ export default function MascotProposalsPage() {
           </p>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#e8e6ea]/60">
             La 01 se usa en el home, club, checkout, carrito, categorías y estados vacíos. La 02
-            se usa como avatar, favicon e icono de app.
+            queda como mascota secundaria; el isotipo de corona se usa como avatar, favicon e
+            icono de app.
           </p>
         </div>
       </div>
